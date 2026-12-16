@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Công cụ / môi trường làm việc
+.workbuddy-ai/
+.idea/
+.vscode/
+
+# Tệp tạm của Word / hệ điều hành
+~$*
+Thumbs.db
+.DS_Store

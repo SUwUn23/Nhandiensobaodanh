@@ -1,0 +1,143 @@
+"""Phần (b): chấm điểm độ tối từng ô, phân loại bằng Otsu, xuất chuỗi SBD và cảnh báo."""
+
+import numpy as np
+
+from .config import Config
+from .errors import SBDReadError
+from .grid import RegionGeometry
+from .preprocess import estimate_background, otsu_threshold
+
+
+def score_cells(geom: RegionGeometry, cfg: Config):
+    """Tính điểm 'độ tối' cho từng ô của lưới.
+
+    Điểm = 1 - độ sáng chuẩn hóa trung bình trong đĩa bán kính inner_disc_factor * R
+    quanh tâm ô. Ô được tô kín cho điểm cao (gần 1), ô trống chỉ có nét in mảnh cho
+    điểm thấp.
+
+    Trả về (scores: mảng n_rows x n_cols, norm: ảnh chuẩn hóa ánh sáng).
+    """
+    gray = geom.warped
+    xs, ys, R = geom.lattice.xs, geom.lattice.ys, geom.lattice.radius
+
+    k = int(round(1.8 * 2.0 * R))   # kernel lớn hơn đường kính bong bóng
+    if k % 2 == 0:
+        k += 1
+    k = max(9, k)
+    bg = estimate_background(gray, k)
+    norm = np.clip(gray.astype(np.float32) / np.maximum(bg, 1.0), 0.0, 1.3)
+
+    r_in = max(1.5, cfg.inner_disc_factor * R)
+    h, w = norm.shape
+    scores = np.zeros((len(ys), len(xs)), dtype=np.float64)
+    for i, cy in enumerate(ys):
+        for j, cx in enumerate(xs):
+            x0 = max(0, int(np.floor(cx - r_in)))
+            x1 = min(w, int(np.ceil(cx + r_in)) + 1)
+            y0 = max(0, int(np.floor(cy - r_in)))
+            y1 = min(h, int(np.ceil(cy + r_in)) + 1)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            yy, xx = np.mgrid[y0:y1, x0:x1]
+            mask = ((xx - cx) ** 2 + (yy - cy) ** 2) <= r_in * r_in
+            if not mask.any():
+                continue
+            scores[i, j] = 1.0 - float(norm[y0:y1, x0:x1][mask].mean())
+    return scores, norm
+
+
+def classify(scores: np.ndarray, cfg: Config):
+    """Phân loại ô được tô cho từng cột và sinh cảnh báo.
+
+    Trả về dict:
+        sbd: chuỗi số báo danh (luôn đủ n_cols ký tự; chế độ lenient lấy ô đậm nhất
+             kể cả khi cột trống / tô nhiều ô)
+        digits: danh sách thông tin từng cột (col, row, digit, score, candidates)
+        warnings: danh sách cảnh báo
+        threshold: ngưỡng phân loại
+        fallback: True nếu rơi vào trường hợp không có phân bố lưỡng cực
+    """
+    n_rows, n_cols = scores.shape
+    flat = scores.ravel()
+    score_range = float(flat.max() - flat.min())
+    fallback = score_range < cfg.fallback_range
+
+    if fallback:
+        threshold = float(flat.max()) + 1e-6   # không ô nào vượt ngưỡng
+        otsu_raw = None
+    else:
+        otsu_raw = otsu_threshold(flat)
+        threshold = float(min(max(otsu_raw, cfg.otsu_floor), cfg.otsu_cap))
+
+    digits = []
+    warnings = []
+    for j in range(n_cols):
+        col = scores[:, j]
+        order = np.argsort(-col, kind="stable")
+        winner = int(order[0])
+        runner = int(order[1]) if n_rows > 1 else winner
+        w_score = float(col[winner])
+        r_score = float(col[runner])
+        above = [int(i) for i in range(n_rows) if col[i] > threshold]
+
+        if len(above) == 0:
+            digit = winner
+            warnings.append({
+                "code": "empty_column", "col": j + 1,
+                "message": (f"Cột {j + 1}: không có ô nào vượt ngưỡng "
+                            f"(điểm cao nhất {w_score:.3f} tại hàng {winner})"),
+                "candidates": [], "chosen": digit, "score": round(w_score, 4),
+            })
+        elif len(above) >= 2:
+            digit = max(above, key=lambda i: col[i])
+            warnings.append({
+                "code": "multi_mark", "col": j + 1,
+                "message": (f"Cột {j + 1}: có {len(above)} ô vượt ngưỡng "
+                            f"(hàng {', '.join(str(i) for i in above)}); "
+                            f"chọn hàng {digit} có điểm cao nhất"),
+                "candidates": [{"row": i, "score": round(float(col[i]), 4)}
+                               for i in sorted(above, key=lambda i: -col[i])],
+                "chosen": digit, "score": round(float(col[digit]), 4),
+            })
+        else:
+            digit = above[0]
+
+        if len(above) >= 1 and (float(col[digit]) - threshold) < cfg.near_threshold:
+            warnings.append({
+                "code": "near_threshold", "col": j + 1,
+                "message": (f"Cột {j + 1}: ô thắng (hàng {digit}) chỉ cách ngưỡng "
+                            f"{float(col[digit]) - threshold:.3f} (< {cfg.near_threshold})"),
+                "chosen": digit, "score": round(float(col[digit]), 4),
+                "threshold": round(threshold, 4),
+            })
+        if len(above) >= 1 and (float(col[digit]) - r_score) < cfg.low_margin:
+            warnings.append({
+                "code": "low_margin", "col": j + 1,
+                "message": (f"Cột {j + 1}: ô thắng (hàng {digit}, {float(col[digit]):.3f}) "
+                            f"chỉ hơn ô nhì (hàng {runner}, {r_score:.3f}) "
+                            f"{float(col[digit]) - r_score:.3f} (< {cfg.low_margin})"),
+                "chosen": digit, "runner_up": runner,
+                "score": round(float(col[digit]), 4), "runner_score": round(r_score, 4),
+            })
+
+        digits.append({
+            "col": j + 1, "row": digit, "digit": digit,
+            "score": round(float(col[digit]), 4),
+            "runner_up": runner, "runner_score": round(r_score, 4),
+            "above_threshold": above,
+        })
+
+    sbd = "".join(str(d["digit"]) for d in digits)
+    return {"sbd": sbd, "digits": digits, "warnings": warnings,
+            "threshold": round(float(threshold), 4),
+            "otsu_raw": None if otsu_raw is None else round(float(otsu_raw), 4),
+            "fallback": bool(fallback)}
+
+
+def enforce_strict(result: dict) -> None:
+    """Chế độ strict: ném SBDReadError nếu có cột trống hoặc tô nhiều ô."""
+    fatal = [w for w in result["warnings"] if w["code"] in ("empty_column", "multi_mark")]
+    if fatal:
+        msg = "; ".join(w["message"] for w in fatal)
+        raise SBDReadError(f"Đọc SBD thất bại ở chế độ strict: {msg}",
+                           details={"sbd": result["sbd"], "warnings": result["warnings"]})

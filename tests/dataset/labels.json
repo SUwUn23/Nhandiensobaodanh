@@ -1,0 +1,5526 @@
+{
+ "seed": 20261216,
+ "count": 100,
+ "items": [
+  {
+   "file": "variant_001.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.013,
+    "alpha": 0.891,
+    "beta": 11.66,
+    "blur": 0.511,
+    "noise": 1.45,
+    "rotate": 2.74,
+    "scale": 1.472,
+    "jpeg": 80
+   }
+  },
+  {
+   "file": "variant_002.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.011,
+    "alpha": 1.027,
+    "beta": 0.19,
+    "blur": 0.629,
+    "noise": 6.07,
+    "rotate": -2.21,
+    "scale": 1.171,
+    "jpeg": 50
+   }
+  },
+  {
+   "file": "variant_003.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.017,
+    "alpha": 1.111,
+    "beta": -6.92,
+    "blur": 0.057,
+    "noise": 1.07,
+    "rotate": 2.48,
+    "scale": 1.575,
+    "jpeg": 50
+   }
+  },
+  {
+   "file": "variant_004.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.172,
+    "alpha": 1.077,
+    "beta": -9.92,
+    "blur": 0.27,
+    "noise": 3.63,
+    "rotate": 0.66,
+    "scale": 1.416,
+    "jpeg": 80
+   }
+  },
+  {
+   "file": "variant_005.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.167,
+    "alpha": 0.957,
+    "beta": -4.14,
+    "blur": 0.506,
+    "noise": 2.09,
+    "rotate": -1.97,
+    "scale": 0.847,
+    "jpeg": 92
+   }
+  },
+  {
+   "file": "variant_006.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.065,
+    "alpha": 0.947,
+    "beta": -11.58,
+    "blur": 0.417,
+    "noise": 0.64,
+    "rotate": 4.78,
+    "scale": 1.048,
+    "jpeg": 80
+   }
+  },
+  {
+   "file": "variant_007.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.117,
+    "alpha": 1.045,
+    "beta": -1.24,
+    "blur": 0.333,
+    "noise": 5.27,
+    "rotate": -1.46,
+    "scale": 1.017,
+    "jpeg": 0
+   }
+  },
+  {
+   "file": "variant_008.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.042,
+    "alpha": 0.929,
+    "beta": 0.22,
+    "blur": 0.695,
+    "noise": 6.41,
+    "rotate": 0.09,
+    "scale": 1.38,
+    "jpeg": 50
+   }
+  },
+  {
+   "file": "variant_009.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.007,
+    "alpha": 0.997,
+    "beta": -10.44,
+    "blur": 0.699,
+    "noise": 0.37,
+    "rotate": -4.7,
+    "scale": 1.159,
+    "jpeg": 92
+   }
+  },
+  {
+   "file": "variant_010.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.166,
+    "alpha": 1.095,
+    "beta": -11.09,
+    "blur": 0.346,
+    "noise": 5.51,
+    "rotate": -2.29,
+    "scale": 1.023,
+    "jpeg": 50
+   }
+  },
+  {
+   "file": "variant_011.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.066,
+    "alpha": 1.026,
+    "beta": -8.28,
+    "blur": 0.371,
+    "noise": 1.57,
+    "rotate": 4.48,
+    "scale": 1.393,
+    "jpeg": 92
+   }
+  },
+  {
+   "file": "variant_012.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.139,
+    "alpha": 0.917,
+    "beta": 8.77,
+    "blur": 0.255,
+    "noise": 5.07,
+    "rotate": 1.64,
+    "scale": 1.584,
+    "jpeg": 65
+   }
+  },
+  {
+   "file": "variant_013.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.009,
+    "alpha": 1.108,
+    "beta": 8.55,
+    "blur": 0.146,
+    "noise": 2.33,
+    "rotate": 3.94,
+    "scale": 0.855,
+    "jpeg": 50
+   }
+  },
+  {
+   "file": "variant_014.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.004,
+    "alpha": 1.008,
+    "beta": -2.94,
+    "blur": 0.309,
+    "noise": 2.86,
+    "rotate": -0.31,
+    "scale": 1.282,
+    "jpeg": 0
+   }
+  },
+  {
+   "file": "variant_015.png",
+   "mode": "region",
+   "category": "variant",
+   "sbd": "000319",
+   "digits": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.023,
+    "alpha": 0.898,
+    "beta": 6.8,
+    "blur": 0.626,
+    "noise": 6.67,
+    "rotate": -2.96,
+    "scale": 1.007,
+    "jpeg": 92
+   }
+  },
+  {
+   "file": "random_sbd_001.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "652628",
+   "digits": [
+    6,
+    5,
+    2,
+    6,
+    2,
+    8
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.076,
+    "alpha": 0.953,
+    "beta": -9.76,
+    "blur": 0.081,
+    "noise": 5.15,
+    "rotate": 0.5,
+    "scale": 1.128,
+    "jpeg": 65,
+    "fills": [
+     [
+      6,
+      0,
+      0.93
+     ],
+     [
+      5,
+      1,
+      1.01
+     ],
+     [
+      2,
+      2,
+      1.11
+     ],
+     [
+      6,
+      3,
+      1.04
+     ],
+     [
+      2,
+      4,
+      1.11
+     ],
+     [
+      8,
+      5,
+      1.08
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_002.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "082993",
+   "digits": [
+    0,
+    8,
+    2,
+    9,
+    9,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.126,
+    "alpha": 1.11,
+    "beta": -10.63,
+    "blur": 0.863,
+    "noise": 3.94,
+    "rotate": 4.69,
+    "scale": 1.457,
+    "jpeg": 65,
+    "fills": [
+     [
+      0,
+      0,
+      0.95
+     ],
+     [
+      8,
+      1,
+      1.12
+     ],
+     [
+      2,
+      2,
+      1.07
+     ],
+     [
+      9,
+      3,
+      1.13
+     ],
+     [
+      9,
+      4,
+      1.01
+     ],
+     [
+      3,
+      5,
+      1.08
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_003.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "322423",
+   "digits": [
+    3,
+    2,
+    2,
+    4,
+    2,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.136,
+    "alpha": 1.071,
+    "beta": 1.15,
+    "blur": 0.392,
+    "noise": 0.11,
+    "rotate": -3.68,
+    "scale": 1.579,
+    "jpeg": 92,
+    "fills": [
+     [
+      3,
+      0,
+      1.12
+     ],
+     [
+      2,
+      1,
+      1.0
+     ],
+     [
+      2,
+      2,
+      1.11
+     ],
+     [
+      4,
+      3,
+      1.04
+     ],
+     [
+      2,
+      4,
+      1.01
+     ],
+     [
+      3,
+      5,
+      1.14
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_004.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "088764",
+   "digits": [
+    0,
+    8,
+    8,
+    7,
+    6,
+    4
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.133,
+    "alpha": 1.025,
+    "beta": -10.87,
+    "blur": 0.144,
+    "noise": 3.29,
+    "rotate": 3.95,
+    "scale": 1.302,
+    "jpeg": 0,
+    "fills": [
+     [
+      0,
+      0,
+      1.01
+     ],
+     [
+      8,
+      1,
+      1.0
+     ],
+     [
+      8,
+      2,
+      0.92
+     ],
+     [
+      7,
+      3,
+      0.97
+     ],
+     [
+      6,
+      4,
+      1.09
+     ],
+     [
+      4,
+      5,
+      1.02
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_005.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "164746",
+   "digits": [
+    1,
+    6,
+    4,
+    7,
+    4,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.123,
+    "alpha": 1.092,
+    "beta": 0.07,
+    "blur": 0.521,
+    "noise": 2.85,
+    "rotate": -2.61,
+    "scale": 1.426,
+    "jpeg": 92,
+    "fills": [
+     [
+      1,
+      0,
+      1.09
+     ],
+     [
+      6,
+      1,
+      1.04
+     ],
+     [
+      4,
+      2,
+      1.04
+     ],
+     [
+      7,
+      3,
+      1.05
+     ],
+     [
+      4,
+      4,
+      1.04
+     ],
+     [
+      6,
+      5,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_006.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "579230",
+   "digits": [
+    5,
+    7,
+    9,
+    2,
+    3,
+    0
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.036,
+    "alpha": 0.929,
+    "beta": 9.3,
+    "blur": 0.738,
+    "noise": 1.25,
+    "rotate": -2.11,
+    "scale": 0.884,
+    "jpeg": 0,
+    "fills": [
+     [
+      5,
+      0,
+      0.96
+     ],
+     [
+      7,
+      1,
+      0.93
+     ],
+     [
+      9,
+      2,
+      1.13
+     ],
+     [
+      2,
+      3,
+      1.07
+     ],
+     [
+      3,
+      4,
+      1.08
+     ],
+     [
+      0,
+      5,
+      1.03
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_007.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "145631",
+   "digits": [
+    1,
+    4,
+    5,
+    6,
+    3,
+    1
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.15,
+    "alpha": 1.03,
+    "beta": -12.65,
+    "blur": 0.151,
+    "noise": 1.04,
+    "rotate": -3.54,
+    "scale": 1.481,
+    "jpeg": 92,
+    "fills": [
+     [
+      1,
+      0,
+      1.01
+     ],
+     [
+      4,
+      1,
+      0.99
+     ],
+     [
+      5,
+      2,
+      0.94
+     ],
+     [
+      6,
+      3,
+      1.05
+     ],
+     [
+      3,
+      4,
+      1.12
+     ],
+     [
+      1,
+      5,
+      1.09
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_008.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "370350",
+   "digits": [
+    3,
+    7,
+    0,
+    3,
+    5,
+    0
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.162,
+    "alpha": 1.113,
+    "beta": 11.33,
+    "blur": 0.78,
+    "noise": 0.94,
+    "rotate": 2.59,
+    "scale": 1.22,
+    "jpeg": 92,
+    "fills": [
+     [
+      3,
+      0,
+      1.0
+     ],
+     [
+      7,
+      1,
+      0.9
+     ],
+     [
+      0,
+      2,
+      1.06
+     ],
+     [
+      3,
+      3,
+      0.98
+     ],
+     [
+      5,
+      4,
+      0.99
+     ],
+     [
+      0,
+      5,
+      1.03
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_009.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "480106",
+   "digits": [
+    4,
+    8,
+    0,
+    1,
+    0,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.017,
+    "alpha": 1.09,
+    "beta": 6.96,
+    "blur": 0.485,
+    "noise": 6.28,
+    "rotate": -1.06,
+    "scale": 1.575,
+    "jpeg": 80,
+    "fills": [
+     [
+      4,
+      0,
+      1.07
+     ],
+     [
+      8,
+      1,
+      0.98
+     ],
+     [
+      0,
+      2,
+      0.98
+     ],
+     [
+      1,
+      3,
+      1.08
+     ],
+     [
+      0,
+      4,
+      1.11
+     ],
+     [
+      6,
+      5,
+      1.07
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_010.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "014692",
+   "digits": [
+    0,
+    1,
+    4,
+    6,
+    9,
+    2
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.059,
+    "alpha": 0.889,
+    "beta": -0.76,
+    "blur": 0.215,
+    "noise": 0.27,
+    "rotate": -3.67,
+    "scale": 1.135,
+    "jpeg": 0,
+    "fills": [
+     [
+      0,
+      0,
+      1.13
+     ],
+     [
+      1,
+      1,
+      1.04
+     ],
+     [
+      4,
+      2,
+      0.93
+     ],
+     [
+      6,
+      3,
+      1.04
+     ],
+     [
+      9,
+      4,
+      1.12
+     ],
+     [
+      2,
+      5,
+      0.92
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_011.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "662059",
+   "digits": [
+    6,
+    6,
+    2,
+    0,
+    5,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.035,
+    "alpha": 1.099,
+    "beta": -7.87,
+    "blur": 0.165,
+    "noise": 3.18,
+    "rotate": -3.35,
+    "scale": 1.225,
+    "jpeg": 0,
+    "fills": [
+     [
+      6,
+      0,
+      1.07
+     ],
+     [
+      6,
+      1,
+      0.98
+     ],
+     [
+      2,
+      2,
+      0.9
+     ],
+     [
+      0,
+      3,
+      1.12
+     ],
+     [
+      5,
+      4,
+      0.98
+     ],
+     [
+      9,
+      5,
+      1.06
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_012.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "757554",
+   "digits": [
+    7,
+    5,
+    7,
+    5,
+    5,
+    4
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.12,
+    "alpha": 1.057,
+    "beta": -8.1,
+    "blur": 0.87,
+    "noise": 6.08,
+    "rotate": -3.99,
+    "scale": 1.51,
+    "jpeg": 50,
+    "fills": [
+     [
+      7,
+      0,
+      0.9
+     ],
+     [
+      5,
+      1,
+      0.94
+     ],
+     [
+      7,
+      2,
+      0.98
+     ],
+     [
+      5,
+      3,
+      1.11
+     ],
+     [
+      5,
+      4,
+      0.92
+     ],
+     [
+      4,
+      5,
+      0.96
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_013.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "940801",
+   "digits": [
+    9,
+    4,
+    0,
+    8,
+    0,
+    1
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.099,
+    "alpha": 0.959,
+    "beta": 9.64,
+    "blur": 0.552,
+    "noise": 6.98,
+    "rotate": -1.02,
+    "scale": 1.558,
+    "jpeg": 65,
+    "fills": [
+     [
+      9,
+      0,
+      0.91
+     ],
+     [
+      4,
+      1,
+      1.09
+     ],
+     [
+      0,
+      2,
+      1.02
+     ],
+     [
+      8,
+      3,
+      1.02
+     ],
+     [
+      0,
+      4,
+      0.99
+     ],
+     [
+      1,
+      5,
+      0.91
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_014.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "955675",
+   "digits": [
+    9,
+    5,
+    5,
+    6,
+    7,
+    5
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.125,
+    "alpha": 0.908,
+    "beta": -4.53,
+    "blur": 0.893,
+    "noise": 5.84,
+    "rotate": 3.04,
+    "scale": 1.206,
+    "jpeg": 50,
+    "fills": [
+     [
+      9,
+      0,
+      1.13
+     ],
+     [
+      5,
+      1,
+      1.07
+     ],
+     [
+      5,
+      2,
+      1.05
+     ],
+     [
+      6,
+      3,
+      0.95
+     ],
+     [
+      7,
+      4,
+      1.07
+     ],
+     [
+      5,
+      5,
+      1.14
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_015.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "366833",
+   "digits": [
+    3,
+    6,
+    6,
+    8,
+    3,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.113,
+    "alpha": 1.005,
+    "beta": 1.78,
+    "blur": 0.305,
+    "noise": 6.84,
+    "rotate": 4.56,
+    "scale": 1.359,
+    "jpeg": 65,
+    "fills": [
+     [
+      3,
+      0,
+      0.96
+     ],
+     [
+      6,
+      1,
+      0.96
+     ],
+     [
+      6,
+      2,
+      0.91
+     ],
+     [
+      8,
+      3,
+      0.91
+     ],
+     [
+      3,
+      4,
+      0.98
+     ],
+     [
+      3,
+      5,
+      1.06
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_016.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "240588",
+   "digits": [
+    2,
+    4,
+    0,
+    5,
+    8,
+    8
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.085,
+    "alpha": 0.984,
+    "beta": 1.27,
+    "blur": 0.865,
+    "noise": 4.59,
+    "rotate": 1.17,
+    "scale": 1.094,
+    "jpeg": 92,
+    "fills": [
+     [
+      2,
+      0,
+      1.09
+     ],
+     [
+      4,
+      1,
+      1.05
+     ],
+     [
+      0,
+      2,
+      0.95
+     ],
+     [
+      5,
+      3,
+      0.92
+     ],
+     [
+      8,
+      4,
+      1.09
+     ],
+     [
+      8,
+      5,
+      1.06
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_017.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "546776",
+   "digits": [
+    5,
+    4,
+    6,
+    7,
+    7,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.085,
+    "alpha": 1.116,
+    "beta": -12.15,
+    "blur": 0.859,
+    "noise": 4.73,
+    "rotate": 4.23,
+    "scale": 1.59,
+    "jpeg": 0,
+    "fills": [
+     [
+      5,
+      0,
+      1.1
+     ],
+     [
+      4,
+      1,
+      1.12
+     ],
+     [
+      6,
+      2,
+      0.95
+     ],
+     [
+      7,
+      3,
+      1.1
+     ],
+     [
+      7,
+      4,
+      1.14
+     ],
+     [
+      6,
+      5,
+      1.11
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_018.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "610216",
+   "digits": [
+    6,
+    1,
+    0,
+    2,
+    1,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.042,
+    "alpha": 1.035,
+    "beta": 2.09,
+    "blur": 0.748,
+    "noise": 1.52,
+    "rotate": 0.41,
+    "scale": 1.082,
+    "jpeg": 92,
+    "fills": [
+     [
+      6,
+      0,
+      1.03
+     ],
+     [
+      1,
+      1,
+      1.07
+     ],
+     [
+      0,
+      2,
+      1.03
+     ],
+     [
+      2,
+      3,
+      1.07
+     ],
+     [
+      1,
+      4,
+      0.92
+     ],
+     [
+      6,
+      5,
+      1.08
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_019.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "727698",
+   "digits": [
+    7,
+    2,
+    7,
+    6,
+    9,
+    8
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.056,
+    "alpha": 0.941,
+    "beta": -13.84,
+    "blur": 0.123,
+    "noise": 5.63,
+    "rotate": -4.68,
+    "scale": 1.49,
+    "jpeg": 65,
+    "fills": [
+     [
+      7,
+      0,
+      1.15
+     ],
+     [
+      2,
+      1,
+      1.03
+     ],
+     [
+      7,
+      2,
+      1.14
+     ],
+     [
+      6,
+      3,
+      1.07
+     ],
+     [
+      9,
+      4,
+      1.14
+     ],
+     [
+      8,
+      5,
+      1.12
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_020.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "056933",
+   "digits": [
+    0,
+    5,
+    6,
+    9,
+    3,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.033,
+    "alpha": 1.016,
+    "beta": 4.19,
+    "blur": 0.698,
+    "noise": 2.99,
+    "rotate": -2.4,
+    "scale": 1.218,
+    "jpeg": 0,
+    "fills": [
+     [
+      0,
+      0,
+      0.93
+     ],
+     [
+      5,
+      1,
+      0.95
+     ],
+     [
+      6,
+      2,
+      0.92
+     ],
+     [
+      9,
+      3,
+      1.06
+     ],
+     [
+      3,
+      4,
+      0.91
+     ],
+     [
+      3,
+      5,
+      1.12
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_021.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "132098",
+   "digits": [
+    1,
+    3,
+    2,
+    0,
+    9,
+    8
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.143,
+    "alpha": 0.929,
+    "beta": -10.25,
+    "blur": 0.187,
+    "noise": 2.81,
+    "rotate": 3.45,
+    "scale": 0.809,
+    "jpeg": 80,
+    "fills": [
+     [
+      1,
+      0,
+      1.04
+     ],
+     [
+      3,
+      1,
+      1.01
+     ],
+     [
+      2,
+      2,
+      1.08
+     ],
+     [
+      0,
+      3,
+      0.99
+     ],
+     [
+      9,
+      4,
+      1.14
+     ],
+     [
+      8,
+      5,
+      1.09
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_022.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "694965",
+   "digits": [
+    6,
+    9,
+    4,
+    9,
+    6,
+    5
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.151,
+    "alpha": 1.03,
+    "beta": -1.87,
+    "blur": 0.106,
+    "noise": 4.77,
+    "rotate": 4.14,
+    "scale": 1.245,
+    "jpeg": 0,
+    "fills": [
+     [
+      6,
+      0,
+      0.94
+     ],
+     [
+      9,
+      1,
+      1.14
+     ],
+     [
+      4,
+      2,
+      1.02
+     ],
+     [
+      9,
+      3,
+      1.04
+     ],
+     [
+      6,
+      4,
+      0.93
+     ],
+     [
+      5,
+      5,
+      1.11
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_023.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "303546",
+   "digits": [
+    3,
+    0,
+    3,
+    5,
+    4,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.019,
+    "alpha": 0.907,
+    "beta": -6.4,
+    "blur": 0.164,
+    "noise": 0.2,
+    "rotate": -3.57,
+    "scale": 1.124,
+    "jpeg": 65,
+    "fills": [
+     [
+      3,
+      0,
+      1.0
+     ],
+     [
+      0,
+      1,
+      1.13
+     ],
+     [
+      3,
+      2,
+      0.99
+     ],
+     [
+      5,
+      3,
+      1.05
+     ],
+     [
+      4,
+      4,
+      1.1
+     ],
+     [
+      6,
+      5,
+      1.14
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_024.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "634676",
+   "digits": [
+    6,
+    3,
+    4,
+    6,
+    7,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.052,
+    "alpha": 0.956,
+    "beta": -12.48,
+    "blur": 0.128,
+    "noise": 6.11,
+    "rotate": -2.57,
+    "scale": 1.552,
+    "jpeg": 80,
+    "fills": [
+     [
+      6,
+      0,
+      1.05
+     ],
+     [
+      3,
+      1,
+      1.04
+     ],
+     [
+      4,
+      2,
+      0.97
+     ],
+     [
+      6,
+      3,
+      1.06
+     ],
+     [
+      7,
+      4,
+      0.93
+     ],
+     [
+      6,
+      5,
+      0.9
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_025.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "858843",
+   "digits": [
+    8,
+    5,
+    8,
+    8,
+    4,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.159,
+    "alpha": 1.034,
+    "beta": -6.88,
+    "blur": 0.21,
+    "noise": 3.44,
+    "rotate": 4.15,
+    "scale": 1.484,
+    "jpeg": 65,
+    "fills": [
+     [
+      8,
+      0,
+      0.99
+     ],
+     [
+      5,
+      1,
+      1.11
+     ],
+     [
+      8,
+      2,
+      1.06
+     ],
+     [
+      8,
+      3,
+      1.05
+     ],
+     [
+      4,
+      4,
+      1.01
+     ],
+     [
+      3,
+      5,
+      0.99
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_026.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "185185",
+   "digits": [
+    1,
+    8,
+    5,
+    1,
+    8,
+    5
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.155,
+    "alpha": 1.116,
+    "beta": -11.95,
+    "blur": 0.883,
+    "noise": 1.05,
+    "rotate": -4.77,
+    "scale": 1.545,
+    "jpeg": 0,
+    "fills": [
+     [
+      1,
+      0,
+      0.95
+     ],
+     [
+      8,
+      1,
+      0.95
+     ],
+     [
+      5,
+      2,
+      0.95
+     ],
+     [
+      1,
+      3,
+      1.08
+     ],
+     [
+      8,
+      4,
+      1.08
+     ],
+     [
+      5,
+      5,
+      1.02
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_027.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "218578",
+   "digits": [
+    2,
+    1,
+    8,
+    5,
+    7,
+    8
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.108,
+    "alpha": 1.069,
+    "beta": -6.09,
+    "blur": 0.832,
+    "noise": 3.76,
+    "rotate": -2.22,
+    "scale": 0.822,
+    "jpeg": 65,
+    "fills": [
+     [
+      2,
+      0,
+      1.11
+     ],
+     [
+      1,
+      1,
+      1.04
+     ],
+     [
+      8,
+      2,
+      1.11
+     ],
+     [
+      5,
+      3,
+      1.0
+     ],
+     [
+      7,
+      4,
+      0.96
+     ],
+     [
+      8,
+      5,
+      0.94
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_028.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "069160",
+   "digits": [
+    0,
+    6,
+    9,
+    1,
+    6,
+    0
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.045,
+    "alpha": 0.986,
+    "beta": -13.36,
+    "blur": 0.633,
+    "noise": 0.29,
+    "rotate": 0.69,
+    "scale": 1.286,
+    "jpeg": 65,
+    "fills": [
+     [
+      0,
+      0,
+      0.95
+     ],
+     [
+      6,
+      1,
+      0.9
+     ],
+     [
+      9,
+      2,
+      1.02
+     ],
+     [
+      1,
+      3,
+      1.09
+     ],
+     [
+      6,
+      4,
+      0.91
+     ],
+     [
+      0,
+      5,
+      0.9
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_029.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "177788",
+   "digits": [
+    1,
+    7,
+    7,
+    7,
+    8,
+    8
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.1,
+    "alpha": 0.991,
+    "beta": -5.91,
+    "blur": 0.607,
+    "noise": 4.54,
+    "rotate": 0.03,
+    "scale": 0.926,
+    "jpeg": 92,
+    "fills": [
+     [
+      1,
+      0,
+      1.01
+     ],
+     [
+      7,
+      1,
+      1.12
+     ],
+     [
+      7,
+      2,
+      0.97
+     ],
+     [
+      7,
+      3,
+      1.05
+     ],
+     [
+      8,
+      4,
+      1.13
+     ],
+     [
+      8,
+      5,
+      1.07
+     ]
+    ]
+   }
+  },
+  {
+   "file": "random_sbd_030.png",
+   "mode": "region",
+   "category": "random_sbd",
+   "sbd": "666924",
+   "digits": [
+    6,
+    6,
+    6,
+    9,
+    2,
+    4
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.014,
+    "alpha": 0.952,
+    "beta": -11.65,
+    "blur": 0.181,
+    "noise": 2.39,
+    "rotate": -4.45,
+    "scale": 0.775,
+    "jpeg": 80,
+    "fills": [
+     [
+      6,
+      0,
+      1.07
+     ],
+     [
+      6,
+      1,
+      0.98
+     ],
+     [
+      6,
+      2,
+      1.01
+     ],
+     [
+      9,
+      3,
+      1.03
+     ],
+     [
+      2,
+      4,
+      0.95
+     ],
+     [
+      4,
+      5,
+      0.94
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_001.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "643021",
+   "digits": [
+    6,
+    4,
+    3,
+    0,
+    2,
+    1
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.152,
+    "alpha": 0.89,
+    "beta": 6.64,
+    "blur": 0.128,
+    "noise": 6.21,
+    "rotate": -4.17,
+    "scale": 0.793,
+    "jpeg": 0,
+    "fills": [
+     [
+      6,
+      0,
+      0.98,
+      311.64220876589724
+     ],
+     [
+      4,
+      1,
+      0.85,
+      null
+     ],
+     [
+      3,
+      2,
+      0.88,
+      153.73668144910303
+     ],
+     [
+      0,
+      3,
+      0.83,
+      79.71477367647108
+     ],
+     [
+      2,
+      4,
+      0.9,
+      267.04196172610654
+     ],
+     [
+      1,
+      5,
+      0.82,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_002.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "393007",
+   "digits": [
+    3,
+    9,
+    3,
+    0,
+    0,
+    7
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.003,
+    "alpha": 0.919,
+    "beta": -3.06,
+    "blur": 0.118,
+    "noise": 6.29,
+    "rotate": -1.71,
+    "scale": 0.952,
+    "jpeg": 50,
+    "fills": [
+     [
+      3,
+      0,
+      0.94,
+      null
+     ],
+     [
+      9,
+      1,
+      0.86,
+      326.97071274692735
+     ],
+     [
+      3,
+      2,
+      0.84,
+      null
+     ],
+     [
+      0,
+      3,
+      0.99,
+      31.336962590323743
+     ],
+     [
+      0,
+      4,
+      0.92,
+      16.55790778547263
+     ],
+     [
+      7,
+      5,
+      0.85,
+      105.01290156981159
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_003.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "740213",
+   "digits": [
+    7,
+    4,
+    0,
+    2,
+    1,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.082,
+    "alpha": 1.034,
+    "beta": -2.23,
+    "blur": 0.063,
+    "noise": 5.87,
+    "rotate": 2.34,
+    "scale": 1.452,
+    "jpeg": 92,
+    "fills": [
+     [
+      7,
+      0,
+      0.9,
+      104.2638887337444
+     ],
+     [
+      4,
+      1,
+      0.83,
+      218.44937180583793
+     ],
+     [
+      0,
+      2,
+      0.97,
+      null
+     ],
+     [
+      2,
+      3,
+      0.93,
+      87.42175895911812
+     ],
+     [
+      1,
+      4,
+      0.84,
+      null
+     ],
+     [
+      3,
+      5,
+      0.9,
+      267.12515995093815
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_004.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "561543",
+   "digits": [
+    5,
+    6,
+    1,
+    5,
+    4,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.014,
+    "alpha": 1.047,
+    "beta": -12.79,
+    "blur": 0.77,
+    "noise": 2.38,
+    "rotate": -2.94,
+    "scale": 0.86,
+    "jpeg": 65,
+    "fills": [
+     [
+      5,
+      0,
+      0.94,
+      null
+     ],
+     [
+      6,
+      1,
+      0.82,
+      295.90347388809323
+     ],
+     [
+      1,
+      2,
+      0.87,
+      null
+     ],
+     [
+      5,
+      3,
+      0.82,
+      null
+     ],
+     [
+      4,
+      4,
+      0.91,
+      null
+     ],
+     [
+      3,
+      5,
+      0.8,
+      205.46920191708764
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_005.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "817747",
+   "digits": [
+    8,
+    1,
+    7,
+    7,
+    4,
+    7
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.174,
+    "alpha": 1.063,
+    "beta": -5.02,
+    "blur": 0.81,
+    "noise": 4.64,
+    "rotate": 0.11,
+    "scale": 1.459,
+    "jpeg": 92,
+    "fills": [
+     [
+      8,
+      0,
+      1.0,
+      110.10595492930041
+     ],
+     [
+      1,
+      1,
+      0.91,
+      174.4666617911691
+     ],
+     [
+      7,
+      2,
+      0.8,
+      217.27621510734267
+     ],
+     [
+      7,
+      3,
+      0.97,
+      201.27893906663547
+     ],
+     [
+      4,
+      4,
+      0.91,
+      1.9467098970089758
+     ],
+     [
+      7,
+      5,
+      0.98,
+      26.784636215404728
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_006.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "063296",
+   "digits": [
+    0,
+    6,
+    3,
+    2,
+    9,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": 0.146,
+    "alpha": 1.089,
+    "beta": 11.16,
+    "blur": 0.089,
+    "noise": 4.81,
+    "rotate": -2.03,
+    "scale": 1.597,
+    "jpeg": 0,
+    "fills": [
+     [
+      0,
+      0,
+      0.99,
+      325.8928927895105
+     ],
+     [
+      6,
+      1,
+      0.8,
+      82.036406940563
+     ],
+     [
+      3,
+      2,
+      0.84,
+      null
+     ],
+     [
+      2,
+      3,
+      0.82,
+      45.79768524765888
+     ],
+     [
+      9,
+      4,
+      0.88,
+      301.7695484604199
+     ],
+     [
+      6,
+      5,
+      1.0,
+      160.90672089794452
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_007.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "978352",
+   "digits": [
+    9,
+    7,
+    8,
+    3,
+    5,
+    2
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.167,
+    "alpha": 0.975,
+    "beta": 10.12,
+    "blur": 0.247,
+    "noise": 1.51,
+    "rotate": -0.9,
+    "scale": 0.988,
+    "jpeg": 65,
+    "fills": [
+     [
+      9,
+      0,
+      0.95,
+      160.21501161552183
+     ],
+     [
+      7,
+      1,
+      0.88,
+      235.62612623487925
+     ],
+     [
+      8,
+      2,
+      0.89,
+      134.33388941930926
+     ],
+     [
+      3,
+      3,
+      0.83,
+      null
+     ],
+     [
+      5,
+      4,
+      0.84,
+      308.35608488199875
+     ],
+     [
+      2,
+      5,
+      0.98,
+      91.2267924829212
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_008.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "105721",
+   "digits": [
+    1,
+    0,
+    5,
+    7,
+    2,
+    1
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.175,
+    "alpha": 0.9,
+    "beta": -13.69,
+    "blur": 0.635,
+    "noise": 2.84,
+    "rotate": -2.78,
+    "scale": 0.967,
+    "jpeg": 92,
+    "fills": [
+     [
+      1,
+      0,
+      0.9,
+      188.8426959035581
+     ],
+     [
+      0,
+      1,
+      0.95,
+      104.2297685402276
+     ],
+     [
+      5,
+      2,
+      0.9,
+      333.8880031212238
+     ],
+     [
+      7,
+      3,
+      0.98,
+      310.72267238289186
+     ],
+     [
+      2,
+      4,
+      0.82,
+      93.07883776231338
+     ],
+     [
+      1,
+      5,
+      0.85,
+      211.5145766244314
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_009.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "779393",
+   "digits": [
+    7,
+    7,
+    9,
+    3,
+    9,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.003,
+    "alpha": 0.92,
+    "beta": 0.39,
+    "blur": 0.119,
+    "noise": 0.73,
+    "rotate": -4.82,
+    "scale": 1.006,
+    "jpeg": 0,
+    "fills": [
+     [
+      7,
+      0,
+      0.89,
+      336.00542702107424
+     ],
+     [
+      7,
+      1,
+      0.94,
+      358.2862040567505
+     ],
+     [
+      9,
+      2,
+      0.83,
+      318.02174306489326
+     ],
+     [
+      3,
+      3,
+      0.95,
+      236.3464854310922
+     ],
+     [
+      9,
+      4,
+      0.84,
+      298.5138650988125
+     ],
+     [
+      3,
+      5,
+      0.81,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "file": "partial_010.png",
+   "mode": "region",
+   "category": "partial",
+   "sbd": "419780",
+   "digits": [
+    4,
+    1,
+    9,
+    7,
+    8,
+    0
+   ],
+   "warnings": [],
+   "params": {
+    "gradient": -0.093,
+    "alpha": 0.896,
+    "beta": 0.88,
+    "blur": 0.087,
+    "noise": 1.27,
+    "rotate": 2.13,
+    "scale": 0.894,
+    "jpeg": 80,
+    "fills": [
+     [
+      4,
+      0,
+      0.89,
+      169.19947904932093
+     ],
+     [
+      1,
+      1,
+      0.91,
+      47.672833184500874
+     ],
+     [
+      9,
+      2,
+      1.0,
+      15.5264015221295
+     ],
+     [
+      7,
+      3,
+      1.0,
+      null
+     ],
+     [
+      8,
+      4,
+      0.82,
+      null
+     ],
+     [
+      0,
+      5,
+      0.95,
+      90.01358920398684
+     ]
+    ]
+   }
+  },
+  {
+   "file": "multi_001.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "543878",
+   "digits": [
+    5,
+    4,
+    3,
+    8,
+    7,
+    8
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 2,
+     "chosen": 4
+    }
+   ],
+   "params": {
+    "gradient": 0.113,
+    "alpha": 0.936,
+    "beta": 9.45,
+    "blur": 0.264,
+    "noise": 6.07,
+    "rotate": 0.95,
+    "scale": 0.811,
+    "jpeg": 65,
+    "fills": [
+     [
+      5,
+      0,
+      1.0
+     ],
+     [
+      4,
+      1,
+      1.2
+     ],
+     [
+      3,
+      2,
+      1.14
+     ],
+     [
+      8,
+      3,
+      1.11
+     ],
+     [
+      7,
+      4,
+      0.95
+     ],
+     [
+      8,
+      5,
+      1.01
+     ],
+     [
+      9,
+      1,
+      0.85
+     ]
+    ],
+    "multi_col": 2,
+    "multi_other_row": 9
+   }
+  },
+  {
+   "file": "multi_002.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "417675",
+   "digits": [
+    4,
+    1,
+    7,
+    6,
+    7,
+    5
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 4,
+     "chosen": 6
+    }
+   ],
+   "params": {
+    "gradient": -0.098,
+    "alpha": 0.957,
+    "beta": -7.33,
+    "blur": 0.41,
+    "noise": 3.99,
+    "rotate": -1.85,
+    "scale": 0.857,
+    "jpeg": 92,
+    "fills": [
+     [
+      4,
+      0,
+      0.91
+     ],
+     [
+      1,
+      1,
+      0.93
+     ],
+     [
+      7,
+      2,
+      1.1
+     ],
+     [
+      6,
+      3,
+      1.2
+     ],
+     [
+      7,
+      4,
+      0.97
+     ],
+     [
+      5,
+      5,
+      1.07
+     ],
+     [
+      7,
+      3,
+      0.85
+     ]
+    ],
+    "multi_col": 4,
+    "multi_other_row": 7
+   }
+  },
+  {
+   "file": "multi_003.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "906235",
+   "digits": [
+    9,
+    0,
+    6,
+    2,
+    3,
+    5
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 5,
+     "chosen": 3
+    }
+   ],
+   "params": {
+    "gradient": -0.053,
+    "alpha": 1.06,
+    "beta": 11.15,
+    "blur": 0.155,
+    "noise": 4.86,
+    "rotate": -0.3,
+    "scale": 1.111,
+    "jpeg": 80,
+    "fills": [
+     [
+      9,
+      0,
+      0.92
+     ],
+     [
+      0,
+      1,
+      1.01
+     ],
+     [
+      6,
+      2,
+      0.94
+     ],
+     [
+      2,
+      3,
+      1.15
+     ],
+     [
+      3,
+      4,
+      1.2
+     ],
+     [
+      5,
+      5,
+      1.12
+     ],
+     [
+      0,
+      4,
+      0.85
+     ]
+    ],
+    "multi_col": 5,
+    "multi_other_row": 0
+   }
+  },
+  {
+   "file": "multi_004.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "485542",
+   "digits": [
+    4,
+    8,
+    5,
+    5,
+    4,
+    2
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 4,
+     "chosen": 5
+    }
+   ],
+   "params": {
+    "gradient": -0.038,
+    "alpha": 0.913,
+    "beta": -5.69,
+    "blur": 0.458,
+    "noise": 3.39,
+    "rotate": 1.76,
+    "scale": 1.501,
+    "jpeg": 50,
+    "fills": [
+     [
+      4,
+      0,
+      1.02
+     ],
+     [
+      8,
+      1,
+      0.97
+     ],
+     [
+      5,
+      2,
+      1.1
+     ],
+     [
+      5,
+      3,
+      1.2
+     ],
+     [
+      4,
+      4,
+      1.02
+     ],
+     [
+      2,
+      5,
+      0.93
+     ],
+     [
+      4,
+      3,
+      0.85
+     ]
+    ],
+    "multi_col": 4,
+    "multi_other_row": 4
+   }
+  },
+  {
+   "file": "multi_005.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "054483",
+   "digits": [
+    0,
+    5,
+    4,
+    4,
+    8,
+    3
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 6,
+     "chosen": 3
+    }
+   ],
+   "params": {
+    "gradient": -0.014,
+    "alpha": 1.027,
+    "beta": -9.07,
+    "blur": 0.672,
+    "noise": 2.52,
+    "rotate": -4.65,
+    "scale": 0.833,
+    "jpeg": 65,
+    "fills": [
+     [
+      0,
+      0,
+      0.94
+     ],
+     [
+      5,
+      1,
+      1.06
+     ],
+     [
+      4,
+      2,
+      0.97
+     ],
+     [
+      4,
+      3,
+      0.9
+     ],
+     [
+      8,
+      4,
+      1.04
+     ],
+     [
+      3,
+      5,
+      1.2
+     ],
+     [
+      9,
+      5,
+      0.85
+     ]
+    ],
+    "multi_col": 6,
+    "multi_other_row": 9
+   }
+  },
+  {
+   "file": "multi_006.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "907164",
+   "digits": [
+    9,
+    0,
+    7,
+    1,
+    6,
+    4
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 5,
+     "chosen": 6
+    }
+   ],
+   "params": {
+    "gradient": 0.124,
+    "alpha": 0.932,
+    "beta": 9.9,
+    "blur": 0.595,
+    "noise": 2.09,
+    "rotate": -1.6,
+    "scale": 1.102,
+    "jpeg": 0,
+    "fills": [
+     [
+      9,
+      0,
+      0.96
+     ],
+     [
+      0,
+      1,
+      1.08
+     ],
+     [
+      7,
+      2,
+      1.07
+     ],
+     [
+      1,
+      3,
+      1.15
+     ],
+     [
+      6,
+      4,
+      1.2
+     ],
+     [
+      4,
+      5,
+      1.12
+     ],
+     [
+      1,
+      4,
+      0.85
+     ]
+    ],
+    "multi_col": 5,
+    "multi_other_row": 1
+   }
+  },
+  {
+   "file": "multi_007.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "675808",
+   "digits": [
+    6,
+    7,
+    5,
+    8,
+    0,
+    8
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 2,
+     "chosen": 7
+    }
+   ],
+   "params": {
+    "gradient": -0.174,
+    "alpha": 1.001,
+    "beta": 5.1,
+    "blur": 0.208,
+    "noise": 4.0,
+    "rotate": 4.58,
+    "scale": 1.462,
+    "jpeg": 65,
+    "fills": [
+     [
+      6,
+      0,
+      0.97
+     ],
+     [
+      7,
+      1,
+      1.2
+     ],
+     [
+      5,
+      2,
+      0.97
+     ],
+     [
+      8,
+      3,
+      0.99
+     ],
+     [
+      0,
+      4,
+      0.94
+     ],
+     [
+      8,
+      5,
+      1.02
+     ],
+     [
+      0,
+      1,
+      0.85
+     ]
+    ],
+    "multi_col": 2,
+    "multi_other_row": 0
+   }
+  },
+  {
+   "file": "multi_008.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "868963",
+   "digits": [
+    8,
+    6,
+    8,
+    9,
+    6,
+    3
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 4,
+     "chosen": 9
+    }
+   ],
+   "params": {
+    "gradient": -0.157,
+    "alpha": 1.052,
+    "beta": -6.49,
+    "blur": 0.772,
+    "noise": 4.18,
+    "rotate": -2.06,
+    "scale": 1.508,
+    "jpeg": 50,
+    "fills": [
+     [
+      8,
+      0,
+      1.1
+     ],
+     [
+      6,
+      1,
+      1.03
+     ],
+     [
+      8,
+      2,
+      1.13
+     ],
+     [
+      9,
+      3,
+      1.2
+     ],
+     [
+      6,
+      4,
+      1.01
+     ],
+     [
+      3,
+      5,
+      1.1
+     ],
+     [
+      8,
+      3,
+      0.85
+     ]
+    ],
+    "multi_col": 4,
+    "multi_other_row": 8
+   }
+  },
+  {
+   "file": "multi_009.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "371724",
+   "digits": [
+    3,
+    7,
+    1,
+    7,
+    2,
+    4
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 4,
+     "chosen": 7
+    }
+   ],
+   "params": {
+    "gradient": -0.085,
+    "alpha": 1.051,
+    "beta": 2.37,
+    "blur": 0.308,
+    "noise": 1.37,
+    "rotate": 4.9,
+    "scale": 1.175,
+    "jpeg": 80,
+    "fills": [
+     [
+      3,
+      0,
+      0.91
+     ],
+     [
+      7,
+      1,
+      1.03
+     ],
+     [
+      1,
+      2,
+      1.13
+     ],
+     [
+      7,
+      3,
+      1.2
+     ],
+     [
+      2,
+      4,
+      1.07
+     ],
+     [
+      4,
+      5,
+      1.04
+     ],
+     [
+      0,
+      3,
+      0.85
+     ]
+    ],
+    "multi_col": 4,
+    "multi_other_row": 0
+   }
+  },
+  {
+   "file": "multi_010.png",
+   "mode": "region",
+   "category": "multi",
+   "sbd": "156707",
+   "digits": [
+    1,
+    5,
+    6,
+    7,
+    0,
+    7
+   ],
+   "warnings": [
+    {
+     "code": "multi_mark",
+     "col": 1,
+     "chosen": 1
+    }
+   ],
+   "params": {
+    "gradient": -0.127,
+    "alpha": 1.07,
+    "beta": -1.97,
+    "blur": 0.778,
+    "noise": 1.13,
+    "rotate": -1.62,
+    "scale": 0.959,
+    "jpeg": 0,
+    "fills": [
+     [
+      1,
+      0,
+      1.2
+     ],
+     [
+      5,
+      1,
+      0.92
+     ],
+     [
+      6,
+      2,
+      1.12
+     ],
+     [
+      7,
+      3,
+      1.07
+     ],
+     [
+      0,
+      4,
+      0.96
+     ],
+     [
+      7,
+      5,
+      0.91
+     ],
+     [
+      8,
+      0,
+      0.85
+     ]
+    ],
+    "multi_col": 1,
+    "multi_other_row": 8
+   }
+  },
+  {
+   "file": "empty_001.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    8,
+    null,
+    9,
+    6,
+    7,
+    8
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 2
+    }
+   ],
+   "params": {
+    "gradient": 0.019,
+    "alpha": 0.895,
+    "beta": -8.05,
+    "blur": 0.859,
+    "noise": 4.59,
+    "rotate": -0.38,
+    "scale": 1.277,
+    "jpeg": 50,
+    "fills": [
+     [
+      8,
+      0,
+      1.05
+     ],
+     [
+      9,
+      2,
+      1.14
+     ],
+     [
+      6,
+      3,
+      1.06
+     ],
+     [
+      7,
+      4,
+      1.07
+     ],
+     [
+      8,
+      5,
+      1.09
+     ]
+    ],
+    "empty_col": 2
+   }
+  },
+  {
+   "file": "empty_002.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    null,
+    4,
+    5,
+    4,
+    3,
+    4
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 1
+    }
+   ],
+   "params": {
+    "gradient": 0.041,
+    "alpha": 1.014,
+    "beta": 3.26,
+    "blur": 0.617,
+    "noise": 3.55,
+    "rotate": 4.08,
+    "scale": 1.105,
+    "jpeg": 0,
+    "fills": [
+     [
+      4,
+      1,
+      1.04
+     ],
+     [
+      5,
+      2,
+      1.04
+     ],
+     [
+      4,
+      3,
+      0.97
+     ],
+     [
+      3,
+      4,
+      1.08
+     ],
+     [
+      4,
+      5,
+      1.15
+     ]
+    ],
+    "empty_col": 1
+   }
+  },
+  {
+   "file": "empty_003.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    0,
+    3,
+    3,
+    null,
+    1,
+    3
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 4
+    }
+   ],
+   "params": {
+    "gradient": 0.158,
+    "alpha": 0.95,
+    "beta": -7.9,
+    "blur": 0.673,
+    "noise": 6.62,
+    "rotate": 2.67,
+    "scale": 0.933,
+    "jpeg": 0,
+    "fills": [
+     [
+      0,
+      0,
+      1.08
+     ],
+     [
+      3,
+      1,
+      1.14
+     ],
+     [
+      3,
+      2,
+      1.07
+     ],
+     [
+      1,
+      4,
+      1.12
+     ],
+     [
+      3,
+      5,
+      1.05
+     ]
+    ],
+    "empty_col": 4
+   }
+  },
+  {
+   "file": "empty_004.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    7,
+    2,
+    7,
+    0,
+    3,
+    null
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 6
+    }
+   ],
+   "params": {
+    "gradient": -0.125,
+    "alpha": 0.944,
+    "beta": 4.02,
+    "blur": 0.731,
+    "noise": 1.29,
+    "rotate": 3.0,
+    "scale": 0.966,
+    "jpeg": 80,
+    "fills": [
+     [
+      7,
+      0,
+      1.06
+     ],
+     [
+      2,
+      1,
+      1.13
+     ],
+     [
+      7,
+      2,
+      1.09
+     ],
+     [
+      0,
+      3,
+      1.05
+     ],
+     [
+      3,
+      4,
+      1.05
+     ]
+    ],
+    "empty_col": 6
+   }
+  },
+  {
+   "file": "empty_005.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    3,
+    9,
+    3,
+    null,
+    1,
+    7
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 4
+    }
+   ],
+   "params": {
+    "gradient": 0.029,
+    "alpha": 1.044,
+    "beta": -0.56,
+    "blur": 0.193,
+    "noise": 2.42,
+    "rotate": 1.16,
+    "scale": 0.84,
+    "jpeg": 65,
+    "fills": [
+     [
+      3,
+      0,
+      1.14
+     ],
+     [
+      9,
+      1,
+      0.96
+     ],
+     [
+      3,
+      2,
+      1.13
+     ],
+     [
+      1,
+      4,
+      1.07
+     ],
+     [
+      7,
+      5,
+      0.99
+     ]
+    ],
+    "empty_col": 4
+   }
+  },
+  {
+   "file": "empty_006.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    2,
+    7,
+    4,
+    null,
+    4,
+    1
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 4
+    }
+   ],
+   "params": {
+    "gradient": -0.077,
+    "alpha": 1.009,
+    "beta": -10.32,
+    "blur": 0.048,
+    "noise": 4.78,
+    "rotate": -0.03,
+    "scale": 1.151,
+    "jpeg": 50,
+    "fills": [
+     [
+      2,
+      0,
+      0.96
+     ],
+     [
+      7,
+      1,
+      0.97
+     ],
+     [
+      4,
+      2,
+      1.07
+     ],
+     [
+      4,
+      4,
+      1.01
+     ],
+     [
+      1,
+      5,
+      1.11
+     ]
+    ],
+    "empty_col": 4
+   }
+  },
+  {
+   "file": "empty_007.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    null,
+    9,
+    4,
+    5,
+    9,
+    4
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 1
+    }
+   ],
+   "params": {
+    "gradient": 0.073,
+    "alpha": 0.899,
+    "beta": 11.14,
+    "blur": 0.123,
+    "noise": 1.77,
+    "rotate": 2.74,
+    "scale": 1.528,
+    "jpeg": 80,
+    "fills": [
+     [
+      9,
+      1,
+      1.03
+     ],
+     [
+      4,
+      2,
+      1.13
+     ],
+     [
+      5,
+      3,
+      0.98
+     ],
+     [
+      9,
+      4,
+      1.0
+     ],
+     [
+      4,
+      5,
+      1.03
+     ]
+    ],
+    "empty_col": 1
+   }
+  },
+  {
+   "file": "empty_008.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    7,
+    3,
+    9,
+    3,
+    null,
+    5
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 5
+    }
+   ],
+   "params": {
+    "gradient": 0.124,
+    "alpha": 0.982,
+    "beta": -0.66,
+    "blur": 0.787,
+    "noise": 1.95,
+    "rotate": -0.74,
+    "scale": 1.483,
+    "jpeg": 80,
+    "fills": [
+     [
+      7,
+      0,
+      1.06
+     ],
+     [
+      3,
+      1,
+      1.02
+     ],
+     [
+      9,
+      2,
+      1.06
+     ],
+     [
+      3,
+      3,
+      1.13
+     ],
+     [
+      5,
+      5,
+      0.97
+     ]
+    ],
+    "empty_col": 5
+   }
+  },
+  {
+   "file": "empty_009.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    7,
+    2,
+    3,
+    1,
+    6,
+    null
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 6
+    }
+   ],
+   "params": {
+    "gradient": 0.177,
+    "alpha": 1.113,
+    "beta": 0.75,
+    "blur": 0.395,
+    "noise": 6.63,
+    "rotate": 3.72,
+    "scale": 0.938,
+    "jpeg": 65,
+    "fills": [
+     [
+      7,
+      0,
+      1.02
+     ],
+     [
+      2,
+      1,
+      1.01
+     ],
+     [
+      3,
+      2,
+      1.13
+     ],
+     [
+      1,
+      3,
+      1.12
+     ],
+     [
+      6,
+      4,
+      0.96
+     ]
+    ],
+    "empty_col": 6
+   }
+  },
+  {
+   "file": "empty_010.png",
+   "mode": "region",
+   "category": "empty",
+   "sbd": null,
+   "digits": [
+    5,
+    6,
+    5,
+    3,
+    null,
+    4
+   ],
+   "warnings": [
+    {
+     "code": "empty_column",
+     "col": 5
+    }
+   ],
+   "params": {
+    "gradient": -0.062,
+    "alpha": 1.008,
+    "beta": -10.87,
+    "blur": 0.461,
+    "noise": 4.19,
+    "rotate": 3.32,
+    "scale": 1.171,
+    "jpeg": 50,
+    "fills": [
+     [
+      5,
+      0,
+      1.03
+     ],
+     [
+      6,
+      1,
+      1.13
+     ],
+     [
+      5,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.07
+     ],
+     [
+      4,
+      5,
+      0.96
+     ]
+    ],
+    "empty_col": 5
+   }
+  },
+  {
+   "file": "page_001.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "029961",
+   "digits": [
+    0,
+    2,
+    9,
+    9,
+    6,
+    1
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.503,
+    "grid_pos": [
+     75,
+     383,
+     323,
+     711
+    ],
+    "gradient": -0.058,
+    "blur": 0.214,
+    "noise": 4.1,
+    "rotate": 3.19,
+    "jpeg": 0,
+    "fills": [
+     [
+      0,
+      0,
+      1.0
+     ],
+     [
+      2,
+      1,
+      0.93
+     ],
+     [
+      9,
+      2,
+      1.15
+     ],
+     [
+      9,
+      3,
+      1.14
+     ],
+     [
+      6,
+      4,
+      1.03
+     ],
+     [
+      1,
+      5,
+      0.97
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_002.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "433374",
+   "digits": [
+    4,
+    3,
+    3,
+    3,
+    7,
+    4
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.165,
+    "grid_pos": [
+     147,
+     350,
+     279,
+     615
+    ],
+    "gradient": 0.138,
+    "blur": 0.081,
+    "noise": 2.01,
+    "rotate": 0.13,
+    "jpeg": 60,
+    "fills": [
+     [
+      4,
+      0,
+      1.02
+     ],
+     [
+      3,
+      1,
+      0.98
+     ],
+     [
+      3,
+      2,
+      1.11
+     ],
+     [
+      3,
+      3,
+      0.97
+     ],
+     [
+      7,
+      4,
+      0.92
+     ],
+     [
+      4,
+      5,
+      1.12
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_003.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "764673",
+   "digits": [
+    7,
+    6,
+    4,
+    6,
+    7,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.203,
+    "grid_pos": [
+     91,
+     386,
+     284,
+     626
+    ],
+    "gradient": 0.108,
+    "blur": 0.008,
+    "noise": 4.14,
+    "rotate": 2.03,
+    "jpeg": 0,
+    "fills": [
+     [
+      7,
+      0,
+      1.01
+     ],
+     [
+      6,
+      1,
+      1.01
+     ],
+     [
+      4,
+      2,
+      0.91
+     ],
+     [
+      6,
+      3,
+      1.09
+     ],
+     [
+      7,
+      4,
+      0.99
+     ],
+     [
+      3,
+      5,
+      1.03
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_004.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "417356",
+   "digits": [
+    4,
+    1,
+    7,
+    3,
+    5,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.34,
+    "grid_pos": [
+     100,
+     381,
+     302,
+     665
+    ],
+    "gradient": 0.025,
+    "blur": 0.126,
+    "noise": 2.94,
+    "rotate": 2.3,
+    "jpeg": 0,
+    "fills": [
+     [
+      4,
+      0,
+      1.06
+     ],
+     [
+      1,
+      1,
+      1.07
+     ],
+     [
+      7,
+      2,
+      1.13
+     ],
+     [
+      3,
+      3,
+      1.1
+     ],
+     [
+      5,
+      4,
+      0.93
+     ],
+     [
+      6,
+      5,
+      0.99
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_005.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "920179",
+   "digits": [
+    9,
+    2,
+    0,
+    1,
+    7,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.84,
+    "grid_pos": [
+     111,
+     365,
+     237,
+     523
+    ],
+    "gradient": 0.146,
+    "blur": 0.054,
+    "noise": 4.49,
+    "rotate": 3.49,
+    "jpeg": 60,
+    "fills": [
+     [
+      9,
+      0,
+      0.98
+     ],
+     [
+      2,
+      1,
+      0.91
+     ],
+     [
+      0,
+      2,
+      0.98
+     ],
+     [
+      1,
+      3,
+      0.97
+     ],
+     [
+      7,
+      4,
+      0.91
+     ],
+     [
+      9,
+      5,
+      1.05
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_006.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "108279",
+   "digits": [
+    1,
+    0,
+    8,
+    2,
+    7,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.026,
+    "grid_pos": [
+     82,
+     361,
+     261,
+     575
+    ],
+    "gradient": -0.075,
+    "blur": 0.438,
+    "noise": 1.26,
+    "rotate": -0.75,
+    "jpeg": 88,
+    "fills": [
+     [
+      1,
+      0,
+      0.93
+     ],
+     [
+      0,
+      1,
+      1.08
+     ],
+     [
+      8,
+      2,
+      1.07
+     ],
+     [
+      2,
+      3,
+      0.98
+     ],
+     [
+      7,
+      4,
+      1.03
+     ],
+     [
+      9,
+      5,
+      0.9
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_007.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "883790",
+   "digits": [
+    8,
+    8,
+    3,
+    7,
+    9,
+    0
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.912,
+    "grid_pos": [
+     88,
+     429,
+     247,
+     543
+    ],
+    "gradient": 0.114,
+    "blur": 0.495,
+    "noise": 4.3,
+    "rotate": 2.7,
+    "jpeg": 75,
+    "fills": [
+     [
+      8,
+      0,
+      1.11
+     ],
+     [
+      8,
+      1,
+      0.97
+     ],
+     [
+      3,
+      2,
+      1.03
+     ],
+     [
+      7,
+      3,
+      0.92
+     ],
+     [
+      9,
+      4,
+      0.91
+     ],
+     [
+      0,
+      5,
+      1.12
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_008.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "940960",
+   "digits": [
+    9,
+    4,
+    0,
+    9,
+    6,
+    0
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.973,
+    "grid_pos": [
+     145,
+     425,
+     255,
+     560
+    ],
+    "gradient": -0.049,
+    "blur": 0.382,
+    "noise": 1.68,
+    "rotate": -2.36,
+    "jpeg": 0,
+    "fills": [
+     [
+      9,
+      0,
+      1.02
+     ],
+     [
+      4,
+      1,
+      1.11
+     ],
+     [
+      0,
+      2,
+      1.07
+     ],
+     [
+      9,
+      3,
+      1.03
+     ],
+     [
+      6,
+      4,
+      1.04
+     ],
+     [
+      0,
+      5,
+      1.02
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_009.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "444928",
+   "digits": [
+    4,
+    4,
+    4,
+    9,
+    2,
+    8
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.878,
+    "grid_pos": [
+     103,
+     429,
+     242,
+     533
+    ],
+    "gradient": 0.048,
+    "blur": 0.116,
+    "noise": 3.89,
+    "rotate": -2.15,
+    "jpeg": 75,
+    "fills": [
+     [
+      4,
+      0,
+      1.06
+     ],
+     [
+      4,
+      1,
+      0.92
+     ],
+     [
+      4,
+      2,
+      0.94
+     ],
+     [
+      9,
+      3,
+      1.12
+     ],
+     [
+      2,
+      4,
+      1.12
+     ],
+     [
+      8,
+      5,
+      0.94
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_010.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "214592",
+   "digits": [
+    2,
+    1,
+    4,
+    5,
+    9,
+    2
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.895,
+    "grid_pos": [
+     143,
+     400,
+     244,
+     538
+    ],
+    "gradient": -0.123,
+    "blur": 0.352,
+    "noise": 4.5,
+    "rotate": -2.8,
+    "jpeg": 0,
+    "fills": [
+     [
+      2,
+      0,
+      0.95
+     ],
+     [
+      1,
+      1,
+      0.95
+     ],
+     [
+      4,
+      2,
+      0.97
+     ],
+     [
+      5,
+      3,
+      1.02
+     ],
+     [
+      9,
+      4,
+      1.11
+     ],
+     [
+      2,
+      5,
+      1.08
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_011.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "320664",
+   "digits": [
+    3,
+    2,
+    0,
+    6,
+    6,
+    4
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.461,
+    "grid_pos": [
+     94,
+     398,
+     317,
+     699
+    ],
+    "gradient": 0.087,
+    "blur": 0.321,
+    "noise": 4.89,
+    "rotate": -0.58,
+    "jpeg": 0,
+    "fills": [
+     [
+      3,
+      0,
+      1.13
+     ],
+     [
+      2,
+      1,
+      1.14
+     ],
+     [
+      0,
+      2,
+      1.02
+     ],
+     [
+      6,
+      3,
+      1.0
+     ],
+     [
+      6,
+      4,
+      1.05
+     ],
+     [
+      4,
+      5,
+      1.11
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_012.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "561636",
+   "digits": [
+    5,
+    6,
+    1,
+    6,
+    3,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.129,
+    "grid_pos": [
+     70,
+     361,
+     275,
+     605
+    ],
+    "gradient": 0.049,
+    "blur": 0.016,
+    "noise": 1.87,
+    "rotate": -2.63,
+    "jpeg": 60,
+    "fills": [
+     [
+      5,
+      0,
+      1.02
+     ],
+     [
+      6,
+      1,
+      0.96
+     ],
+     [
+      1,
+      2,
+      1.1
+     ],
+     [
+      6,
+      3,
+      1.0
+     ],
+     [
+      3,
+      4,
+      1.15
+     ],
+     [
+      6,
+      5,
+      1.01
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_013.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "492510",
+   "digits": [
+    4,
+    9,
+    2,
+    5,
+    1,
+    0
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.559,
+    "grid_pos": [
+     119,
+     421,
+     330,
+     727
+    ],
+    "gradient": 0.07,
+    "blur": 0.388,
+    "noise": 0.12,
+    "rotate": -2.99,
+    "jpeg": 75,
+    "fills": [
+     [
+      4,
+      0,
+      1.02
+     ],
+     [
+      9,
+      1,
+      1.04
+     ],
+     [
+      2,
+      2,
+      0.94
+     ],
+     [
+      5,
+      3,
+      0.97
+     ],
+     [
+      1,
+      4,
+      0.97
+     ],
+     [
+      0,
+      5,
+      1.11
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_014.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "891614",
+   "digits": [
+    8,
+    9,
+    1,
+    6,
+    1,
+    4
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.452,
+    "grid_pos": [
+     133,
+     409,
+     316,
+     696
+    ],
+    "gradient": -0.129,
+    "blur": 0.595,
+    "noise": 0.95,
+    "rotate": -0.33,
+    "jpeg": 88,
+    "fills": [
+     [
+      8,
+      0,
+      1.07
+     ],
+     [
+      9,
+      1,
+      0.97
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      6,
+      3,
+      0.98
+     ],
+     [
+      1,
+      4,
+      1.0
+     ],
+     [
+      4,
+      5,
+      0.98
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_015.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "117613",
+   "digits": [
+    1,
+    1,
+    7,
+    6,
+    1,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.244,
+    "grid_pos": [
+     104,
+     363,
+     289,
+     637
+    ],
+    "gradient": 0.146,
+    "blur": 0.14,
+    "noise": 2.56,
+    "rotate": 1.45,
+    "jpeg": 60,
+    "fills": [
+     [
+      1,
+      0,
+      0.92
+     ],
+     [
+      1,
+      1,
+      0.93
+     ],
+     [
+      7,
+      2,
+      0.9
+     ],
+     [
+      6,
+      3,
+      0.98
+     ],
+     [
+      1,
+      4,
+      0.93
+     ],
+     [
+      3,
+      5,
+      1.05
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_016.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "642238",
+   "digits": [
+    6,
+    4,
+    2,
+    2,
+    3,
+    8
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.038,
+    "grid_pos": [
+     144,
+     417,
+     263,
+     579
+    ],
+    "gradient": -0.007,
+    "blur": 0.336,
+    "noise": 2.12,
+    "rotate": 3.43,
+    "jpeg": 88,
+    "fills": [
+     [
+      6,
+      0,
+      1.02
+     ],
+     [
+      4,
+      1,
+      1.1
+     ],
+     [
+      2,
+      2,
+      0.96
+     ],
+     [
+      2,
+      3,
+      0.9
+     ],
+     [
+      3,
+      4,
+      0.92
+     ],
+     [
+      8,
+      5,
+      1.12
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_017.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "642757",
+   "digits": [
+    6,
+    4,
+    2,
+    7,
+    5,
+    7
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.836,
+    "grid_pos": [
+     86,
+     413,
+     237,
+     521
+    ],
+    "gradient": 0.017,
+    "blur": 0.43,
+    "noise": 1.16,
+    "rotate": 2.04,
+    "jpeg": 75,
+    "fills": [
+     [
+      6,
+      0,
+      1.1
+     ],
+     [
+      4,
+      1,
+      1.0
+     ],
+     [
+      2,
+      2,
+      1.05
+     ],
+     [
+      7,
+      3,
+      0.91
+     ],
+     [
+      5,
+      4,
+      0.99
+     ],
+     [
+      7,
+      5,
+      1.06
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_018.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "710219",
+   "digits": [
+    7,
+    1,
+    0,
+    2,
+    1,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.122,
+    "grid_pos": [
+     97,
+     411,
+     274,
+     603
+    ],
+    "gradient": 0.148,
+    "blur": 0.306,
+    "noise": 1.23,
+    "rotate": 2.45,
+    "jpeg": 75,
+    "fills": [
+     [
+      7,
+      0,
+      1.09
+     ],
+     [
+      1,
+      1,
+      0.9
+     ],
+     [
+      0,
+      2,
+      1.08
+     ],
+     [
+      2,
+      3,
+      1.02
+     ],
+     [
+      1,
+      4,
+      1.05
+     ],
+     [
+      9,
+      5,
+      0.96
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_019.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "140917",
+   "digits": [
+    1,
+    4,
+    0,
+    9,
+    1,
+    7
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.155,
+    "grid_pos": [
+     115,
+     382,
+     278,
+     612
+    ],
+    "gradient": -0.128,
+    "blur": 0.181,
+    "noise": 4.0,
+    "rotate": 1.05,
+    "jpeg": 0,
+    "fills": [
+     [
+      1,
+      0,
+      0.96
+     ],
+     [
+      4,
+      1,
+      0.91
+     ],
+     [
+      0,
+      2,
+      0.96
+     ],
+     [
+      9,
+      3,
+      1.07
+     ],
+     [
+      1,
+      4,
+      1.06
+     ],
+     [
+      7,
+      5,
+      0.95
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_020.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "469541",
+   "digits": [
+    4,
+    6,
+    9,
+    5,
+    4,
+    1
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.943,
+    "grid_pos": [
+     99,
+     377,
+     251,
+     552
+    ],
+    "gradient": 0.097,
+    "blur": 0.035,
+    "noise": 1.54,
+    "rotate": -1.46,
+    "jpeg": 60,
+    "fills": [
+     [
+      4,
+      0,
+      1.05
+     ],
+     [
+      6,
+      1,
+      0.94
+     ],
+     [
+      9,
+      2,
+      0.91
+     ],
+     [
+      5,
+      3,
+      1.02
+     ],
+     [
+      4,
+      4,
+      1.1
+     ],
+     [
+      1,
+      5,
+      1.13
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_021.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "945535",
+   "digits": [
+    9,
+    4,
+    5,
+    5,
+    3,
+    5
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.553,
+    "grid_pos": [
+     82,
+     408,
+     329,
+     725
+    ],
+    "gradient": -0.056,
+    "blur": 0.5,
+    "noise": 0.02,
+    "rotate": -2.93,
+    "jpeg": 0,
+    "fills": [
+     [
+      9,
+      0,
+      1.09
+     ],
+     [
+      4,
+      1,
+      0.96
+     ],
+     [
+      5,
+      2,
+      0.93
+     ],
+     [
+      5,
+      3,
+      1.05
+     ],
+     [
+      3,
+      4,
+      1.0
+     ],
+     [
+      5,
+      5,
+      1.01
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_022.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "819756",
+   "digits": [
+    8,
+    1,
+    9,
+    7,
+    5,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.922,
+    "grid_pos": [
+     139,
+     383,
+     248,
+     546
+    ],
+    "gradient": 0.041,
+    "blur": 0.377,
+    "noise": 4.61,
+    "rotate": 1.8,
+    "jpeg": 0,
+    "fills": [
+     [
+      8,
+      0,
+      0.92
+     ],
+     [
+      1,
+      1,
+      1.05
+     ],
+     [
+      9,
+      2,
+      1.07
+     ],
+     [
+      7,
+      3,
+      0.96
+     ],
+     [
+      5,
+      4,
+      1.03
+     ],
+     [
+      6,
+      5,
+      1.14
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_023.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "349553",
+   "digits": [
+    3,
+    4,
+    9,
+    5,
+    5,
+    3
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.058,
+    "grid_pos": [
+     103,
+     419,
+     265,
+     584
+    ],
+    "gradient": -0.127,
+    "blur": 0.03,
+    "noise": 4.82,
+    "rotate": -2.79,
+    "jpeg": 88,
+    "fills": [
+     [
+      3,
+      0,
+      0.93
+     ],
+     [
+      4,
+      1,
+      0.95
+     ],
+     [
+      9,
+      2,
+      1.03
+     ],
+     [
+      5,
+      3,
+      0.98
+     ],
+     [
+      5,
+      4,
+      1.09
+     ],
+     [
+      3,
+      5,
+      1.11
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_024.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "325706",
+   "digits": [
+    3,
+    2,
+    5,
+    7,
+    0,
+    6
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 2.116,
+    "grid_pos": [
+     145,
+     378,
+     273,
+     601
+    ],
+    "gradient": -0.137,
+    "blur": 0.301,
+    "noise": 4.67,
+    "rotate": 2.81,
+    "jpeg": 75,
+    "fills": [
+     [
+      3,
+      0,
+      1.12
+     ],
+     [
+      2,
+      1,
+      0.92
+     ],
+     [
+      5,
+      2,
+      1.14
+     ],
+     [
+      7,
+      3,
+      1.1
+     ],
+     [
+      0,
+      4,
+      1.12
+     ],
+     [
+      6,
+      5,
+      1.09
+     ]
+    ]
+   }
+  },
+  {
+   "file": "page_025.png",
+   "mode": "page",
+   "category": "page",
+   "sbd": "350669",
+   "digits": [
+    3,
+    5,
+    0,
+    6,
+    6,
+    9
+   ],
+   "warnings": [],
+   "params": {
+    "grid_scale": 1.814,
+    "grid_pos": [
+     123,
+     355,
+     234,
+     515
+    ],
+    "gradient": 0.04,
+    "blur": 0.074,
+    "noise": 2.9,
+    "rotate": 2.65,
+    "jpeg": 0,
+    "fills": [
+     [
+      3,
+      0,
+      1.04
+     ],
+     [
+      5,
+      1,
+      0.92
+     ],
+     [
+      0,
+      2,
+      0.93
+     ],
+     [
+      6,
+      3,
+      1.09
+     ],
+     [
+      6,
+      4,
+      0.91
+     ],
+     [
+      9,
+      5,
+      0.98
+     ]
+    ]
+   }
+  }
+ ]
+}

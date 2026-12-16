@@ -1,0 +1,125 @@
+"""Phần (c): dò và cắt vùng số báo danh trên ảnh toàn trang (A4 dọc).
+
+Cách làm:
+1. Chuẩn hóa ánh sáng toàn trang, tính độ tối tương đối c so với giấy.
+2. Lọc cấu trúc "đường kẻ dài": mở hình thái với kernel ngang (1 x L) và dọc (L x 1)
+   với L lớn hơn nhiều so với đường kính bong bóng -> chỉ còn mạng đường kẻ của các bảng,
+   loại bỏ bong bóng rời, chữ, nhiễu.
+3. Gom thành phần liên thông -> các khung bảng ứng viên (không phải cả trang).
+4. Với từng ứng viên: cắt vùng ảnh kèm lề và thử định vị lưới 6x10 (prepare_region).
+   Chấm điểm ứng viên theo: độ khớp lưới + độ tương phản đường kẻ + ưu tiên nửa trên trang.
+5. Trả về ảnh vùng SBD đã cắt và thông tin ánh xạ về tọa độ trang gốc.
+"""
+
+import math
+
+import cv2
+import numpy as np
+
+from .config import Config
+from .errors import GridNotFoundError
+from .grid import compute_norm, prepare_region
+from .preprocess import to_gray
+
+
+def _line_map(norm: np.ndarray, paper: float, cfg: Config) -> np.ndarray:
+    """Bản đồ 'độ mạnh đường kẻ dài' trên toàn trang."""
+    h, w = norm.shape[:2]
+    c = np.clip(paper - norm, 0.0, 0.6).astype(np.float32)
+    cs = cv2.GaussianBlur(c, (0, 0), 1.0)
+    L = int(max(cfg.page_line_len_min, round(cfg.page_line_len_factor * min(h, w))))
+    oh = cv2.morphologyEx(cs, cv2.MORPH_OPEN,
+                          cv2.getStructuringElement(cv2.MORPH_RECT, (L, 1)))
+    ov = cv2.morphologyEx(cs, cv2.MORPH_OPEN,
+                          cv2.getStructuringElement(cv2.MORPH_RECT, (1, L)))
+    return np.clip(oh + ov, 0.0, None)
+
+
+def _candidate_tables(line_map: np.ndarray, cfg: Config) -> list:
+    """Tìm các khung bảng ứng viên (bbox) từ bản đồ đường kẻ."""
+    h, w = line_map.shape[:2]
+    pos = line_map[line_map > 0.01]
+    if pos.size < 200:
+        return []
+    thr = max(0.012, 0.35 * float(np.percentile(pos, 90)))
+    bin_img = (line_map > thr).astype(np.uint8) * 255
+    bin_img = cv2.dilate(bin_img, np.ones((5, 5), np.uint8))
+    n, _labels, stats, _cents = cv2.connectedComponentsWithStats(bin_img, 8)
+    out = []
+    for i in range(1, n):
+        x, y, bw, bh, area = stats[i]
+        if bw < cfg.page_min_width_ratio * w or bh < cfg.page_min_height_ratio * h:
+            continue
+        if bw > 0.97 * w and bh > 0.97 * h:
+            continue
+        out.append((int(x), int(y), int(bw), int(bh)))
+    return out
+
+
+def locate_sbd_region(img: np.ndarray, cfg: Config):
+    """Dò lưới SBD 6x10 trên ảnh toàn trang và cắt vùng SBD.
+
+    Trả về (crop BGR, meta dict):
+        meta: bbox (x0,y0,x1,y1) trên trang gốc, corners_orig, offset, angle,
+              support, spacing_cv, line_contrast, n_candidates.
+    """
+    if img is None:
+        raise ValueError("Ảnh đầu vào là None")
+    if img.ndim == 2:
+        img = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+    gray = to_gray(img)
+    h, w = gray.shape[:2]
+    norm, paper, _k = compute_norm(gray, cfg)
+    lmap = _line_map(norm, paper, cfg)
+    cands = _candidate_tables(lmap, cfg)
+    if not cands:
+        raise GridNotFoundError(
+            "Không phát hiện khung bảng nào trên trang (không đủ cấu trúc đường kẻ dài)")
+
+    best = None
+    for (x, y, bw, bh) in cands:
+        margin = int(max(6, round(cfg.page_margin_factor * 0.25 * min(bw, bh))))
+        x0 = max(0, x - margin)
+        y0 = max(0, y - margin)
+        x1 = min(w, x + bw + margin)
+        y1 = min(h, y + bh + margin)
+        crop = img[y0:y1, x0:x1]
+        try:
+            geom = prepare_region(crop, cfg)
+        except GridNotFoundError:
+            continue
+        lat = geom.lattice
+        cy = (y0 + y1) / 2.0
+        cx = (x0 + x1) / 2.0
+        score = (lat.support / float(cfg.n_cols * cfg.n_rows)
+                 + 0.20 * min(lat.line_contrast, 1.5)
+                 - 2.0 * lat.spacing_cv)
+        if cy < cfg.page_top_bias_y * h:
+            score += cfg.page_top_bonus
+        # ưu tiên vùng có lưới chiếm phần lớn vùng cắt (bảng SBD thật sự nằm trong khung)
+        fill_ratio = (lat.xs[-1] - lat.xs[0] + lat.dx) * (lat.ys[-1] - lat.ys[0] + lat.dy) / float(bw * bh)
+        score += 0.10 * min(fill_ratio, 1.5)
+        cand = {"score": float(score), "crop": crop, "bbox": (x0, y0, x1, y1),
+                "geom": geom, "cx": cx, "cy": cy}
+        if best is None or cand["score"] > best["score"]:
+            best = cand
+
+    if best is None:
+        raise GridNotFoundError(
+            f"Đã xét {len(cands)} khung bảng nhưng không khung nào chứa lưới "
+            f"{cfg.n_cols}x{cfg.n_rows} hợp lệ")
+
+    x0, y0, x1, y1 = best["bbox"]
+    geom = best["geom"]
+    meta = {
+        "bbox": [int(x0), int(y0), int(x1), int(y1)],
+        "corners_orig": [[x0, y0], [x1, y0], [x1, y1], [x0, y1]],
+        "offset": [int(x0), int(y0)],
+        "angle": float(geom.angle),
+        "support": int(geom.lattice.support),
+        "spacing_cv": round(float(geom.lattice.spacing_cv), 4),
+        "line_contrast": round(float(geom.lattice.line_contrast), 4),
+        "n_candidates": int(len(cands)),
+        "score": round(float(best["score"]), 4),
+    }
+    return best["crop"], meta
