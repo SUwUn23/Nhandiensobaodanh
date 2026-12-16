@@ -29,10 +29,11 @@ def run_one(img_path: Path, out_dir: Path, stem: str, cfg: Config) -> dict:
     cv2.imwrite(str(out_dir / f"{stem}_annotated.png"), annotate(img, res, cfg))
     (out_dir / f"{stem}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2),
                                           encoding="utf-8")
-    (out_dir / f"{stem}.txt").write_text(res["sbd"] + "\n", encoding="utf-8")
+    (out_dir / f"{stem}.txt").write_text((res["sbd"] or res["sbd_pattern"]) + "\n", encoding="utf-8")
     if cfg.debug and info:
         save_debug(out_dir / "debug", stem, img, res, info, cfg)
-    print(f"[{stem}] SBD = {res['sbd']} | mode = {res['mode']} | "
+    sbd_txt = res["sbd"] if res.get("sbd") else f"KHONG XAC DINH (mau {res.get('sbd_pattern')})"
+    print(f"[{stem}] SBD = {sbd_txt} | trạng thái = {res.get('status')} | mode = {res['mode']} | "
           f"ngưỡng = {res['threshold']} | {res['elapsed_ms']} ms | "
           f"cảnh báo = {[w['code'] for w in res['warnings']] or 'không'}")
     return res

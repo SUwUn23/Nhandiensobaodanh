@@ -28,18 +28,32 @@ def annotate(img: np.ndarray, result: dict, cfg: Config | None = None) -> np.nda
     thick = max(1, int(round(k)))
 
     # Dải nhãn phía trên ảnh (banner) để không che nội dung
-    scale = max(0.5, min(1.3, w / 620.0))
-    (tw, th), base = cv2.getTextSize("SBD: 000000", cv2.FONT_HERSHEY_SIMPLEX, scale, 2)
-    line_h = th + base + 10
+    lines = []
+    if result.get("sbd"):
+        lines.append((f"SBD: {result['sbd']}", (20, 20, 20)))
+    else:
+        lines.append(("SBD: KHONG XAC DINH", (0, 90, 200)))
+        lines.append((f"Mau: {result.get('sbd_pattern', '?')}", (0, 90, 200)))
     warn_codes = sorted({w_["code"] for w_ in result["warnings"]})
-    banner_h = line_h * (2 if warn_codes else 1) + 10
+    if warn_codes:
+        lines.append(("CANH BAO: " + ", ".join(warn_codes), (0, 90, 200)))
+    scale = max(0.5, min(1.3, w / 620.0))
+    # Giảm cỡ chữ cho vừa bề rộng ảnh (ảnh nhỏ không bị cắt chữ)
+    longest = max((t for t, _ in lines), key=len)
+    for _ in range(14):
+        (tw, th), base = cv2.getTextSize(longest, cv2.FONT_HERSHEY_SIMPLEX, scale, 2)
+        if tw <= w - 14 or scale <= 0.30:
+            break
+        scale *= 0.88
+    (tw, th), base = cv2.getTextSize("Ag", cv2.FONT_HERSHEY_SIMPLEX, scale, 2)
+    line_h = th + base + 8
+    banner_h = line_h * len(lines) + 8
     out = np.full((h + banner_h, w, 3), 248, dtype=np.uint8)
     out[banner_h:, :] = img
-    cv2.putText(out, f"SBD: {result['sbd']}", (8, 6 + th),
-                cv2.FONT_HERSHEY_SIMPLEX, scale, (20, 20, 20), 2, cv2.LINE_AA)
-    if warn_codes:
-        cv2.putText(out, "CANH BAO: " + ", ".join(warn_codes), (8, 6 + th + line_h),
-                    cv2.FONT_HERSHEY_SIMPLEX, scale * 0.72, (0, 90, 200), 1, cv2.LINE_AA)
+    y = 5 + th
+    for txt, color in lines:
+        cv2.putText(out, txt, (7, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 2, cv2.LINE_AA)
+        y += line_h
     dy = banner_h  # độ lệch dọc của ảnh gốc trong khung vẽ
 
     # Khung lưới 6x10

@@ -50,12 +50,16 @@ def classify(scores: np.ndarray, cfg: Config):
     """Phân loại ô được tô cho từng cột và sinh cảnh báo.
 
     Trả về dict:
-        sbd: chuỗi số báo danh (luôn đủ n_cols ký tự; chế độ lenient lấy ô đậm nhất
-             kể cả khi cột trống / tô nhiều ô)
-        digits: danh sách thông tin từng cột (col, row, digit, score, candidates)
+        sbd: chuỗi số báo danh n_cols ký tự nếu mọi cột đều xác định được chữ số;
+             None nếu có ít nhất một cột trống (chưa xác định được SBD)
+        sbd_pattern: mẫu hiển thị, cột chưa xác định ghi '?' (ví dụ '8?9678')
+        status: 'ok' (đủ 6 chữ số, không cảnh báo) | 'warning' (đủ 6 chữ số nhưng có
+                cảnh báo, ví dụ multi_mark) | 'undetermined' (có cột trống)
+        digits: danh sách thông tin từng cột (col, row, digit, determined, best_guess,
+                score, best_guess_score, runner_up, runner_score, above_threshold);
+                digit = None với cột trống
         warnings: danh sách cảnh báo
-        threshold: ngưỡng phân loại
-        fallback: True nếu rơi vào trường hợp không có phân bố lưỡng cực
+        threshold / effective_threshold / otsu_raw / fallback: thông tin ngưỡng
     """
     n_rows, n_cols = scores.shape
     flat = scores.ravel()
@@ -85,15 +89,22 @@ def classify(scores: np.ndarray, cfg: Config):
         above = [int(i) for i in range(n_rows) if col[i] > eff_threshold]
 
         if len(above) == 0:
-            digit = winner
+            # Cột không tô: chữ số CHƯA XÁC ĐỊNH. Ô đậm nhất chỉ được lưu làm gợi ý
+            # (best_guess), không ghép vào chuỗi SBD.
+            row_sel = winner
+            digit = None
+            determined = False
             warnings.append({
                 "code": "empty_column", "col": j + 1,
-                "message": (f"Cột {j + 1}: không có ô nào vượt ngưỡng "
-                            f"(điểm cao nhất {w_score:.3f} tại hàng {winner})"),
-                "candidates": [], "chosen": digit, "score": round(w_score, 4),
+                "message": (f"Cột {j + 1}: không có ô nào vượt ngưỡng {eff_threshold:.3f} "
+                            f"→ chưa xác định được chữ số (ô đậm nhất chỉ đạt {w_score:.3f} "
+                            f"tại hàng {winner})"),
+                "candidates": [], "chosen": winner, "score": round(w_score, 4),
             })
         elif len(above) >= 2:
-            digit = max(above, key=lambda i: col[i])
+            row_sel = max(above, key=lambda i: col[i])
+            digit = row_sel
+            determined = True
             warnings.append({
                 "code": "multi_mark", "col": j + 1,
                 "message": (f"Cột {j + 1}: có {len(above)} ô vượt ngưỡng "
@@ -104,35 +115,48 @@ def classify(scores: np.ndarray, cfg: Config):
                 "chosen": digit, "score": round(float(col[digit]), 4),
             })
         else:
-            digit = above[0]
+            row_sel = above[0]
+            digit = row_sel
+            determined = True
 
-        if len(above) >= 1 and (float(col[digit]) - eff_threshold) < cfg.near_threshold:
+        if determined and (float(col[row_sel]) - eff_threshold) < cfg.near_threshold:
             warnings.append({
                 "code": "near_threshold", "col": j + 1,
-                "message": (f"Cột {j + 1}: ô thắng (hàng {digit}) chỉ cách ngưỡng "
-                            f"{float(col[digit]) - eff_threshold:.3f} (< {cfg.near_threshold})"),
-                "chosen": digit, "score": round(float(col[digit]), 4),
+                "message": (f"Cột {j + 1}: ô thắng (hàng {row_sel}) chỉ cách ngưỡng "
+                            f"{float(col[row_sel]) - eff_threshold:.3f} (< {cfg.near_threshold})"),
+                "chosen": row_sel, "score": round(float(col[row_sel]), 4),
                 "threshold": round(eff_threshold, 4),
             })
-        if len(above) >= 1 and (float(col[digit]) - r_score) < cfg.low_margin:
+        if determined and (float(col[row_sel]) - r_score) < cfg.low_margin:
             warnings.append({
                 "code": "low_margin", "col": j + 1,
-                "message": (f"Cột {j + 1}: ô thắng (hàng {digit}, {float(col[digit]):.3f}) "
+                "message": (f"Cột {j + 1}: ô thắng (hàng {row_sel}, {float(col[row_sel]):.3f}) "
                             f"chỉ hơn ô nhì (hàng {runner}, {r_score:.3f}) "
-                            f"{float(col[digit]) - r_score:.3f} (< {cfg.low_margin})"),
-                "chosen": digit, "runner_up": runner,
-                "score": round(float(col[digit]), 4), "runner_score": round(r_score, 4),
+                            f"{float(col[row_sel]) - r_score:.3f} (< {cfg.low_margin})"),
+                "chosen": row_sel, "runner_up": runner,
+                "score": round(float(col[row_sel]), 4), "runner_score": round(r_score, 4),
             })
 
         digits.append({
-            "col": j + 1, "row": digit, "digit": digit,
-            "score": round(float(col[digit]), 4),
+            "col": j + 1, "row": row_sel, "digit": digit, "determined": determined,
+            "best_guess": winner,
+            "score": round(float(col[row_sel]), 4),
+            "best_guess_score": round(w_score, 4),
             "runner_up": runner, "runner_score": round(r_score, 4),
             "above_threshold": above,
         })
 
-    sbd = "".join(str(d["digit"]) for d in digits)
-    return {"sbd": sbd, "digits": digits, "warnings": warnings,
+    all_determined = all(d["determined"] for d in digits)
+    sbd = "".join(str(d["digit"]) for d in digits) if all_determined else None
+    sbd_pattern = "".join(str(d["digit"]) if d["determined"] else "?" for d in digits)
+    if not all_determined:
+        status = "undetermined"
+    elif warnings:
+        status = "warning"
+    else:
+        status = "ok"
+    return {"sbd": sbd, "sbd_pattern": sbd_pattern, "status": status,
+            "digits": digits, "warnings": warnings,
             "threshold": round(float(threshold), 4),
             "effective_threshold": round(float(eff_threshold), 4),
             "otsu_raw": None if otsu_raw is None else round(float(otsu_raw), 4),

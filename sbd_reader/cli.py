@@ -54,19 +54,20 @@ def process_one(path: Path, cfg: Config, out_dir: Path) -> dict:
     try:
         res = recognize(path, cfg, geometry_out=info if cfg.debug else None)
     except SBDReadError as e:
-        return {"file": path.name, "mode": cfg.mode, "sbd": "", "warnings": "",
-                "threshold": "", "elapsed_ms": "", "status": "error", "error": e.message}
+        return {"file": path.name, "mode": cfg.mode, "status": "error", "sbd": "",
+                "sbd_pattern": "", "warnings": "", "threshold": "", "elapsed_ms": "",
+                "error": e.message}
     except Exception as e:  # noqa: BLE001 - ghi nhận mọi lỗi vào bảng tổng hợp
-        return {"file": path.name, "mode": cfg.mode, "sbd": "", "warnings": "",
-                "threshold": "", "elapsed_ms": "", "status": "error",
+        return {"file": path.name, "mode": cfg.mode, "status": "error", "sbd": "",
+                "sbd_pattern": "", "warnings": "", "threshold": "", "elapsed_ms": "",
                 "error": f"{type(e).__name__}: {e}"}
 
     # 1) JSON đầy đủ
     with open(out_dir / f"{stem}.json", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2)
-    # 2) File text chỉ chứa chuỗi SBD
+    # 2) File text: chuỗi SBD nếu xác định được, ngược lại là mẫu có '?' (ví dụ 8?9678)
     with open(out_dir / f"{stem}.txt", "w", encoding="utf-8") as f:
-        f.write(res["sbd"] + "\n")
+        f.write((res["sbd"] if res.get("sbd") else res.get("sbd_pattern", "")) + "\n")
     # 3) Ảnh annotated
     img = cv2.imdecode(np.fromfile(str(path), dtype=np.uint8), cv2.IMREAD_COLOR)
     ann = annotate(img, res, cfg)
@@ -76,9 +77,10 @@ def process_one(path: Path, cfg: Config, out_dir: Path) -> dict:
         save_debug(out_dir / "debug", stem, img, res, info, cfg)
 
     codes = ",".join(sorted({w["code"] for w in res["warnings"]}))
-    return {"file": path.name, "mode": res["mode"], "sbd": res["sbd"], "warnings": codes,
-            "threshold": res["threshold"], "elapsed_ms": res["elapsed_ms"],
-            "status": "ok", "error": ""}
+    return {"file": path.name, "mode": res["mode"], "status": res["status"],
+            "sbd": res["sbd"] or "", "sbd_pattern": res["sbd_pattern"],
+            "warnings": codes, "threshold": res["threshold"],
+            "elapsed_ms": res["elapsed_ms"], "error": ""}
 
 
 def main(argv=None) -> int:
@@ -95,21 +97,29 @@ def main(argv=None) -> int:
     for f in files:
         row = process_one(f, cfg, out_dir)
         rows.append(row)
-        if row["status"] == "ok":
-            warn = f" | cảnh báo: {row['warnings']}" if row["warnings"] else ""
-            print(f"{f.name}: SBD = {row['sbd']}  (mode={row['mode']}, "
-                  f"ngưỡng={row['threshold']}, {row['elapsed_ms']} ms){warn}")
-        else:
+        if row["status"] == "error":
             print(f"{f.name}: LỖI - {row['error']}", file=sys.stderr)
+            continue
+        if row["sbd"]:
+            head = f"SBD = {row['sbd']}"
+        else:
+            head = f"SBD = KHONG XAC DINH (mau {row['sbd_pattern']})"
+        extra = f" | cảnh báo: {row['warnings']}" if row["warnings"] else ""
+        print(f"{f.name}: {head}  [trạng thái={row['status']}, mode={row['mode']}, "
+              f"ngưỡng={row['threshold']}, {row['elapsed_ms']} ms]{extra}")
 
     summary = out_dir / "batch_summary.csv"
     with open(summary, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=["file", "mode", "sbd", "warnings",
-                                          "threshold", "elapsed_ms", "status", "error"])
+        w = csv.DictWriter(f, fieldnames=["file", "mode", "status", "sbd", "sbd_pattern",
+                                          "warnings", "threshold", "elapsed_ms", "error"])
         w.writeheader()
         w.writerows(rows)
 
-    n_ok = sum(1 for r in rows if r["status"] == "ok")
-    print(f"\nĐã xử lý {len(rows)} ảnh: {n_ok} thành công, {len(rows) - n_ok} lỗi. "
+    n_err = sum(1 for r in rows if r["status"] == "error")
+    n_undet = sum(1 for r in rows if r["status"] == "undetermined")
+    n_det = len(rows) - n_err - n_undet
+    print(f"\nĐã xử lý {len(rows)} ảnh: {n_det} xác định được SBD, "
+          f"{n_undet} chưa xác định được SBD (cột trống), {n_err} lỗi. "
           f"Kết quả trong: {out_dir.resolve()}")
-    return 0 if n_ok == len(rows) else 1
+    # Mã thoát 0 chỉ khi mọi ảnh đều xác định được SBD (ok hoặc warning)
+    return 0 if (n_err == 0 and n_undet == 0) else 1

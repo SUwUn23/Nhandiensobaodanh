@@ -2,7 +2,9 @@
 
 Đo thực tế:
   - accuracy theo chữ số (trên các cột có ground truth)
-  - accuracy theo chuỗi (đúng cả 6 ký tự)
+  - accuracy theo chuỗi (đúng cả 6 ký tự, chỉ tính ảnh có ground truth đầy đủ)
+  - hành vi với ảnh có cột trống: SBD phải là null, status = "undetermined",
+    cột trống phải có digit = null (KHÔNG được trả chuỗi số đoán)
   - độ chính xác phát hiện cảnh báo empty_column / multi_mark
   - hành vi chế độ strict (phải ném SBDReadError ở ca mơ hồ)
   - thời gian chạy trung bình / trung vị
@@ -47,6 +49,8 @@ def evaluate(verbose: bool = True) -> dict:
             rec["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
             rec["ok"] = True
             rec["sbd"] = res["sbd"]
+            rec["sbd_pattern"] = res["sbd_pattern"]
+            rec["status"] = res["status"]
             rec["mode"] = res["mode"]
             rec["warnings"] = [{"code": w["code"], "col": w["col"]} for w in res["warnings"]]
             rec["warning_codes"] = sorted({w["code"] for w in res["warnings"]})
@@ -55,10 +59,10 @@ def evaluate(verbose: bool = True) -> dict:
             rec["chosen_scores"] = [d["score"] for d in res["digits"]]
             rec["runner_scores"] = [d["runner_score"] for d in res["digits"]]
             rec["digits"] = [d["digit"] for d in res["digits"]]
+            rec["determined"] = [d["determined"] for d in res["digits"]]
 
-            # mode
             rec["mode_ok"] = (res["mode"] == it["mode"])
-            # chữ số
+            # chữ số: chỉ tính các cột có ground truth
             n_dig = 0
             n_dig_ok = 0
             for j, exp in enumerate(exp_digits):
@@ -69,19 +73,26 @@ def evaluate(verbose: bool = True) -> dict:
                     n_dig_ok += 1
             rec["digit_total"] = n_dig
             rec["digit_ok"] = n_dig_ok
-            # chuỗi
-            if exp_sbd is not None:
-                rec["string_ok"] = (res["sbd"] == exp_sbd)
-            else:
+
+            # trạng thái xác định / chưa xác định
+            empty_cols_expected = [j for j, e in enumerate(exp_digits) if e is None]
+            if exp_sbd is None:
+                # Ảnh có cột trống: BẮT BUỘC không được trả chuỗi SBD
+                cols_ok = all(res["digits"][j]["digit"] is None for j in empty_cols_expected)
+                rec["undetermined_ok"] = bool(res["sbd"] is None and cols_ok
+                                              and res["status"] == "undetermined")
                 rec["string_ok"] = None
-            # cảnh báo
+            else:
+                rec["undetermined_ok"] = bool(res["sbd"] == exp_sbd
+                                              and res["status"] in ("ok", "warning"))
+                rec["string_ok"] = (res["sbd"] == exp_sbd)
+
             found = {(w["code"], w["col"]) for w in res["warnings"]}
             need = {(w["code"], w["col"]) for w in exp_warn}
             rec["warn_need"] = len(need)
             rec["warn_hit"] = len(need & found)
             rec["warn_extra"] = sorted(
                 [list(x) for x in (found - need) if x[0] in ("empty_column", "multi_mark")])
-            # chọn đúng ô ở ca multi
             multi_ok = True
             for w in exp_warn:
                 if w["code"] == "multi_mark":
@@ -91,16 +102,19 @@ def evaluate(verbose: bool = True) -> dict:
             rec["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
             rec["ok"] = False
             rec["error"] = f"{type(e).__name__}: {e}"
+            rec["sbd"] = None
+            rec["sbd_pattern"] = None
+            rec["status"] = "error"
             rec["mode_ok"] = False
             rec["digit_total"] = sum(1 for d in exp_digits if d is not None)
             rec["digit_ok"] = 0
             rec["string_ok"] = False if exp_sbd is not None else None
+            rec["undetermined_ok"] = False
             rec["warn_need"] = len(exp_warn)
             rec["warn_hit"] = 0
             rec["warn_extra"] = []
             rec["multi_choice_ok"] = False
 
-        # kiểm tra chế độ strict
         exp_fatal = any(w["code"] in ("empty_column", "multi_mark") for w in exp_warn)
         try:
             recognize(path, Config(mode="auto", strict=True))
@@ -114,14 +128,14 @@ def evaluate(verbose: bool = True) -> dict:
         rec["strict_ok"] = (strict_raised == exp_fatal)
 
         bad = (not rec["ok"]) or (not rec["mode_ok"]) or rec["digit_ok"] != rec["digit_total"] \
-            or rec["string_ok"] is False or rec["warn_hit"] != rec["warn_need"] \
-            or (not rec["multi_choice_ok"]) or (not rec["strict_ok"])
+            or rec["string_ok"] is False or (not rec["undetermined_ok"]) \
+            or rec["warn_hit"] != rec["warn_need"] or (not rec["multi_choice_ok"]) \
+            or (not rec["strict_ok"])
         rec["pass"] = not bad
         if bad:
             failures.append(rec)
         rows.append(rec)
 
-    # ---- Tổng hợp theo nhóm ----
     cats = []
     for c in ["variant", "random_sbd", "partial", "multi", "empty", "page"]:
         rs = [r for r in rows if r["category"] == c]
@@ -139,6 +153,7 @@ def evaluate(verbose: bool = True) -> dict:
             "digit_acc": round(do / dt, 4) if dt else None,
             "digit_ok": do, "digit_total": dt,
             "string_acc": round(sum(r["string_ok"] for r in s_rs) / len(s_rs), 4) if s_rs else None,
+            "undetermined_acc": round(sum(r["undetermined_ok"] for r in rs) / n, 4),
             "warn_recall": round(sum(r["warn_hit"] for r in rs) / max(1, sum(r["warn_need"] for r in rs)), 4)
             if sum(r["warn_need"] for r in rs) else None,
             "warn_need": sum(r["warn_need"] for r in rs),
@@ -150,7 +165,6 @@ def evaluate(verbose: bool = True) -> dict:
             "time_max_ms": round(max(times), 2),
         })
 
-    # ---- Tổng hợp toàn bộ ----
     n = len(rows)
     dt = sum(r["digit_total"] for r in rows)
     do = sum(r["digit_ok"] for r in rows)
@@ -164,6 +178,7 @@ def evaluate(verbose: bool = True) -> dict:
         "digit_ok": do, "digit_total": dt,
         "string_acc": round(sum(r["string_ok"] for r in s_rs) / len(s_rs), 4) if s_rs else None,
         "string_ok": sum(r["string_ok"] for r in s_rs), "string_total": len(s_rs),
+        "undetermined_acc": round(sum(r["undetermined_ok"] for r in rows) / n, 4),
         "warn_need": sum(r["warn_need"] for r in rows),
         "warn_hit": sum(r["warn_hit"] for r in rows),
         "warn_recall": round(sum(r["warn_hit"] for r in rows) / max(1, sum(r["warn_need"] for r in rows)), 4),
@@ -177,7 +192,6 @@ def evaluate(verbose: bool = True) -> dict:
     }
 
     # ---- Thống kê biên an toàn điểm số và cảnh báo ----
-    # Chỉ tính cho các cột thực sự có ô vượt ngưỡng (loại trừ cột trống ở chế độ lenient)
     all_chosen, all_runner, all_margin = [], [], []
     for r in rows:
         if not r["ok"]:
@@ -213,17 +227,17 @@ def evaluate(verbose: bool = True) -> dict:
                                           encoding="utf-8")
     with open(OUT / "eval_summary.csv", "w", newline="", encoding="utf-8-sig") as f:
         cols = ["category", "n", "ok_rate", "mode_acc", "digit_acc", "digit_ok", "digit_total",
-                "string_acc", "warn_recall", "warn_hit", "warn_need", "warn_extra",
-                "strict_acc", "time_mean_ms", "time_median_ms", "time_max_ms"]
+                "string_acc", "undetermined_acc", "warn_recall", "warn_hit", "warn_need",
+                "warn_extra", "strict_acc", "time_mean_ms", "time_median_ms", "time_max_ms"]
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         for c in cats:
             w.writerow(c)
         w.writerow({**overall, "category": "TOTAL"})
     with open(OUT / "eval_failures.csv", "w", newline="", encoding="utf-8-sig") as f:
-        cols = ["file", "category", "sbd_expected", "sbd", "digits_expected", "digits",
-                "mode_expected", "mode", "warn_need", "warn_hit", "warn_extra",
-                "strict_expected_raise", "strict_raised", "error"]
+        cols = ["file", "category", "sbd_expected", "sbd", "sbd_pattern", "status",
+                "digits_expected", "digits", "mode_expected", "mode", "warn_need", "warn_hit",
+                "warn_extra", "strict_expected_raise", "strict_raised", "error"]
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         for r in failures:
@@ -245,7 +259,8 @@ def evaluate(verbose: bool = True) -> dict:
               f"{o['strict_acc']:>8.3f}{o['time_mean_ms']:>8.1f}{o['time_max_ms']:>8.1f}")
         print(f"\nChữ số đúng: {o['digit_ok']}/{o['digit_total']}; chuỗi đúng: "
               f"{o['string_ok']}/{o['string_total']}; cảnh báo đúng: {o['warn_hit']}/{o['warn_need']} "
-              f"(cảnh báo thừa loại nặng: {o['warn_extra']}); ảnh đạt toàn bộ tiêu chí: "
+              f"(cảnh báo thừa loại nặng: {o['warn_extra']}); trạng thái xác định/chưa xác định đúng: "
+              f"{sum(r['undetermined_ok'] for r in rows)}/{o['n']}; ảnh đạt toàn bộ tiêu chí: "
               f"{sum(r['pass'] for r in rows)}/{o['n']}")
         m = margin_stats
         print(f"Biên điểm: ngưỡng {m['threshold_min']}–{m['threshold_max']} (TB {m['threshold_mean']}); "
@@ -256,7 +271,8 @@ def evaluate(verbose: bool = True) -> dict:
         if failures:
             print(f"\n{len(failures)} ảnh chưa đạt:")
             for r in failures[:15]:
-                print(f"  - {r['file']}: mong đợi {r['sbd_expected']} / nhận {r.get('sbd')} "
+                print(f"  - {r['file']}: mong đợi sbd={r['sbd_expected']} / nhận sbd={r.get('sbd')} "
+                      f"pattern={r.get('sbd_pattern')} status={r.get('status')} "
                       f"| mode {r['mode_expected']}->{r.get('mode')} "
                       f"| cảnh báo {r['warn_hit']}/{r['warn_need']} extra={r['warn_extra']} "
                       f"| strict_ok={r['strict_ok']} {r.get('error', '')}")

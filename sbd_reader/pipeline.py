@@ -83,6 +83,8 @@ def _recognize_region(img_bgr: np.ndarray, cfg: Config, geometry_out: dict | Non
     lat = geom.lattice
     result = {
         "sbd": cls["sbd"],
+        "sbd_pattern": cls["sbd_pattern"],
+        "status": cls["status"],
         "digits": digits,
         "warnings": cls["warnings"],
         "grid": {

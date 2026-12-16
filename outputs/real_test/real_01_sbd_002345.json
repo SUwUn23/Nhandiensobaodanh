@@ -1,11 +1,16 @@
 {
   "sbd": "002345",
+  "sbd_pattern": "002345",
+  "status": "ok",
   "digits": [
     {
       "col": 1,
       "row": 0,
       "digit": 0,
+      "determined": true,
+      "best_guess": 0,
       "score": 0.9823,
+      "best_guess_score": 0.9823,
       "runner_up": 4,
       "runner_score": 0.5307,
       "above_threshold": [
@@ -22,7 +27,10 @@
       "col": 2,
       "row": 0,
       "digit": 0,
+      "determined": true,
+      "best_guess": 0,
       "score": 0.9844,
+      "best_guess_score": 0.9844,
       "runner_up": 4,
       "runner_score": 0.5296,
       "above_threshold": [
@@ -39,7 +47,10 @@
       "col": 3,
       "row": 2,
       "digit": 2,
+      "determined": true,
+      "best_guess": 2,
       "score": 0.9987,
+      "best_guess_score": 0.9987,
       "runner_up": 4,
       "runner_score": 0.5359,
       "above_threshold": [
@@ -56,7 +67,10 @@
       "col": 4,
       "row": 3,
       "digit": 3,
+      "determined": true,
+      "best_guess": 3,
       "score": 0.9991,
+      "best_guess_score": 0.9991,
       "runner_up": 4,
       "runner_score": 0.5244,
       "above_threshold": [
@@ -73,7 +87,10 @@
       "col": 5,
       "row": 4,
       "digit": 4,
+      "determined": true,
+      "best_guess": 4,
       "score": 0.9977,
+      "best_guess_score": 0.9977,
       "runner_up": 9,
       "runner_score": 0.5072,
       "above_threshold": [
@@ -90,7 +107,10 @@
       "col": 6,
       "row": 5,
       "digit": 5,
+      "determined": true,
+      "best_guess": 5,
       "score": 0.9882,
+      "best_guess_score": 0.9882,
       "runner_up": 4,
       "runner_score": 0.5263,
       "above_threshold": [
@@ -217,5 +237,5 @@
   ],
   "strict": false,
   "mode": "region",
-  "elapsed_ms": 104.42
+  "elapsed_ms": 117.58
 }

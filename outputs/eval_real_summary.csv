@@ -1,0 +1,4 @@
+﻿file,mode_expected,mode,method,sbd_expected,sbd,sbd_pattern,status,digits,warning_codes,sbd_ok,mode_ok,warnings_ok,strict_ok,pass,elapsed_ms,error
+real_01_sbd_002345.jpg,region,region,lines,002345,002345,002345,ok,"[0, 0, 2, 3, 4, 5]",[],True,True,True,True,True,142.48,
+real_02_empty_sbd.png,region,region,ringness,,,??????,undetermined,"[None, None, None, None, None, None]",['empty_column'],True,True,True,True,True,77.48,
+real_03_page_012345.jpg,page,page,ringness,012345,012345,012345,ok,"[0, 1, 2, 3, 4, 5]",[],True,True,True,True,True,1445.38,

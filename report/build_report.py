@@ -827,17 +827,21 @@ para("Ngưỡng phân loại được chọn tự động bằng Otsu trên 60 �
      "cao nhất và R2 là ô có điểm cao thứ hai, các quy tắc được áp dụng như Bảng 2.2.")
 table("Bảng 2.2. Các quy tắc phân loại và cảnh báo cho từng cột",
       ["Mã cảnh báo", "Điều kiện kích hoạt", "Chế độ lenient (mặc định)", "Chế độ strict"],
-      [["`empty_column`", "Không ô nào trong cột vượt ngưỡng", "Lấy ô đậm nhất làm kết quả kèm cảnh báo", "Ném SBDReadError"],
-       ["`multi_mark`", "Từ 2 ô trở lên vượt ngưỡng", "Chọn ô có điểm cao nhất, ghi danh sách ứng viên", "Ném SBDReadError"],
+      [["`empty_column`", "Không ô nào trong cột vượt ngưỡng", "Chữ số cột = null; SBD = null (status = undetermined); chỉ lưu ô đậm nhất làm gợi ý `best_guess`", "Ném SBDReadError"],
+       ["`multi_mark`", "Từ 2 ô trở lên vượt ngưỡng", "Chọn ô có điểm cao nhất (status = warning), ghi danh sách ứng viên", "Ném SBDReadError"],
        ["`near_threshold`", "Ô thắng cách ngưỡng dưới 0,08", "Giữ kết quả, gắn cờ cảnh báo", "Vẫn chỉ gắn cờ"],
        ["`low_margin`", "Ô thắng cách ô nhì dưới 0,10", "Giữ kết quả, gắn cờ cảnh báo", "Vẫn chỉ gắn cờ"]],
       [2.9, 4.3, 5.0, 3.6], align=["l", "l", "l", "l"], size=10.5)
-para("Kết quả mỗi cột là chỉ số hàng của ô được chọn – chính là chữ số của cột đó (hàng 0 ⇒ chữ số "
-     "0, …, hàng 9 ⇒ chữ số 9). Chuỗi số báo danh là ghép 6 chữ số theo thứ tự cột trái → phải, luôn "
-     "đủ 6 ký tự và giữ số 0 đứng đầu (ví dụ 000319). Tọa độ khung bao từng ô được tính bằng bán "
+para("Kết quả mỗi cột: nếu cột có ô vượt ngưỡng thì chữ số của cột là chỉ số hàng của ô được chọn "
+     "(hàng 0 ⇒ chữ số 0, …, hàng 9 ⇒ chữ số 9); nếu cột không có ô nào vượt ngưỡng thì chữ số của cột "
+     "là `null` (chưa xác định) và **chuỗi SBD là `null`** – module không ghép ô đậm nhất thành chữ số "
+     "đoán. Trường `sbd_pattern` biểu diễn mẫu còn thiếu bằng ký tự ‘?’ (ví dụ 8?9678), trường `status` "
+     "nhận một trong ba giá trị: `ok` (đủ 6 chữ số, không cảnh báo), `warning` (đủ 6 chữ số nhưng có "
+     "cảnh báo, ví dụ multi_mark) hoặc `undetermined` (có cột trống – SBD chưa xác định). Khi xác định "
+     "đủ, chuỗi số báo danh ghép 6 chữ số theo thứ tự cột trái → phải và giữ số 0 đứng đầu (ví dụ 000319). Tọa độ khung bao từng ô được tính bằng bán "
      "kính R quanh tâm rồi ánh xạ ngược về ảnh gốc. Hình 2.5 là ảnh kết quả trên ảnh mẫu: dải nhãn "
-     "phía trên ghi số báo danh (không che nội dung ảnh), khung xanh lá bao lưới, khung đỏ quanh 6 ô "
-     "được tô.")
+     "phía trên ghi số báo danh (không che nội dung ảnh; khi SBD chưa xác định, dải nhãn ghi "
+     "“SBD: KHONG XAC DINH” kèm mẫu có ‘?’), khung xanh lá bao lưới, khung đỏ quanh 6 ô được tô.")
 figure(FIG / "fig05_annotated.png", "Hình 2.5. Ảnh kết quả (annotated) trên ảnh mẫu: số báo danh "
        "000319, khung lưới màu xanh, khung đỏ quanh các ô được chọn", 4.0)
 
@@ -871,7 +875,7 @@ figure_pair(FIG / "fig07_page_original.png",
             "bên phải, trang nghiêng nhẹ",
             FIG / "fig08_page_annotated.png",
             "Hình 2.7. Kết quả trên ảnh A4: khung cam là vùng SBD được cắt, khung xanh là lưới 6×10, "
-            "khung đỏ là 6 ô được tô", width_cm=5.6, size=10)
+            "khung đỏ là 6 ô được tô", width_cm=4.8, size=9.5)
 
 h2("2.6. Tóm tắt tham số cấu hình")
 para("Toàn bộ tham số nằm trong lớp `Config` (`config.py`), đổi được mà không sửa mã thuật toán (Bảng 2.3).")
@@ -882,11 +886,10 @@ table("Bảng 2.3. Các tham số cấu hình chính của module (giá trị m�
        ["`min_cell_spacing`", "20,0 px", "Dưới ngưỡng này thì phóng to ảnh nội bộ để chấm điểm"],
        ["`inner_disc_factor`", "0,55", "Bán kính đĩa chấm điểm theo bán kính bong bóng"],
        ["`otsu_floor`, `otsu_cap`, `min_mark_score`", "0,18; 0,60; 0,30", "Kẹp ngưỡng Otsu và sàn điểm hiệu dụng để coi một ô là có tô"],
-       ["`fallback_range`", "0,15", "Nếu max − min điểm < ngưỡng này: coi như không có ô tô"],
        ["`ring_fit_min_evidence`, `ring_fit_min_contrast`, `ring_fit_min_span`", "0,06; 0,25; 0,22", "Điều kiện kiểm chứng của phương pháp bộ lọc vòng bong bóng"],
        ["`page_line_len_factor`, `page_line_len_min`", "0,030; 25 px", "Độ dài tối thiểu của đoạn đường kẻ khi dò trang"],
        ["`mode`, `strict`, `debug`", "auto, False, False", "Chế độ chạy và cờ hành vi của CLI"]],
-      [5.4, 3.2, 7.2], align=["l", "c", "l"], size=10)
+      [5.4, 3.2, 7.2], align=["l", "c", "l"], size=9)
 
 # ============================================================================
 # CHƯƠNG 3
@@ -945,13 +948,15 @@ para("Các tùy chọn: `--mode {auto, region, page}` chọn chế độ; `--str
      "`<out>/debug/<tên_ảnh>/` phục vụ phân tích và làm hình cho báo cáo.")
 
 h2("3.3. Định dạng đầu ra")
-para("Mỗi lần nhận diện sinh ra ba tệp: `<tên>_annotated.png` (ảnh vẽ khung), `<tên>.txt` (chỉ chứa "
-     "chuỗi số báo danh, tiện cho các chương trình khác đọc) và `<tên>.json` (kết quả đầy đủ). "
+para("Mỗi lần nhận diện sinh ra ba tệp: `<tên>_annotated.png` (ảnh vẽ khung), `<tên>.txt` (chứa chuỗi "
+     "số báo danh nếu xác định được, ngược lại là mẫu có ‘?’ như 8?9678 hoặc ??????) và `<tên>.json` "
+     "(kết quả đầy đủ). "
      "Bảng 3.2 mô tả các trường chính của tệp JSON.")
 table("Bảng 3.2. Các trường chính trong tệp JSON kết quả",
       ["Trường", "Nội dung"],
-      [["`sbd`", "Chuỗi số báo danh 6 ký tự (giữ số 0 đầu)"],
-       ["`digits`", "Danh sách 6 phần tử, mỗi phần tử: `col`, `row`, `digit`, `score`, `runner_up`, `runner_score`, `above_threshold`, và khung bao `x, y, w, h, cx, cy` theo ảnh gốc"],
+      [["`sbd`", "Chuỗi số báo danh 6 ký tự (giữ số 0 đầu); `null` nếu có ít nhất một cột trống"],
+       ["`sbd_pattern`, `status`", "Mẫu hiển thị với ‘?’ ở cột chưa xác định (ví dụ 8?9678); trạng thái `ok` / `warning` / `undetermined`"],
+       ["`digits`", "Danh sách 6 phần tử: `col`, `row`, `digit` (null nếu cột trống), `determined`, `best_guess`, `score`, `best_guess_score`, `runner_up`, `runner_score`, `above_threshold`, và khung bao `x, y, w, h, cx, cy` theo ảnh gốc"],
        ["`warnings`", "Danh sách cảnh báo: `code` (`empty_column`, `multi_mark`, `near_threshold`, `low_margin`), `col`, `message`, `candidates`, `chosen`, `score`"],
        ["`grid`", "Thông số lưới: `bbox`, `cols`, `rows`, `dx`, `dy`, `radius`, `support`, `spacing_cv`, `angle`, `scale`, `method`, `line_contrast`"],
        ["`threshold`, `effective_threshold`, `otsu_raw`, `fallback`", "Ngưỡng Otsu đã kẹp, ngưỡng hiệu dụng max(Otsu, 0,30), giá trị Otsu thô, cờ dự phòng"],
@@ -966,8 +971,10 @@ para("Module phân biệt hai tình huống: **không định vị được lư�
      "thất bại; và **lưới hợp lệ nhưng dữ liệu tô mơ hồ** – trong chế độ lenient (mặc định) module "
      "vẫn trả kết quả kèm cảnh báo, còn trong chế độ strict ném `SBDReadError` chứa danh sách cột "
      "lỗi và các ô ứng viên kèm điểm. Nhờ vậy người dùng có thể chọn giữa tự động chấp nhận kết quả "
-     "tốt nhất (kèm đánh dấu để soát lại) hoặc dừng hẳn để xử lý thủ công. CLI trả mã thoát 0 nếu mọi "
-     "ảnh xử lý thành công và 1 nếu có ảnh lỗi.")
+     "tốt nhất (kèm đánh dấu để soát lại) hoặc dừng hẳn để xử lý thủ công. CLI in “SBD = KHONG XAC DINH” "
+     "cho ảnh chưa xác định được SBD, ghi cột `status` (`ok`/`warning`/`undetermined`/`error`) vào "
+     "`batch_summary.csv`, trả mã thoát 0 khi mọi ảnh đều xác định được SBD và mã 1 nếu có ảnh chưa "
+     "xác định hoặc lỗi.")
 
 h2("3.5. Một số đoạn mã cốt lõi")
 para("Đoạn 1 – lọc đường kẻ dài và khử nền top-hat một chiều (rút từ `grid.py`):")
@@ -1024,7 +1031,7 @@ table("Bảng 4.1. Cấu trúc bộ dữ liệu kiểm thử tổng hợp (100 �
        ["random_sbd", str(CATS["random_sbd"]["n"]), "Đổi ô tô để sinh SBD ngẫu nhiên 6 chữ số (kể cả số 0 đầu) + biến đổi", "SBD tương ứng"],
        ["partial", str(CATS["partial"]["n"]), "Tô nhạt (hệ số 0,80–1,0) và/hoặc tô không kín (~70% diện tích bong bóng) + biến đổi", "SBD tương ứng"],
        ["multi", str(CATS["multi"]["n"]), "Một cột tô 2 ô: ô đúng đậm hơn (hệ số 1,20), ô sai nhạt hơn (0,85)", "SBD + cảnh báo multi_mark (ô đậm hơn)"],
-       ["empty", str(CATS["empty"]["n"]), "Một cột không tô ô nào", "5 chữ số còn lại + cảnh báo empty_column"],
+       ["empty", str(CATS["empty"]["n"]), "Một cột không tô ô nào", "SBD = null (cột trống), 5 chữ số còn lại + cảnh báo empty_column"],
        ["page", str(CATS["page"]["n"]), "Ảnh A4 1240×1754 ghép lưới SBD (phóng 1,8–2,6 lần) + tiêu đề + lưới đáp án A/B/C/D gây nhiễu + nghiêng, nhòe, nhiễu, JPEG", "SBD tương ứng, chế độ page"]],
       [2.1, 1.3, 7.6, 4.8], align=["l", "c", "l", "l"], size=10)
 figure(FIG / "fig09_dataset_examples.png", "Hình 4.1. Ví dụ ảnh kiểm thử thuộc bốn nhóm: biến thể kèm "
@@ -1062,7 +1069,9 @@ table("Bảng 4.2. Kết quả đo trên 100 ảnh kiểm thử (số liệu th�
       rows, [3.7, 1.15, 1.7, 1.75, 1.7, 1.75, 1.55, 1.3],
       align=["l", "c", "c", "c", "c", "c", "c", "c"], size=9.5)
 para("Accuracy theo chuỗi của nhóm empty không tính (mỗi ảnh nhóm này cố ý để trống một cột nên "
-     "không có chuỗi đầy đủ để đối chiếu). Cột “Strict đúng” đếm số ảnh mà hành vi chế độ strict "
+     "không có chuỗi đầy đủ để đối chiếu); thay vào đó bộ kiểm thử kiểm tra trực tiếp rằng module trả "
+     "`sbd = null`, `status = undetermined`, cột trống có `digit = null` và không trả chuỗi số đoán – "
+     "cả 10/10 ảnh nhóm empty đều đạt điều kiện này. Cột “Strict đúng” đếm số ảnh mà hành vi chế độ strict "
      "khớp kỳ vọng: ảnh thường phải chạy bình thường, ảnh có cột trống hoặc tô nhiều ô phải ném "
      "SBDReadError. “Cảnh báo đúng” chỉ tính hai loại nghiêm trọng empty_column và multi_mark; "
      "không có cảnh báo nghiêm trọng nào bị báo thừa trên 100 ảnh.")
@@ -1115,8 +1124,9 @@ para("**Độ bền của bước định vị lưới.** Nhóm variant và rand
      % (fnum(g["spacing_cv"], 4), fnum(g["line_contrast"], 3)))
 para("**Các ca mơ hồ.** Nhóm multi và empty kiểm chứng trực tiếp quy tắc cảnh báo: cả 20/20 trường hợp "
      "đều phát đúng mã cảnh báo và đúng cột; ở nhóm multi, ô được chọn luôn là ô đậm hơn (đúng "
-     "ground truth), còn ở nhóm empty, chế độ lenient vẫn trả một chữ số (ô đậm nhất – thực chất là "
-     "nhiễu nét chữ) kèm cảnh báo, còn chế độ strict ném SBDReadError. Nhóm partial (tô nhạt, tô "
+     "ground truth), còn ở nhóm empty, module trả `sbd = null`, `status = undetermined`, cột trống có "
+     "`digit = null` kèm cảnh báo empty_column (ô đậm nhất chỉ được lưu làm gợi ý `best_guess`, không "
+     "ghép vào chuỗi); chế độ strict ném SBDReadError. Nhóm partial (tô nhạt, tô "
      "không kín ~70% diện tích) vẫn cho điểm vượt ngưỡng ở mọi cột nên đọc đúng hoàn toàn, không "
      "phát sinh cảnh báo nghiêm trọng.")
 para("**So sánh với phương pháp contour bong bóng.** Khi chỉ dùng contour bong bóng (bản thử nghiệm "
@@ -1154,7 +1164,7 @@ para("Sau khi hoàn thiện trên bộ tổng hợp, module được thử trên
 table("Bảng 4.4. Kết quả kiểm thử trên 3 ảnh phiếu thật",
       ["Ảnh", "Nội dung", "Kỳ vọng", "Kết quả của module"],
       [["real_01_sbd_002345.jpg", "Vùng SBD + Mã đề, 6 ô tô kín", "SBD 002345", "**002345** (chế độ vùng, phương pháp đường kẻ); 6 ô đúng vị trí"],
-       ["real_02_empty_sbd.png", "Vùng SBD không tô ô nào, có số viết tay", "Không có ô tô ⇒ cảnh báo cột trống", "Định vị đúng lưới 6×10; **6/6 cột cảnh báo empty_column**; lenient trả lời kèm cảnh báo, strict ném SBDReadError"],
+       ["real_02_empty_sbd.png", "Vùng SBD không tô ô nào, có số viết tay", "Không có ô tô ⇒ cảnh báo cột trống", "Định vị đúng lưới 6×10; **sbd = null**, status = **undetermined**, mẫu ??????; **6/6 cột cảnh báo empty_column**; strict ném SBDReadError"],
        ["real_03_page_012345.jpg", "Ảnh A4 thật (cắt phần trên), lưới SBD + Mã đề + lưới đáp án", "Cắt vùng SBD, SBD 012345", "**012345** (chế độ page, phương pháp bộ lọc vòng); vùng cắt [459, 106, 569, 342]"]],
       [3.5, 3.4, 3.3, 5.6], align=["l", "l", "l", "l"], size=9.5)
 figure(FIG / "fig11_real_test.png", "Hình 4.4. Kết quả trên ba ảnh phiếu thật: (a) SBD 002345; (b) phiếu "
@@ -1162,7 +1172,11 @@ figure(FIG / "fig11_real_test.png", "Hình 4.4. Kết quả trên ba ảnh phi�
        12.6)
 para("Hai quan sát đáng chú ý. Thứ nhất, ở ảnh (b) các bong bóng trống vẫn có điểm tới 0,17–0,24 do "
      "nét chữ số in bên trong; nếu chỉ dùng ngưỡng Otsu (0,157) thì cả 6 cột đều bị gán nhầm thành ô "
-     "được tô – sàn ngưỡng hiệu dụng 0,30 ở mục 2.4 đã xử lý đúng trường hợp này. Thứ hai, ảnh (b) và "
+     "được tô – sàn ngưỡng hiệu dụng 0,30 ở mục 2.4 đã xử lý đúng trường hợp này. Ở bản đầu, chế độ "
+     "lenient vẫn trả chuỗi đoán 689680 cho ảnh (b); sau khi sửa, kết quả là `sbd = null` kèm "
+     "`status = undetermined` và `sbd_pattern = ??????`, còn bộ kiểm thử tự động `tests/evaluate_real.py` "
+     "kiểm tra đúng điều kiện này (3/3 ảnh thật đạt: SBD/trạng thái 3/3, cảnh báo 3/3, strict 3/3). "
+     "Thứ hai, ảnh (b) và "
      "ảnh (c) chỉ thành công sau khi bổ sung phương pháp bộ lọc vòng bong bóng (mục 2.3.7): với ảnh "
      "(c), phương pháp đường kẻ thất bại vì đường kẻ quá mảnh so với ảnh 685 × 447 điểm ảnh, còn "
      "phương pháp bộ lọc vòng định vị đúng lưới và cắt đúng vùng SBD dù trang có watermark và lưới "
@@ -1192,7 +1206,7 @@ bullet("**Yêu cầu (c)** – tự động cắt vùng số báo danh từ ản
        "xạ tọa độ về trang gốc.")
 para("Ngoài bộ 100 ảnh tổng hợp, module được kiểm chứng thêm trên 3 ảnh phiếu thật: nhận đúng SBD "
      "002345 và 012345 (ảnh A4 thật, tự cắt vùng SBD), và phát hiện đúng trường hợp phiếu không tô ô "
-     "nào (6 cảnh báo empty_column, chế độ strict ném lỗi).")
+     "nào – trả `sbd = null`, `status = undetermined` kèm 6 cảnh báo empty_column (chế độ strict ném lỗi).")
 para("Kèm theo module là bộ công cụ hoàn chỉnh: giao diện dòng lệnh xử lý đơn ảnh/thư mục, ảnh kết "
      "quả annotated, ảnh debug từng bước, kịch bản sinh 100 ảnh kiểm thử có ground truth và kịch bản "
      "đo accuracy. Trên bộ kiểm thử tổng hợp, kết quả đo thực tế đạt %d/%d chữ số, %d/%d chuỗi, "
