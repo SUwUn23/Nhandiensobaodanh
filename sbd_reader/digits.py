@@ -69,6 +69,10 @@ def classify(scores: np.ndarray, cfg: Config):
         otsu_raw = otsu_threshold(flat)
         threshold = float(min(max(otsu_raw, cfg.otsu_floor), cfg.otsu_cap))
 
+    # Ngưỡng hiệu dụng: không thấp hơn min_mark_score để nét chữ in trong bong bóng trống
+    # (ảnh thật, chữ số in đậm) không bị nhận nhầm là ô được tô.
+    eff_threshold = max(threshold, cfg.min_mark_score)
+
     digits = []
     warnings = []
     for j in range(n_cols):
@@ -78,7 +82,7 @@ def classify(scores: np.ndarray, cfg: Config):
         runner = int(order[1]) if n_rows > 1 else winner
         w_score = float(col[winner])
         r_score = float(col[runner])
-        above = [int(i) for i in range(n_rows) if col[i] > threshold]
+        above = [int(i) for i in range(n_rows) if col[i] > eff_threshold]
 
         if len(above) == 0:
             digit = winner
@@ -102,13 +106,13 @@ def classify(scores: np.ndarray, cfg: Config):
         else:
             digit = above[0]
 
-        if len(above) >= 1 and (float(col[digit]) - threshold) < cfg.near_threshold:
+        if len(above) >= 1 and (float(col[digit]) - eff_threshold) < cfg.near_threshold:
             warnings.append({
                 "code": "near_threshold", "col": j + 1,
                 "message": (f"Cột {j + 1}: ô thắng (hàng {digit}) chỉ cách ngưỡng "
-                            f"{float(col[digit]) - threshold:.3f} (< {cfg.near_threshold})"),
+                            f"{float(col[digit]) - eff_threshold:.3f} (< {cfg.near_threshold})"),
                 "chosen": digit, "score": round(float(col[digit]), 4),
-                "threshold": round(threshold, 4),
+                "threshold": round(eff_threshold, 4),
             })
         if len(above) >= 1 and (float(col[digit]) - r_score) < cfg.low_margin:
             warnings.append({
@@ -130,6 +134,7 @@ def classify(scores: np.ndarray, cfg: Config):
     sbd = "".join(str(d["digit"]) for d in digits)
     return {"sbd": sbd, "digits": digits, "warnings": warnings,
             "threshold": round(float(threshold), 4),
+            "effective_threshold": round(float(eff_threshold), 4),
             "otsu_raw": None if otsu_raw is None else round(float(otsu_raw), 4),
             "fallback": bool(fallback)}
 

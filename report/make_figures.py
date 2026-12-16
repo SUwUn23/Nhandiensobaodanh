@@ -137,9 +137,9 @@ def fig_pipeline():
     box(1320, y3, 520, 110, "Đầu ra: JSON, TXT, ảnh annotated,\nảnh debug từng bước, batch_summary.csv",
         fill=(245, 240, 255), outline=(110, 80, 180))
 
-    d.text((40, 950), "Phương pháp dự phòng (khi không có mạng đường kẻ rõ): phát hiện contour bong bóng trên dải ngưỡng",
+    d.text((40, 944), "Phương pháp dự phòng khi đường kẻ quá mờ/đứt: (1) bộ lọc vòng bong bóng (ring matched filter) → khớp trực tiếp 6 tâm cột, 10 tâm hàng;",
            font=f_small, fill=(90, 90, 90))
-    d.text((40, 988), "→ khử trùng NMS → gom cụm tâm theo hàng/cột → nội suy lưới 6×10.",
+    d.text((40, 980), "(2) contour bong bóng trên dải ngưỡng → khử trùng NMS → gom cụm tâm theo hàng/cột → nội suy lưới 6×10.",
            font=f_small, fill=(90, 90, 90))
 
     img.save(FIG / "fig02_pipeline.png")
@@ -354,6 +354,41 @@ def fig_timing():
     img.save(FIG / "fig10_timing.png")
 
 
+# ----------------------------------------------------------------------------
+# Hình 11: kết quả trên ba ảnh thật do người dùng cung cấp
+# ----------------------------------------------------------------------------
+
+def fig_real_test():
+    picks = [
+        ("real_01_sbd_002345_annotated.png", "(a) Ảnh thật — SBD 002345",
+         "Nguồn: to-so-bao-danh.jpg"),
+        ("real_02_empty_sbd_annotated.png", "(b) Ảnh thật — SBD không tô ô nào",
+         "6 cảnh báo empty_column"),
+        ("real_03_page_012345_annotated.png", "(c) Ảnh A4 thật — SBD 012345",
+         "Chế độ page, cắt vùng SBD"),
+    ]
+    target_h = 420
+    tiles = []
+    for name, cap, sub in picks:
+        im = Image.open(ROOT / "outputs" / "real_test" / name).convert("RGB")
+        s = target_h / im.height
+        im = im.resize((max(1, int(im.width * s)), target_h), Image.LANCZOS)
+        tiles.append((im, cap, sub))
+    gap = 26
+    slot_w = max(max(t.width for t, _, _ in tiles), 220)
+    total_w = slot_w * len(tiles) + gap * (len(tiles) - 1) + 40
+    canvas = Image.new("RGB", (total_w, target_h + 120), (255, 255, 255))
+    d = ImageDraw.Draw(canvas)
+    x = 20
+    for im, cap, sub in tiles:
+        cx = x + slot_w / 2
+        canvas.paste(im, (int(cx - im.width / 2), 10))
+        y = draw_caption(d, cx, target_h + 34, cap, slot_w - 8, size=18, bold=True)
+        draw_caption(d, cx, y + 8, sub, slot_w - 8, size=16, fill=(90, 90, 90))
+        x += slot_w + gap
+    canvas.save(FIG / "fig11_real_test.png")
+
+
 def main():
     fig_sample()
     fig_pipeline()
@@ -363,6 +398,7 @@ def main():
     fig_page()
     fig_dataset_examples()
     fig_timing()
+    fig_real_test()
     for p in sorted(FIG.glob("*.png")):
         im = Image.open(p)
         print(f"  {p.name}: {im.size}")

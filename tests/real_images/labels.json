@@ -1,0 +1,12 @@
+{
+ "note": "Ba anh that do nguoi dung cung cap de kiem thu (khong nam trong bo 100 anh tong hop).",
+ "items": [
+  {"file": "real_01_sbd_002345.jpg", "mode": "region", "sbd": "002345", "so_bao_danh_theo_o_to": "002345",
+   "ma_de_theo_o_to": "268", "expected_warnings": [], "ket_qua": "dung (phuong phap duong ke)"},
+  {"file": "real_02_empty_sbd.png", "mode": "region", "sbd": null,
+   "so_bao_danh_viet_tay": "120144", "so_bao_danh_theo_o_to": "khong to",
+   "expected_warnings": ["empty_column x6"], "ket_qua": "dung: 6 canh bao empty_column; che do strict nem loi"},
+  {"file": "real_03_page_012345.jpg", "mode": "page", "sbd": "012345", "so_bao_danh_theo_o_to": "012345",
+   "ma_de_theo_o_to": "024", "expected_warnings": [], "ket_qua": "dung: do duoc vung SBD tren anh toan trang roi nhan 012345"}
+ ]
+}

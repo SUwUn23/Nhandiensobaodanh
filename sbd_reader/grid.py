@@ -227,9 +227,10 @@ def _comb_fit(p: np.ndarray, n_lines: int, T_min: float = 6.0):
     T_ref = float(np.mean(diffs))
     contrast = (float(np.median(vals)) - bg) / max(p95 - bg, 1e-6)
     cv = float(np.std(diffs) / max(T_ref, 1e-9))
+    min_prom = (float(np.min(vals)) - bg) / max(p95 - bg, 1e-6)
     return {"pos": refined, "T": T_ref, "contrast": float(contrast), "cv": cv,
             "line_med": float(np.median(vals)), "mid_med": float(np.median(mid)),
-            "bg": bg, "p95": p95}
+            "bg": bg, "p95": p95, "min_prom": float(min_prom)}
 
 
 def _ring_scores(norm: np.ndarray, paper: float, xs, ys, R: float) -> np.ndarray:
@@ -579,6 +580,168 @@ def _prepare_by_lines(gray: np.ndarray, cfg: Config) -> RegionGeometry:
                           ring_scores=rs)
 
 
+def _ringness_map(cs: np.ndarray, r: float) -> np.ndarray:
+    """Bản đồ phản hồi "vòng bong bóng": trung bình độ tối trên vành khuyên [0.75r, 1.20r]
+    trừ trung bình trên vành ngoài [1.35r, 1.75r]. Đạt cực đại tại tâm bong bóng."""
+    k = int(np.ceil(1.75 * r))
+    yy, xx = np.mgrid[-k:k + 1, -k:k + 1]
+    d = np.sqrt(xx * xx + yy * yy)
+    ann = ((d >= 0.75 * r) & (d <= 1.20 * r)).astype(np.float32)
+    ann /= max(float(ann.sum()), 1.0)
+    out = ((d >= 1.35 * r) & (d <= 1.75 * r)).astype(np.float32)
+    out /= max(float(out.sum()), 1.0)
+    return cv2.filter2D(cs, cv2.CV_32F, ann - out, borderType=cv2.BORDER_REPLICATE)
+
+
+def _comb_centers(p: np.ndarray, n: int, T_min: float = 6.0, topk: int = 3) -> list:
+    """Tìm n vị trí cách đều (tâm hàng/cột) tối đa hóa tổng profile p. Trả về tối đa topk ứng viên."""
+    L = len(p)
+    ps = _smooth1d(p, 1.2)
+    bg = float(np.median(ps))
+    p95 = float(np.percentile(ps, 95))
+    T_max = (L - 1) / float(n - 1) if n > 1 else float(L)
+    if T_max <= T_min:
+        return []
+    idx = np.arange(L, dtype=np.float64)
+    ks = np.arange(n, dtype=np.float64)
+    cands = []
+    for T in np.arange(max(T_min, 0.35 * T_max), T_max + 1e-9, 0.2):
+        o_max = int(L - 1 - (n - 1) * T)
+        if o_max < 0:
+            continue
+        os_ = np.arange(o_max + 1, dtype=np.float64)[:, None]
+        vals = np.interp(os_ + ks[None, :] * T, idx, ps)
+        score = vals.sum(axis=1)
+        i = int(np.argmax(score))
+        cands.append((float(score[i]), float(T), float(os_[i, 0]), vals[i]))
+    cands.sort(key=lambda r: -r[0])
+    kept = []
+    for r in cands:
+        if any(abs(r[1] - k[1]) <= 0.10 * k[1] and abs(r[2] - k[2]) <= 0.4 * k[1] for k in kept):
+            continue
+        kept.append(r)
+        if len(kept) >= topk:
+            break
+    out = []
+    for S, T, o, vals in kept:
+        pos = o + ks * T
+        out.append({"T": T, "pos": pos, "S": S,
+                    "contrast": (float(np.median(vals)) - bg) / max(p95 - bg, 1e-6)})
+    return out
+
+
+def _prepare_by_ringness(gray: np.ndarray, cfg: Config) -> RegionGeometry:
+    """Phương pháp dự phòng thứ hai: dò tâm bong bóng bằng bộ lọc vòng (ring matched filter).
+
+    Dùng cho ảnh thật có đường kẻ rất mảnh/đứt nét (ảnh quét mờ, photocopy): thay vì dựa vào
+    mạng đường kẻ, module tính bản đồ phản hồi vòng bong bóng theo nhiều bán kính, chiếu lên
+    hai trục và khớp trực tiếp 6 tâm cột / 10 tâm hàng; phương án được chọn theo bằng chứng vòng.
+    """
+    orig_h, orig_w = gray.shape[:2]
+    norm, paper, _k = compute_norm(gray, cfg)
+    c = np.clip(paper - norm, 0.0, 0.6).astype(np.float32)
+
+    warped = gray
+    M_acc = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+    angle_acc = 0.0
+    a1 = _profile_angle(c, coarse=0.5, fine=0.1, rng=6.0)
+    if abs(a1) >= 0.10:
+        warped, M1 = deskew(gray, a1)
+        M_acc = _compose(M1, M_acc)
+        angle_acc += a1
+        norm, paper, _k2 = compute_norm(warped, cfg)
+        c = np.clip(paper - norm, 0.0, 0.6).astype(np.float32)
+
+    h, w = warped.shape[:2]
+    cs = cv2.GaussianBlur(c, (0, 0), 0.8)
+    r_lo = max(3.0, 0.016 * min(h, w))
+    r_hi = 0.075 * min(h, w)
+    radii = []
+    r = r_lo
+    while r <= r_hi and len(radii) < 12:
+        radii.append(r)
+        r *= 1.18
+    if not radii:
+        raise GridNotFoundError("Ảnh quá nhỏ để dò vòng bong bóng")
+    rmap = np.full((h, w), -1e9, dtype=np.float32)
+    for r in radii:
+        m = _ringness_map(cs, r)
+        upd = m > rmap
+        rmap[upd] = m[upd]
+    prof_v = _tophat1d(rmap.sum(axis=0), 0.55 * w / float(cfg.n_cols))
+    prof_h = _tophat1d(rmap.sum(axis=1), 0.55 * h / float(cfg.n_rows))
+    cand_v = _comb_centers(prof_v, cfg.n_cols)
+    cand_h = _comb_centers(prof_h, cfg.n_rows)
+    if not cand_v or not cand_h:
+        raise GridNotFoundError("Không tìm thấy chuỗi tâm hàng/cột từ bản đồ vòng bong bóng")
+
+    best = None
+    for rv in cand_v:
+        if rv["contrast"] < cfg.ring_fit_min_contrast:
+            continue
+        for rh in cand_h:
+            if rh["contrast"] < cfg.ring_fit_min_contrast:
+                continue
+            xs, ys = rv["pos"], rh["pos"]
+            dx = float(np.mean(np.diff(xs)))
+            dy = float(np.mean(np.diff(ys)))
+            if dx <= 0 or dy <= 0:
+                continue
+            ev = []
+            for cy in ys:
+                for cx in xs:
+                    xi, yi = int(round(float(cx))), int(round(float(cy)))
+                    if 0 <= yi < h and 0 <= xi < w:
+                        ev.append(float(rmap[yi, xi]))
+            med_ev = float(np.median(ev)) if ev else -1.0
+            if best is None or med_ev > best[0]:
+                best = (med_ev, rv, rh, xs, ys, dx, dy)
+    if best is None or best[0] < cfg.ring_fit_min_evidence:
+        raise GridNotFoundError(
+            "Không đủ bằng chứng vòng bong bóng để định vị lưới "
+            f"(bằng chứng tốt nhất: {0.0 if best is None else best[0]:.3f})")
+    med_ev, rv, rh, xs, ys, dx, dy = best
+    span_ratio = (6.0 * dx) * (10.0 * dy) / float(w * h)
+    if span_ratio < cfg.ring_fit_min_span:
+        raise GridNotFoundError(
+            f"Lưới vòng bong bóng chỉ chiếm {span_ratio:.2f} diện tích ảnh (cần >= {cfg.ring_fit_min_span})")
+    cv_x = float(np.std(np.diff(xs)) / np.mean(np.diff(xs)))
+    cv_y = float(np.std(np.diff(ys)) / np.mean(np.diff(ys)))
+    if max(cv_x, cv_y) > cfg.spacing_cv_max:
+        raise GridNotFoundError("Khoảng cách tâm hàng/cột không đều (phương pháp vòng bong bóng)")
+    R = 0.30 * min(dx, dy)
+    rs = _ring_scores(norm, paper, list(xs), list(ys), R)
+    support = int(np.sum(rs > cfg.ring_evidence_min))
+    lat = Lattice(xs=[float(v) for v in xs], ys=[float(v) for v in ys], angle=0.0,
+                  radius=float(R), dx=dx, dy=dy, support=support, n_blobs=0,
+                  spacing_cv=float(max(cv_x, cv_y)), method="ringness",
+                  line_contrast=float(min(rv["contrast"], rh["contrast"])))
+
+    scale_up = 1.0
+    min_sp = min(lat.dx, lat.dy)
+    if min_sp < cfg.min_cell_spacing:
+        k_up = int(np.clip(math.ceil(cfg.min_cell_spacing / min_sp), 2, cfg.max_upscale))
+        warped = upscale(warped, k_up)
+        S = np.array([[float(k_up), 0.0, 0.0], [0.0, float(k_up), 0.0]])
+        M_acc = _compose(S, M_acc)
+        scale_up = float(k_up)
+        lat.xs = [x * k_up for x in lat.xs]
+        lat.ys = [y * k_up for y in lat.ys]
+        lat.dx *= k_up
+        lat.dy *= k_up
+        lat.radius *= k_up
+    norm_w, paper_w, _k3 = compute_norm(warped, cfg)
+    rs = _ring_scores(norm_w, paper_w, lat.xs, lat.ys, lat.radius)
+    lat.support = int(np.sum(rs > cfg.ring_evidence_min))
+    thr_show = paper_w - float(np.median(cfg.threshold_deltas))
+    binary = ((norm_w < thr_show).astype(np.uint8)) * 255
+    return RegionGeometry(warped=warped, binary=binary, norm=norm_w, M=M_acc, scale=scale_up,
+                          lattice=lat, angle=float(angle_acc), blobs=[],
+                          orig_size=(orig_w, orig_h), paper=float(paper_w),
+                          thresholds=[paper_w - float(d) for d in cfg.threshold_deltas],
+                          ring_scores=rs)
+
+
 def _prepare_by_contours(gray: np.ndarray, cfg: Config) -> RegionGeometry:
     """Phương pháp dự phòng: định vị lưới từ contour bong bóng."""
     orig_h, orig_w = gray.shape[:2]
@@ -647,14 +810,21 @@ def prepare_region(gray: np.ndarray, cfg: Config) -> RegionGeometry:
         return _prepare_by_lines(gray, cfg)
     except GridNotFoundError as e:
         err_lines = e
+    err_ring = None
+    try:
+        return _prepare_by_ringness(gray, cfg)
+    except GridNotFoundError as e:
+        err_ring = e
     try:
         return _prepare_by_contours(gray, cfg)
     except GridNotFoundError as e2:
         raise GridNotFoundError(
             f"Không định vị được lưới {cfg.n_cols}x{cfg.n_rows}: "
             f"phương pháp đường kẻ thất bại ({err_lines.message}); "
+            f"phương pháp vòng bong bóng thất bại ({err_ring.message}); "
             f"phương pháp contour thất bại ({e2.message})",
-            details={"lines_error": err_lines.message, "contours_error": e2.message})
+            details={"lines_error": err_lines.message, "ring_error": err_ring.message,
+                     "contours_error": e2.message})
 
 
 def map_point_to_original(geom: RegionGeometry, x: float, y: float) -> tuple:

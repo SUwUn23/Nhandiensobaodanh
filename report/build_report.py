@@ -183,7 +183,7 @@ def style_font(style, name=TNR, size=13, bold=False, italic=False, color=(0, 0, 
 st = doc.styles["Normal"]
 style_font(st, TNR, 12)
 pf = st.paragraph_format
-pf.line_spacing = 1.2
+pf.line_spacing = 1.15
 pf.space_after = Pt(2)
 pf.space_before = Pt(0)
 pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -531,11 +531,9 @@ para("Đề tài đặt ra bài toán ở mức độ vừa sức với một đ
      "(trường hợp đã tách được vùng tô SBD) và trả ra chuỗi số báo danh. Module phải đáp ứng ba "
      "yêu cầu của đề: (a) xác định vị trí các vùng được đánh dấu (tọa độ); (b) xuất chuỗi số báo "
      "danh dạng ký tự; (c) tự động cắt vùng số báo danh từ ảnh chụp toàn bộ tờ giấy thi.")
-para("Báo cáo gồm năm chương: **Chương 1** trình bày các kiến thức xử lý ảnh và thư viện OpenCV "
-     "được sử dụng; **Chương 2** phân tích ảnh mẫu và thiết kế giải thuật cho cả ba yêu cầu; "
-     "**Chương 3** mô tả cách cài đặt module; **Chương 4** trình bày bộ dữ liệu kiểm thử tổng hợp "
-     "và kết quả đo thực tế; **Chương 5** kết luận và nêu hướng phát triển. Toàn bộ mã nguồn, "
-     "kịch bản kiểm thử và ảnh minh họa được tổ chức trong cùng một thư mục dự án.")
+para("Báo cáo gồm năm chương: **Chương 1** – cơ sở lý thuyết xử lý ảnh và OpenCV; **Chương 2** – phân "
+     "tích ảnh mẫu và thiết kế giải thuật cho ba yêu cầu; **Chương 3** – cài đặt module; **Chương 4** – "
+     "bộ dữ liệu kiểm thử và kết quả đo; **Chương 5** – kết luận và hướng phát triển.")
 
 # ============================================================================
 # CHƯƠNG 1
@@ -567,9 +565,9 @@ para("Bộ lọc trung vị thay mỗi pixel bằng giá trị trung vị của 
      "(mục 1.3).")
 
 h2("1.3. Chuẩn hóa ánh sáng")
-para("Một ảnh chụp chịu ảnh hưởng của ánh sáng không đều: cùng một tờ giấy trắng nhưng chỗ sáng, "
-     "chỗ tối (bóng đổ, gradient đèn). Mô hình đơn giản là ảnh quan sát bằng tích của thành phần "
-     "phản xạ (thông tin thực của giấy mực) và thành phần chiếu sáng:")
+para("Cùng một tờ giấy trắng nhưng chỗ sáng, chỗ tối do bóng đổ hoặc gradient đèn. Mô hình đơn "
+     "giản là ảnh quan sát bằng tích của thành phần phản xạ (thông tin giấy mực) và thành phần "
+     "chiếu sáng:")
 equation("I(x, y) = R(x, y) · L(x, y)   ⇒   Î(x, y) = I(x, y) / B(x, y)", "1.3")
 para("trong đó B(x, y) là ước lượng của thành phần chiếu sáng (mức sáng của nền giấy tại từng vị "
      "trí), còn Î(x, y) là ảnh chuẩn hóa: trên nền giấy Î ≈ 1, còn nét in và ô tô có Î < 1. "
@@ -636,9 +634,8 @@ para("OpenCV cài đặt sẵn qua `cv2.getRotationMatrix2D((cx, cy), angle, 1.0
      "đầu vào mà người dùng cung cấp.")
 
 h2("1.9. Thư viện OpenCV và Python")
-para("OpenCV (Open Source Computer Vision Library) là thư viện mã nguồn mở phổ biến cho xử lý ảnh, "
-     "có giao diện Python đầy đủ. NumPy xử lý mảng số hiệu quả, là nền tảng bên dưới của OpenCV. "
-     "Bảng 1.1 liệt kê các hàm OpenCV mà module sử dụng và vai trò của chúng.")
+para("OpenCV là thư viện mã nguồn mở phổ biến cho xử lý ảnh với giao diện Python đầy đủ; NumPy là "
+     "nền tảng tính toán mảng bên dưới. Bảng 1.1 liệt kê các hàm OpenCV mà module sử dụng.")
 table("Bảng 1.1. Các hàm OpenCV được sử dụng trong module",
       ["Hàm / API", "Vai trò trong module"],
       [["`cv2.cvtColor`", "Chuyển ảnh màu sang ảnh xám, chuyển đổi không gian màu khi cần"],
@@ -698,7 +695,7 @@ table("Bảng 2.1. Thông số hình học đo được trên ảnh mẫu",
       [5.6, 4.6, 5.6], align=["l", "c", "l"], size=10.5)
 figure(FIG / "fig01_sample.png", "Hình 2.1. Ảnh mẫu vùng số báo danh (phóng to 3 lần): lưới 6×10, "
        "các ô được tô đậm tại hàng 0 (cột 1–3), hàng 1 (cột 5), hàng 3 (cột 4), hàng 9 (cột 6) "
-       "tương ứng số báo danh 000319", 5.0)
+       "tương ứng số báo danh 000319", 4.6)
 
 h2("2.2. Kiến trúc tổng thể của module")
 para("Module được tổ chức theo đúng ba yêu cầu của đề (Hình 2.2). Với ảnh toàn trang, **phần (c)** "
@@ -711,7 +708,7 @@ para("Chế độ chạy `auto` (mặc định) tự phân biệt ảnh vùng v�
      "thì coi đó là ảnh toàn trang và chuyển sang dò vùng. Cơ chế này cho phép người dùng chỉ cần "
      "đưa ảnh vào mà không phải chọn chế độ.")
 figure(FIG / "fig02_pipeline.png", "Hình 2.2. Sơ đồ pipeline: nhánh (c) dò vùng SBD trên ảnh toàn "
-       "trang; nhánh (a)+(b) định vị lưới 6×10, chấm điểm và xuất chuỗi số báo danh", 15.8)
+       "trang; nhánh (a)+(b) định vị lưới 6×10, chấm điểm và xuất chuỗi số báo danh", 12.2)
 
 h2("2.3. Phần (a): định vị lưới số báo danh")
 para("Mục tiêu của phần (a) là xác định tâm (x, y) của 60 ô trong lưới. Từ các tâm này, mọi bước "
@@ -749,7 +746,7 @@ para("Hình 2.3 minh họa các bước trung gian thực tế trên ảnh mẫu
      "từ các đường kẻ.")
 figure(FIG / "fig03_steps.png", "Hình 2.3. Các bước trung gian trên ảnh mẫu: (a) ảnh xám; (b) ảnh "
        "chuẩn hóa ánh sáng; (c) bằng chứng vòng bong bóng tại các tâm ô; (d) lưới 6×10 và chỉ số "
-       "hàng dựng từ đường kẻ", 12.0)
+       "hàng dựng từ đường kẻ", 10.6)
 
 h3("2.3.4. Khớp lược đồ (comb) để định vị đường kẻ")
 para("Với profile p′(t) đã khử nền, module tìm một **cấp số cộng** gồm n+1 vị trí cách đều nhau "
@@ -797,6 +794,20 @@ para("Vì vậy module chọn **đường kẻ + hình chiếu + khớp lược 
      "0,45 × khoảng cách lân cận, nội suy lưới lý tưởng 6×10. Nhánh dự phòng này cũng là nơi các "
      "hàm xử lý contour/mô men ở mục 1.7 được dùng.")
 
+h3("2.3.7. Phương pháp dự phòng thứ hai: bộ lọc vòng bong bóng (ring matched filter)")
+para("Khi kiểm thử trên ảnh phiếu thật (mục 4.5), đường kẻ của một số mẫu in/quét rất mảnh và bị đứt "
+     "nét nên phương pháp đường kẻ không dựng được lược đồ; phương pháp contour cũng không đủ. Module "
+     "bổ sung thêm phương pháp dự phòng thứ hai dựa trực tiếp trên **vòng bong bóng**: với mỗi bán "
+     "kính ứng viên r (từ 1,6% đến 7,5% cạnh ngắn của ảnh, tăng dần theo cấp số nhân 1,18), tính bản đồ "
+     "phản hồi bằng bộ lọc vòng: trung bình độ tối trên vành khuyên [0,75r; 1,20r] trừ trung bình trên "
+     "vành ngoài [1,35r; 1,75r]. Phản hồi đạt cực đại đúng tại tâm bong bóng (kể cả bong bóng đã tô "
+     "kín) và triệt tiêu đường kẻ vì đường kẻ không có cấu trúc vành. Lấy giá trị lớn nhất theo các "
+     "bán kính, chiếu bản đồ lên hai trục rồi khớp trực tiếp 6 tâm cột và 10 tâm hàng bằng lược đồ "
+     "(không cần trừ trung điểm). Trong các cặp ứng viên, phương án có bằng chứng vòng trung vị tại 60 "
+     "tâm ô lớn nhất được chọn, kèm bốn điều kiện kiểm chứng: độ nổi của chuỗi tâm ≥ 0,25, bằng chứng "
+     "vòng ≥ 0,06, hệ số biến thiên khoảng cách ≤ 0,15 và lưới phải chiếm ≥ 22% diện tích ảnh (để "
+     "không nhận nhầm cả trang là một vùng SBD).")
+
 h2("2.4. Phần (b): chấm điểm ô được tô và xuất chuỗi số báo danh")
 para("Với 60 tâm ô và bán kính R, mỗi ô được chấm **điểm độ tối** s_{ij} (hàng i, cột j) bằng độ "
      "sáng chuẩn hóa trung bình trong đĩa bán kính r = 0,55R quanh tâm:")
@@ -805,9 +816,12 @@ para("Trong đó Î là ảnh chuẩn hóa tính riêng trên ảnh đã hiệu 
      "k = 1,8 × 2R (lớn hơn đường kính bong bóng). Ô được tô kín cho s ≈ 0,45–0,60; ô trống chỉ có "
      "nét chữ in mảnh nên s ≈ 0,00–0,06. Hình 2.4 minh họa bản đồ nhiệt điểm của 60 ô trên ảnh mẫu.")
 figure(FIG / "fig04_scores.png", "Hình 2.4. Bản đồ nhiệt điểm độ tối 60 ô trên ảnh mẫu: ô viền xanh "
-       "là ô được chọn; hàng 0–9 từ trên xuống, cột 1–6 từ trái sang phải", 9.2)
+       "là ô được chọn; hàng 0–9 từ trên xuống, cột 1–6 từ trái sang phải", 7.6)
 para("Ngưỡng phân loại được chọn tự động bằng Otsu trên 60 điểm (công thức 1.4), sau đó kẹp vào "
-     "khoảng [0,18; 0,60] để tránh trường hợp suy biến. Nếu khoảng điểm max − min của cả lưới nhỏ "
+     "khoảng [0,18; 0,60] để tránh trường hợp suy biến. Một ô chỉ được coi là có tô khi điểm vượt "
+     "**ngưỡng hiệu dụng** bằng max(ngưỡng Otsu đã kẹp, 0,30): trên phiếu thật, chữ số in đậm bên "
+     "trong bong bóng trống có thể cho điểm tới ~0,24, nên sàn 0,30 giúp các cột không tô được nhận "
+     "đúng là cột trống thay vì bị gán nhầm theo nét chữ in (mục 4.5). Nếu khoảng điểm max − min của cả lưới nhỏ "
      "hơn 0,15 (không có phân bố lưỡng cực, tức không có ô nào được tô rõ) thì module không đoán "
      "bừa: mọi cột được đánh dấu cảnh báo theo cơ chế dự phòng. Với từng cột j, gọi W là ô có điểm "
      "cao nhất và R2 là ô có điểm cao thứ hai, các quy tắc được áp dụng như Bảng 2.2.")
@@ -825,7 +839,7 @@ para("Kết quả mỗi cột là chỉ số hàng của ô được chọn – 
      "phía trên ghi số báo danh (không che nội dung ảnh), khung xanh lá bao lưới, khung đỏ quanh 6 ô "
      "được tô.")
 figure(FIG / "fig05_annotated.png", "Hình 2.5. Ảnh kết quả (annotated) trên ảnh mẫu: số báo danh "
-       "000319, khung lưới màu xanh, khung đỏ quanh các ô được chọn", 5.4)
+       "000319, khung lưới màu xanh, khung đỏ quanh các ô được chọn", 4.0)
 
 h2("2.5. Phần (c): dò vùng số báo danh trên ảnh toàn trang A4")
 para("Ảnh toàn trang có nhiều nội dung: tiêu đề, chữ, lưới đáp án A/B/C/D và lưới SBD. Giải thuật "
@@ -857,23 +871,19 @@ figure_pair(FIG / "fig07_page_original.png",
             "bên phải, trang nghiêng nhẹ",
             FIG / "fig08_page_annotated.png",
             "Hình 2.7. Kết quả trên ảnh A4: khung cam là vùng SBD được cắt, khung xanh là lưới 6×10, "
-            "khung đỏ là 6 ô được tô", width_cm=7.0, size=11)
+            "khung đỏ là 6 ô được tô", width_cm=5.6, size=10)
 
 h2("2.6. Tóm tắt tham số cấu hình")
-para("Toàn bộ tham số được gom trong lớp `Config` (tệp `config.py`) để có thể thay đổi mà không sửa "
-     "mã thuật toán; Bảng 2.3 liệt kê các tham số chính.")
+para("Toàn bộ tham số nằm trong lớp `Config` (`config.py`), đổi được mà không sửa mã thuật toán (Bảng 2.3).")
 table("Bảng 2.3. Các tham số cấu hình chính của module (giá trị mặc định)",
       ["Tham số", "Giá trị", "Ý nghĩa"],
       [["`n_cols`, `n_rows`", "6, 10", "Số cột và số hàng của lưới SBD"],
-       ["`threshold_deltas`", "0,025 … 0,10", "Dải ngưỡng nhị phân (paper − δ) cho phương pháp contour dự phòng"],
-       ["`circularity_min`, `aspect_min/max`", "0,55; 0,60/1,70", "Lọc contour tròn ở phương pháp dự phòng"],
-       ["`comb_T_min`", "6,0 px", "Chu kỳ nhỏ nhất của lưới khi quét lược đồ"],
        ["`line_contrast_min`", "0,50", "Độ tương phản tối thiểu để chấp nhận lưới đường kẻ"],
-       ["`spacing_cv_max`", "0,15", "Hệ số biến thiên khoảng cách hàng/cột tối đa"],
        ["`min_cell_spacing`", "20,0 px", "Dưới ngưỡng này thì phóng to ảnh nội bộ để chấm điểm"],
        ["`inner_disc_factor`", "0,55", "Bán kính đĩa chấm điểm theo bán kính bong bóng"],
+       ["`otsu_floor`, `otsu_cap`, `min_mark_score`", "0,18; 0,60; 0,30", "Kẹp ngưỡng Otsu và sàn điểm hiệu dụng để coi một ô là có tô"],
        ["`fallback_range`", "0,15", "Nếu max − min điểm < ngưỡng này: coi như không có ô tô"],
-       ["`near_threshold`, `low_margin`", "0,08; 0,10", "Ngưỡng kích hoạt cảnh báo tương ứng"],
+       ["`ring_fit_min_evidence`, `ring_fit_min_contrast`, `ring_fit_min_span`", "0,06; 0,25; 0,22", "Điều kiện kiểm chứng của phương pháp bộ lọc vòng bong bóng"],
        ["`page_line_len_factor`, `page_line_len_min`", "0,030; 25 px", "Độ dài tối thiểu của đoạn đường kẻ khi dò trang"],
        ["`mode`, `strict`, `debug`", "auto, False, False", "Chế độ chạy và cờ hành vi của CLI"]],
       [5.4, 3.2, 7.2], align=["l", "c", "l"], size=10)
@@ -893,8 +903,8 @@ table("Bảng 3.1. Tổ chức package sbd_reader và các kịch bản kèm the
       [["`sbd_reader/config.py`", "Lớp `Config` chứa toàn bộ tham số cấu hình và giá trị mặc định"],
        ["`sbd_reader/errors.py`", "Hai ngoại lệ `SBDReadError` và `GridNotFoundError` (kế thừa SBDReadError)"],
        ["`sbd_reader/preprocess.py`", "Chuyển ảnh xám, phóng to, ước lượng nền bằng lọc trung vị, chuẩn hóa ánh sáng, nhị phân hóa, Otsu"],
-       ["`sbd_reader/grid.py`", "Phần (a): chuẩn hóa, ước lượng góc và deskew, lọc đường kẻ dài, hình chiếu, khớp lược đồ `_comb_fit`, dựng tâm ô, phương pháp contour dự phòng"],
-       ["`sbd_reader/digits.py`", "Phần (b): chấm điểm `score_cells`, phân loại Otsu `classify`, sinh cảnh báo, `enforce_strict`"],
+       ["`sbd_reader/grid.py`", "Phần (a): chuẩn hóa, ước lượng góc và deskew, lọc đường kẻ dài, hình chiếu, khớp lược đồ `_comb_fit`; phương pháp dự phòng bộ lọc vòng bong bóng `_ringness_map`/`_prepare_by_ringness`; phương pháp contour dự phòng"],
+       ["`sbd_reader/digits.py`", "Phần (b): chấm điểm `score_cells`, phân loại Otsu `classify` với ngưỡng hiệu dụng max(Otsu, 0,30), sinh cảnh báo, `enforce_strict`"],
        ["`sbd_reader/locate.py`", "Phần (c): bản đồ đường kẻ dài, khung bảng ứng viên, chấm điểm và cắt vùng SBD"],
        ["`sbd_reader/pipeline.py`", "Hàm công khai `recognize` (điều phối auto/region/page), nạp ảnh, ánh xạ tọa độ về ảnh gốc"],
        ["`sbd_reader/visualize.py`", "Vẽ ảnh annotated (dải nhãn, khung lưới, khung ô, vùng cắt) và ảnh debug từng bước"],
@@ -944,7 +954,7 @@ table("Bảng 3.2. Các trường chính trong tệp JSON kết quả",
        ["`digits`", "Danh sách 6 phần tử, mỗi phần tử: `col`, `row`, `digit`, `score`, `runner_up`, `runner_score`, `above_threshold`, và khung bao `x, y, w, h, cx, cy` theo ảnh gốc"],
        ["`warnings`", "Danh sách cảnh báo: `code` (`empty_column`, `multi_mark`, `near_threshold`, `low_margin`), `col`, `message`, `candidates`, `chosen`, `score`"],
        ["`grid`", "Thông số lưới: `bbox`, `cols`, `rows`, `dx`, `dy`, `radius`, `support`, `spacing_cv`, `angle`, `scale`, `method`, `line_contrast`"],
-       ["`threshold`, `otsu_raw`, `fallback`", "Ngưỡng phân loại đã dùng, giá trị Otsu thô, cờ dự phòng khi không có phân bố lưỡng cực"],
+       ["`threshold`, `effective_threshold`, `otsu_raw`, `fallback`", "Ngưỡng Otsu đã kẹp, ngưỡng hiệu dụng max(Otsu, 0,30), giá trị Otsu thô, cờ dự phòng"],
        ["`scores`", "Ma trận 10 × 6 điểm độ tối của từng ô (hàng × cột)"],
        ["`mode`, `strict`, `elapsed_ms`", "Chế độ đã chạy (`region`/`page`), cờ strict, thời gian xử lý (ms)"],
        ["`region` (chỉ chế độ page)", "Vùng SBD trên trang: `bbox`, `corners_orig`, `angle`, `support`, `spacing_cv`, `line_contrast`, `n_candidates`, `score`"]],
@@ -1019,7 +1029,7 @@ table("Bảng 4.1. Cấu trúc bộ dữ liệu kiểm thử tổng hợp (100 �
       [2.1, 1.3, 7.6, 4.8], align=["l", "c", "l", "l"], size=10)
 figure(FIG / "fig09_dataset_examples.png", "Hình 4.1. Ví dụ ảnh kiểm thử thuộc bốn nhóm: biến thể kèm "
        "SBD ngẫu nhiên, tô nhạt/tô không kín, cột tô 2 ô (multi_mark), cột trống (empty_column)",
-       13.6)
+       9.6)
 
 h2("4.2. Kết quả đo")
 para("Kịch bản `tests/evaluate.py` chạy module ở chế độ mặc định (`auto`, lenient) trên toàn bộ 100 "
@@ -1073,9 +1083,9 @@ para("Thời gian xử lý trung bình trên toàn bộ 100 ảnh là %s ms (tru
         fnum(OV["time_max_ms"], 1), fnum(CATS["empty"]["time_mean_ms"], 0),
         fnum(CATS["random_sbd"]["time_mean_ms"], 0), fnum(CATS["page"]["time_mean_ms"], 1)))
 figure(FIG / "fig06_score_chart.png", "Hình 4.2. Biểu đồ điểm độ tối của 60 ô trên ảnh mẫu: 6 cột "
-       "đỏ cao vượt hẳn ngưỡng Otsu, 54 ô còn lại đều nằm dưới 0,10", 14.6)
+       "đỏ cao vượt hẳn ngưỡng Otsu, 54 ô còn lại đều nằm dưới 0,10", 10.2)
 figure(FIG / "fig10_timing.png", "Hình 4.3. Thời gian xử lý trung bình theo nhóm ảnh (ms, đo trên "
-       "cùng một máy, chế độ auto)", 10.4)
+       "cùng một máy, chế độ auto)", 9.2)
 
 h2("4.3. Phân tích kết quả")
 para("Trên 100 ảnh kiểm thử, module nhận đúng **%d/%d chữ số**, đúng **%d/%d chuỗi số báo danh**, phát "
@@ -1109,13 +1119,11 @@ para("**Các ca mơ hồ.** Nhóm multi và empty kiểm chứng trực tiếp q
      "nhiễu nét chữ) kèm cảnh báo, còn chế độ strict ném SBDReadError. Nhóm partial (tô nhạt, tô "
      "không kín ~70% diện tích) vẫn cho điểm vượt ngưỡng ở mọi cột nên đọc đúng hoàn toàn, không "
      "phát sinh cảnh báo nghiêm trọng.")
-para("**So sánh với phương pháp contour bong bóng.** Như đã nêu ở mục 2.3.6, khi chỉ dùng contour bong "
-     "bóng (bản thử nghiệm đầu), cùng bộ 100 ảnh chỉ đạt 8/100 ảnh đúng toàn bộ tiêu chí, 46/590 chữ "
-     "số và 6/90 chuỗi; lý do là vòng bong bóng mảnh bị đứt hoặc dính đường kẻ khi ảnh nhòe. Việc "
-     "chuyển sang phương pháp đường kẻ kết hợp khớp lược đồ đã nâng kết quả lên 100/100 ảnh đạt. "
-     "Đây là kết luận quan trọng nhất rút ra từ thực nghiệm: với ảnh độ phân giải thấp, cấu trúc "
-     "**kéo dài và liên tục** (đường kẻ) bền hơn cấu trúc **vòng mảnh khép kín** (bong bóng), dù "
-     "đối tượng cần đọc là bong bóng.")
+para("**So sánh với phương pháp contour bong bóng.** Khi chỉ dùng contour bong bóng (bản thử nghiệm "
+     "đầu), cùng bộ 100 ảnh chỉ đạt 8/100 ảnh, 46/590 chữ số và 6/90 chuỗi vì vòng mảnh bị đứt hoặc "
+     "dính đường kẻ khi ảnh nhòe; chuyển sang đường kẻ kết hợp khớp lược đồ đã nâng lên 100/100. Bài "
+     "học thực nghiệm: với ảnh độ phân giải thấp, cấu trúc **kéo dài, liên tục** bền hơn cấu trúc "
+     "**vòng mảnh khép kín**, dù đối tượng cần đọc là bong bóng.")
 
 h2("4.4. Hạn chế và thảo luận")
 para("Kết quả 100/100 ảnh đạt cần được diễn giải đúng mức vì những hạn chế sau:")
@@ -1138,6 +1146,31 @@ para("Về mặt thuật toán, điểm mạnh của giải pháp là **có th�
      "từng ô (trường `scores` trong JSON), và ảnh debug từng bước cho phép kiểm tra trực quan khi "
      "có kết quả bất thường.")
 
+h2("4.5. Kiểm thử bổ sung trên ảnh phiếu thật")
+para("Sau khi hoàn thiện trên bộ tổng hợp, module được thử trên **3 ảnh phiếu thật** (lưu trong "
+     "`tests/real_images/`): ảnh chụp vùng SBD của một phiếu in sắc nét (kèm cột “Mã đề” 3 cột bên "
+     "phải), ảnh chụp vùng SBD của một phiếu **không tô ô nào** (chỉ ghi số viết tay), và ảnh chụp một "
+     "phần tờ phiếu A4 có tiêu đề, khung giám thị và lưới đáp án. Kết quả ở Bảng 4.4 và Hình 4.4.")
+table("Bảng 4.4. Kết quả kiểm thử trên 3 ảnh phiếu thật",
+      ["Ảnh", "Nội dung", "Kỳ vọng", "Kết quả của module"],
+      [["real_01_sbd_002345.jpg", "Vùng SBD + Mã đề, 6 ô tô kín", "SBD 002345", "**002345** (chế độ vùng, phương pháp đường kẻ); 6 ô đúng vị trí"],
+       ["real_02_empty_sbd.png", "Vùng SBD không tô ô nào, có số viết tay", "Không có ô tô ⇒ cảnh báo cột trống", "Định vị đúng lưới 6×10; **6/6 cột cảnh báo empty_column**; lenient trả lời kèm cảnh báo, strict ném SBDReadError"],
+       ["real_03_page_012345.jpg", "Ảnh A4 thật (cắt phần trên), lưới SBD + Mã đề + lưới đáp án", "Cắt vùng SBD, SBD 012345", "**012345** (chế độ page, phương pháp bộ lọc vòng); vùng cắt [459, 106, 569, 342]"]],
+      [3.5, 3.4, 3.3, 5.6], align=["l", "l", "l", "l"], size=9.5)
+figure(FIG / "fig11_real_test.png", "Hình 4.4. Kết quả trên ba ảnh phiếu thật: (a) SBD 002345; (b) phiếu "
+       "không tô SBD – 6 cảnh báo empty_column; (c) ảnh A4 thật – chế độ page cắt vùng SBD và nhận 012345",
+       12.6)
+para("Hai quan sát đáng chú ý. Thứ nhất, ở ảnh (b) các bong bóng trống vẫn có điểm tới 0,17–0,24 do "
+     "nét chữ số in bên trong; nếu chỉ dùng ngưỡng Otsu (0,157) thì cả 6 cột đều bị gán nhầm thành ô "
+     "được tô – sàn ngưỡng hiệu dụng 0,30 ở mục 2.4 đã xử lý đúng trường hợp này. Thứ hai, ảnh (b) và "
+     "ảnh (c) chỉ thành công sau khi bổ sung phương pháp bộ lọc vòng bong bóng (mục 2.3.7): với ảnh "
+     "(c), phương pháp đường kẻ thất bại vì đường kẻ quá mảnh so với ảnh 685 × 447 điểm ảnh, còn "
+     "phương pháp bộ lọc vòng định vị đúng lưới và cắt đúng vùng SBD dù trang có watermark và lưới "
+     "đáp án gây nhiễu; thời gian xử lý ảnh A4 thật khoảng 1,4 giây do phải thử lần lượt các phương pháp.")
+para("Ba ảnh thật này chỉ minh họa cho các tình huống khó (chữ in đậm trong bong bóng, đường kẻ mờ, "
+     "có cột “Mã đề” đi kèm), chưa đủ để kết luận thống kê; hướng tiếp theo là thu thập thêm ảnh thật "
+     "đa dạng và bổ sung vào bộ đánh giá.")
+
 # ============================================================================
 # CHƯƠNG 5
 # ============================================================================
@@ -1157,6 +1190,9 @@ bullet("**Yêu cầu (b)** – xuất chuỗi số báo danh dạng ký tự: ch
 bullet("**Yêu cầu (c)** – tự động cắt vùng số báo danh từ ảnh toàn trang: dò khung bảng bằng bản đồ "
        "đường kẻ dài, thử lưới và chấm điểm từng ứng viên, ưu tiên nửa trên trang, cắt vùng và ánh "
        "xạ tọa độ về trang gốc.")
+para("Ngoài bộ 100 ảnh tổng hợp, module được kiểm chứng thêm trên 3 ảnh phiếu thật: nhận đúng SBD "
+     "002345 và 012345 (ảnh A4 thật, tự cắt vùng SBD), và phát hiện đúng trường hợp phiếu không tô ô "
+     "nào (6 cảnh báo empty_column, chế độ strict ném lỗi).")
 para("Kèm theo module là bộ công cụ hoàn chỉnh: giao diện dòng lệnh xử lý đơn ảnh/thư mục, ảnh kết "
      "quả annotated, ảnh debug từng bước, kịch bản sinh 100 ảnh kiểm thử có ground truth và kịch bản "
      "đo accuracy. Trên bộ kiểm thử tổng hợp, kết quả đo thực tế đạt %d/%d chữ số, %d/%d chuỗi, "
@@ -1211,17 +1247,12 @@ para("Môi trường: Python 3.9 trở lên (đồ án phát triển và kiểm 
      "Cài đặt các thư viện phụ thuộc rồi chạy các lệnh sau tại thư mục gốc dự án:")
 code_block([
     "pip install -r requirements.txt",
-    "",
     "# 1) Nhận diện ảnh mẫu kèm ảnh debug và ảnh annotated",
     "python -m sbd_reader assets/sample_sbd.png --out outputs --debug",
-    "",
     "# 2) Chạy demo đầy đủ (ảnh mẫu + ảnh A4 tổng hợp)",
     "python demo.py",
-    "",
     "# 3) Sinh lại bộ dữ liệu kiểm thử (100 ảnh) và đo đánh giá",
-    "python tests/gen_dataset.py",
-    "python tests/evaluate.py",
-    "",
+    "python tests/run_all.py",
     "# 4) Sinh hình minh họa và dựng lại báo cáo DOCX từ số liệu đo",
     "python report/make_figures.py",
     "python report/build_report.py",
@@ -1240,13 +1271,13 @@ para("Mã nguồn đầy đủ nằm trong thư mục dự án kèm theo báo c�
      "báo cáo khoảng 1.000 dòng.")
 table("Bảng B.1. Danh mục tệp mã nguồn của dự án",
       ["Tệp", "Dòng", "Thành phần chính"],
-      [["`sbd_reader/__init__.py`, `__main__.py`, `config.py`, `errors.py`", "95", "API công khai, điểm vào CLI, lớp `Config`, hai ngoại lệ `SBDReadError`/`GridNotFoundError`"],
+      [["`sbd_reader/__init__.py`, `__main__.py`, `config.py`, `errors.py`", "100", "API công khai, điểm vào CLI, lớp `Config`, hai ngoại lệ `SBDReadError`/`GridNotFoundError`"],
        ["`sbd_reader/preprocess.py`", "102", "`to_gray`, `upscale`, `estimate_background` (lọc trung vị), `normalize_illumination`, `binarize`, `otsu_threshold`"],
-       ["`sbd_reader/grid.py`", "664", "Phần (a): `compute_norm`, `_profile_angle`, `_comb_fit`, `_tophat1d`, `_line_profiles`, `fit_lattice_lines`, `_ring_scores`, `prepare_region` và nhánh contour dự phòng"],
-       ["`sbd_reader/digits.py`", "143", "Phần (b): `score_cells`, `classify`, `enforce_strict`"],
+       ["`sbd_reader/grid.py`", "834", "Phần (a): `_profile_angle`, `_comb_fit`, `_line_profiles`, `fit_lattice_lines`, `_ringness_map`, `_prepare_by_ringness`, `_ring_scores`, `prepare_region` và nhánh contour dự phòng"],
+       ["`sbd_reader/digits.py`", "148", "Phần (b): `score_cells`, `classify` (ngưỡng hiệu dụng max(Otsu, 0,30)), `enforce_strict`"],
        ["`sbd_reader/locate.py`", "125", "Phần (c): `_line_map`, `_candidate_tables`, `locate_sbd_region`"],
-       ["`sbd_reader/pipeline.py`, `visualize.py`, `cli.py`", "488", "`recognize` (auto/region/page), ánh xạ tọa độ, vẽ ảnh annotated/debug, giao diện dòng lệnh"],
-       ["`tests/gen_dataset.py`, `tests/evaluate.py`, `demo.py`", "670", "Sinh 100 ảnh kiểm thử kèm `labels.json`; đo accuracy/cảnh báo/strict/thời gian; chạy demo ảnh mẫu và ảnh A4"]],
+       ["`sbd_reader/pipeline.py`, `visualize.py`, `cli.py`", "482", "`recognize` (auto/region/page), ánh xạ tọa độ, vẽ ảnh annotated/debug, giao diện dòng lệnh"],
+       ["`tests/gen_dataset.py`, `evaluate.py`, `run_all.py`, `demo.py`", "701", "Sinh 100 ảnh kiểm thử kèm `labels.json`; đo accuracy/cảnh báo/strict/thời gian; chạy demo ảnh mẫu và ảnh A4"]],
       [5.0, 1.3, 10.1], align=["l", "c", "l"], size=10)
 
 doc.save(str(OUT))

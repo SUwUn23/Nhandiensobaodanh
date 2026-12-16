@@ -1,0 +1,258 @@
+{
+  "sbd": "689680",
+  "digits": [
+    {
+      "col": 1,
+      "row": 6,
+      "digit": 6,
+      "score": 0.2225,
+      "runner_up": 8,
+      "runner_score": 0.2124,
+      "above_threshold": [],
+      "x": 21,
+      "y": 151,
+      "w": 10,
+      "h": 10,
+      "cx": 26.0,
+      "cy": 155.4
+    },
+    {
+      "col": 2,
+      "row": 8,
+      "digit": 8,
+      "score": 0.2361,
+      "runner_up": 6,
+      "runner_score": 0.2255,
+      "above_threshold": [],
+      "x": 37,
+      "y": 187,
+      "w": 10,
+      "h": 10,
+      "cx": 42.1,
+      "cy": 191.8
+    },
+    {
+      "col": 3,
+      "row": 9,
+      "digit": 9,
+      "score": 0.2117,
+      "runner_up": 8,
+      "runner_score": 0.2038,
+      "above_threshold": [],
+      "x": 53,
+      "y": 205,
+      "w": 10,
+      "h": 10,
+      "cx": 58.1,
+      "cy": 210.0
+    },
+    {
+      "col": 4,
+      "row": 6,
+      "digit": 6,
+      "score": 0.2256,
+      "runner_up": 8,
+      "runner_score": 0.2174,
+      "above_threshold": [],
+      "x": 69,
+      "y": 151,
+      "w": 10,
+      "h": 10,
+      "cx": 74.2,
+      "cy": 155.4
+    },
+    {
+      "col": 5,
+      "row": 8,
+      "digit": 8,
+      "score": 0.1737,
+      "runner_up": 6,
+      "runner_score": 0.1719,
+      "above_threshold": [],
+      "x": 85,
+      "y": 187,
+      "w": 10,
+      "h": 10,
+      "cx": 90.3,
+      "cy": 191.8
+    },
+    {
+      "col": 6,
+      "row": 0,
+      "digit": 0,
+      "score": 0.1945,
+      "runner_up": 8,
+      "runner_score": 0.1698,
+      "above_threshold": [],
+      "x": 102,
+      "y": 41,
+      "w": 10,
+      "h": 10,
+      "cx": 106.3,
+      "cy": 46.0
+    }
+  ],
+  "warnings": [
+    {
+      "code": "empty_column",
+      "col": 1,
+      "message": "Cột 1: không có ô nào vượt ngưỡng (điểm cao nhất 0.222 tại hàng 6)",
+      "candidates": [],
+      "chosen": 6,
+      "score": 0.2225
+    },
+    {
+      "code": "empty_column",
+      "col": 2,
+      "message": "Cột 2: không có ô nào vượt ngưỡng (điểm cao nhất 0.236 tại hàng 8)",
+      "candidates": [],
+      "chosen": 8,
+      "score": 0.2361
+    },
+    {
+      "code": "empty_column",
+      "col": 3,
+      "message": "Cột 3: không có ô nào vượt ngưỡng (điểm cao nhất 0.212 tại hàng 9)",
+      "candidates": [],
+      "chosen": 9,
+      "score": 0.2117
+    },
+    {
+      "code": "empty_column",
+      "col": 4,
+      "message": "Cột 4: không có ô nào vượt ngưỡng (điểm cao nhất 0.226 tại hàng 6)",
+      "candidates": [],
+      "chosen": 6,
+      "score": 0.2256
+    },
+    {
+      "code": "empty_column",
+      "col": 5,
+      "message": "Cột 5: không có ô nào vượt ngưỡng (điểm cao nhất 0.174 tại hàng 8)",
+      "candidates": [],
+      "chosen": 8,
+      "score": 0.1737
+    },
+    {
+      "code": "empty_column",
+      "col": 6,
+      "message": "Cột 6: không có ô nào vượt ngưỡng (điểm cao nhất 0.194 tại hàng 0)",
+      "candidates": [],
+      "chosen": 0,
+      "score": 0.1945
+    }
+  ],
+  "grid": {
+    "bbox": [
+      18,
+      37,
+      114,
+      219
+    ],
+    "cols": 6,
+    "rows": 10,
+    "dx": 32.14,
+    "dy": 36.46,
+    "radius": 9.64,
+    "support": 60,
+    "n_blobs": 0,
+    "spacing_cv": 0.0,
+    "angle": 0.0,
+    "scale": 2.0,
+    "method": "ringness",
+    "line_contrast": 0.5359
+  },
+  "threshold": 0.18,
+  "effective_threshold": 0.3,
+  "otsu_raw": 0.1573,
+  "fallback": false,
+  "scores": [
+    [
+      0.1642,
+      0.1636,
+      0.1703,
+      0.1801,
+      0.1678,
+      0.1945
+    ],
+    [
+      0.0996,
+      0.1023,
+      0.1257,
+      0.0826,
+      0.0649,
+      0.115
+    ],
+    [
+      0.1374,
+      0.1391,
+      0.1479,
+      0.1302,
+      0.0963,
+      0.1366
+    ],
+    [
+      0.178,
+      0.1826,
+      0.1899,
+      0.1871,
+      0.1143,
+      0.1456
+    ],
+    [
+      0.1612,
+      0.1675,
+      0.1898,
+      0.1805,
+      0.0994,
+      0.1281
+    ],
+    [
+      0.1971,
+      0.2044,
+      0.1902,
+      0.2138,
+      0.1596,
+      0.1512
+    ],
+    [
+      0.2225,
+      0.2255,
+      0.1942,
+      0.2256,
+      0.1719,
+      0.155
+    ],
+    [
+      0.1342,
+      0.1291,
+      0.1124,
+      0.1258,
+      0.0946,
+      0.0935
+    ],
+    [
+      0.2124,
+      0.2361,
+      0.2038,
+      0.2174,
+      0.1737,
+      0.1698
+    ],
+    [
+      0.2052,
+      0.2247,
+      0.2117,
+      0.2033,
+      0.1277,
+      0.1454
+    ]
+  ],
+  "image_size": [
+    202,
+    228
+  ],
+  "strict": false,
+  "mode": "region",
+  "elapsed_ms": 69.91
+}

@@ -51,6 +51,7 @@ def evaluate(verbose: bool = True) -> dict:
             rec["warnings"] = [{"code": w["code"], "col": w["col"]} for w in res["warnings"]]
             rec["warning_codes"] = sorted({w["code"] for w in res["warnings"]})
             rec["threshold"] = res["threshold"]
+            rec["eff_threshold"] = res.get("effective_threshold", res["threshold"])
             rec["chosen_scores"] = [d["score"] for d in res["digits"]]
             rec["runner_scores"] = [d["runner_score"] for d in res["digits"]]
             rec["digits"] = [d["digit"] for d in res["digits"]]
@@ -182,7 +183,7 @@ def evaluate(verbose: bool = True) -> dict:
         if not r["ok"]:
             continue
         for c, ru in zip(r["chosen_scores"], r["runner_scores"]):
-            if c > r["threshold"]:
+            if c > r.get("eff_threshold", r["threshold"]):
                 all_chosen.append(c)
                 all_runner.append(ru)
                 all_margin.append(c - ru)

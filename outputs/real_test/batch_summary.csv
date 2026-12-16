@@ -1,0 +1,4 @@
+﻿file,mode,sbd,warnings,threshold,elapsed_ms,status,error
+real_01_sbd_002345.jpg,region,002345,,0.6,104.42,ok,
+real_02_empty_sbd.png,region,689680,empty_column,0.18,69.91,ok,
+real_03_page_012345.jpg,page,012345,,0.6,1419.96,ok,

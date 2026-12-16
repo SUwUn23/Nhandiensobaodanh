@@ -98,6 +98,7 @@ def _recognize_region(img_bgr: np.ndarray, cfg: Config, geometry_out: dict | Non
             "line_contrast": round(lat.line_contrast, 4),
         },
         "threshold": cls["threshold"],
+        "effective_threshold": cls["effective_threshold"],
         "otsu_raw": cls["otsu_raw"],
         "fallback": cls["fallback"],
         "scores": [[round(float(v), 4) for v in row] for row in scores],
@@ -185,26 +186,19 @@ def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None
                         details={"page_error": e_page.message, "region_error": e_region.message})
         else:
             region_err = None
-            # Thăm dò chế độ vùng ở chế độ không strict để quyết định ảnh vùng hay ảnh toàn trang
-            cfg_probe = replace(cfg, strict=False)
+            # Thử chế độ vùng trước; chỉ khi không định vị được lưới mới dò toàn trang
             try:
-                res_region = _recognize_region(img, cfg_probe, geometry_out)
+                res_region = _recognize_region(img, cfg, geometry_out)
             except GridNotFoundError as e:
                 region_err = e
                 res_region = None
-            if res_region is not None and not _looks_like_page(res_region, img):
-                if cfg.strict:
-                    enforce_strict({"sbd": res_region["sbd"], "warnings": res_region["warnings"]})
+            if res_region is not None:
                 result = res_region
                 result["mode"] = "region"
             else:
                 try:
                     result = _recognize_page(img, cfg, geometry_out)
                 except GridNotFoundError as e_page:
-                    if region_err is None:
-                        raise GridNotFoundError(
-                            f"Không nhận diện được lưới SBD: chế độ toàn trang thất bại ({e_page.message})",
-                            details={"page_error": e_page.message})
                     raise GridNotFoundError(
                         f"Không nhận diện được lưới SBD: chế độ vùng thất bại ({region_err.message}); "
                         f"chế độ toàn trang thất bại ({e_page.message})",

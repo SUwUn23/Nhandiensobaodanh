@@ -29,10 +29,15 @@ class Config:
     line_contrast_min: float = 0.50     # độ tương phản tối thiểu của đường kẻ so với nền
     ring_evidence_min: float = 0.012    # độ tối tối thiểu trên vành khuyên để coi là có vòng bong bóng
     min_cell_spacing: float = 20.0      # nếu khoảng cách ô nhỏ hơn thì phóng to ảnh để chấm điểm
+    # --- Định vị lưới bằng bộ lọc vòng bong bóng (dự phòng khi đường kẻ quá mờ/đứt) ---
+    ring_fit_min_evidence: float = 0.06 # phản hồi vòng trung vị tối thiểu tại 60 tâm ô
+    ring_fit_min_contrast: float = 0.25 # độ nổi tối thiểu của chuỗi tâm cột/hàng
+    ring_fit_min_span: float = 0.22     # lưới phải chiếm >= tỉ lệ này diện tích ảnh (tránh nhận nhầm cả trang)
 
     # --- Chấm điểm ô được tô ---
     inner_disc_factor: float = 0.55     # bán kính đĩa chấm điểm = factor * bán kính bong bóng
     otsu_floor: float = 0.18            # ngưỡng Otsu không được thấp hơn
+    min_mark_score: float = 0.30        # điểm tối thiểu để một ô được coi là có tô (chống nhận nhầm nét chữ in trong bong bóng trống)
     otsu_cap: float = 0.60              # ngưỡng Otsu không được cao hơn
     fallback_range: float = 0.15        # nếu max-min điểm < ngưỡng này: coi như không có ô tô
     near_threshold: float = 0.08        # cảnh báo khi ô thắng cách ngưỡng < giá trị này
@@ -46,8 +51,8 @@ class Config:
     page_margin_factor: float = 0.35    # lề cắt thêm quanh khung bảng
     page_line_len_factor: float = 0.030 # độ dài tối thiểu của đoạn đường kẻ = factor * min(H, W)
     page_line_len_min: int = 25         # độ dài tối thiểu tuyệt đối (px) của đoạn đường kẻ
-    page_min_width_ratio: float = 0.15  # khung bảng phải rộng >= tỉ lệ này của trang
-    page_min_height_ratio: float = 0.25 # khung bảng phải cao >= tỉ lệ này của trang
+    page_min_width_ratio: float = 0.08  # khung bảng phải rộng >= tỉ lệ này của trang
+    page_min_height_ratio: float = 0.15 # khung bảng phải cao >= tỉ lệ này của trang
 
     # --- Hành vi ---
     strict: bool = False                # True: ném lỗi khi cột trống / tô nhiều ô

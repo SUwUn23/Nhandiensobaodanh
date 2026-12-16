@@ -16,10 +16,10 @@
   "warn_extra": 0,
   "strict_acc": 1.0,
   "pass_rate": 1.0,
-  "time_mean_ms": 120.74,
-  "time_median_ms": 57.75,
-  "time_max_ms": 405.05,
-  "time_p95_ms": 349.8
+  "time_mean_ms": 116.36,
+  "time_median_ms": 56.47,
+  "time_max_ms": 375.04,
+  "time_p95_ms": 331.81
  },
  "score_margins": {
   "threshold_min": 0.18,
@@ -32,6 +32,7 @@
   "margin_min": 0.1526,
   "margin_mean": 0.4249,
   "warning_counts": {
+   "near_threshold": 13,
    "multi_mark": 10,
    "empty_column": 10
   }
@@ -51,9 +52,9 @@
    "warn_hit": 0,
    "warn_extra": 0,
    "strict_acc": 1.0,
-   "time_mean_ms": 53.17,
-   "time_median_ms": 47.9,
-   "time_max_ms": 81.11
+   "time_mean_ms": 52.32,
+   "time_median_ms": 46.38,
+   "time_max_ms": 83.09
   },
   {
    "category": "random_sbd",
@@ -69,9 +70,9 @@
    "warn_hit": 0,
    "warn_extra": 0,
    "strict_acc": 1.0,
-   "time_mean_ms": 54.27,
-   "time_median_ms": 53.45,
-   "time_max_ms": 76.19
+   "time_mean_ms": 53.2,
+   "time_median_ms": 52.16,
+   "time_max_ms": 71.03
   },
   {
    "category": "partial",
@@ -87,9 +88,9 @@
    "warn_hit": 0,
    "warn_extra": 0,
    "strict_acc": 1.0,
-   "time_mean_ms": 48.29,
-   "time_median_ms": 45.2,
-   "time_max_ms": 73.79
+   "time_mean_ms": 47.06,
+   "time_median_ms": 44.06,
+   "time_max_ms": 72.26
   },
   {
    "category": "multi",
@@ -105,9 +106,9 @@
    "warn_hit": 10,
    "warn_extra": 0,
    "strict_acc": 1.0,
-   "time_mean_ms": 49.58,
-   "time_median_ms": 49.12,
-   "time_max_ms": 66.79
+   "time_mean_ms": 47.65,
+   "time_median_ms": 47.09,
+   "time_max_ms": 64.4
   },
   {
    "category": "empty",
@@ -123,9 +124,9 @@
    "warn_hit": 10,
    "warn_extra": 0,
    "strict_acc": 1.0,
-   "time_mean_ms": 49.14,
-   "time_median_ms": 46.3,
-   "time_max_ms": 67.96
+   "time_mean_ms": 47.06,
+   "time_median_ms": 42.26,
+   "time_max_ms": 66.39
   },
   {
    "category": "page",
@@ -141,9 +142,9 @@
    "warn_hit": 0,
    "warn_extra": 0,
    "strict_acc": 1.0,
-   "time_mean_ms": 327.13,
-   "time_median_ms": 318.65,
-   "time_max_ms": 405.05
+   "time_mean_ms": 313.51,
+   "time_median_ms": 306.09,
+   "time_max_ms": 375.04
   }
  ],
  "n_failures": 0,
