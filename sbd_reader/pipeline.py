@@ -33,25 +33,38 @@ def load_image(image) -> np.ndarray:
 
 
 def _cell_boxes_original(geom, cls):
-    """Tọa độ khung bao từng bong bóng được chọn, quy về hệ tọa độ ảnh gốc của vùng."""
+    """Tọa độ khung bao từng ô, quy về hệ tọa độ ảnh gốc của vùng.
+
+    - Cột đã xác định (determined=True): trả khung bao ô được xác nhận ở các trường
+      x, y, w, h, cx, cy.
+    - Cột chưa xác định (cột trống): các trường x, y, w, h, cx, cy đều là None; vị trí ô
+      đậm nhất (chỉ là gợi ý) được tách riêng vào trường best_guess_box.
+    """
     R = geom.lattice.radius
     xs, ys = geom.lattice.xs, geom.lattice.ys
-    out = []
-    for d in cls["digits"]:
-        j = d["col"] - 1
-        i = d["row"]
-        cx, cy = xs[j], ys[i]
+
+    def _box(row, col_idx):
+        cx, cy = xs[col_idx], ys[row]
         corners = [(cx - R, cy - R), (cx + R, cy - R), (cx + R, cy + R), (cx - R, cy + R)]
         pts = [map_point_to_original(geom, px, py) for px, py in corners]
         ox = [p[0] for p in pts]
         oy = [p[1] for p in pts]
         x0, y0, x1, y1 = min(ox), min(oy), max(ox), max(oy)
+        return {"x": int(round(x0)), "y": int(round(y0)),
+                "w": int(round(x1 - x0)), "h": int(round(y1 - y0)),
+                "cx": round((x0 + x1) / 2.0, 1), "cy": round((y0 + y1) / 2.0, 1)}
+
+    out = []
+    for d in cls["digits"]:
+        j = d["col"] - 1
         item = dict(d)
-        item.update({
-            "x": int(round(x0)), "y": int(round(y0)),
-            "w": int(round(x1 - x0)), "h": int(round(y1 - y0)),
-            "cx": round((x0 + x1) / 2.0, 1), "cy": round((y0 + y1) / 2.0, 1),
-        })
+        guess = _box(d["best_guess"], j)
+        item["best_guess_box"] = {"row": d["best_guess"], **guess}
+        if d["determined"]:
+            item.update(_box(d["row"], j))
+        else:
+            item.update({"x": None, "y": None, "w": None, "h": None,
+                         "cx": None, "cy": None})
         out.append(item)
     return out
 
@@ -69,10 +82,16 @@ def _grid_bbox_original(geom):
             int(round(max(ox))), int(round(max(oy)))]
 
 
-def _recognize_region(img_bgr: np.ndarray, cfg: Config, geometry_out: dict | None = None) -> dict:
-    """Nhận diện SBD trên ảnh vùng SBD (phần a + b)."""
+def _recognize_region(img_bgr: np.ndarray, cfg: Config, geometry_out: dict | None = None,
+                      geom=None, methods=None) -> dict:
+    """Nhận diện SBD trên ảnh vùng SBD (phần a + b).
+
+    geom: nếu đã có sẵn RegionGeometry (ví dụ từ locate_sbd_region) thì dùng lại, khỏi
+    định vị lưới lần nữa. methods: danh sách phương pháp định vị được phép thử.
+    """
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY) if img_bgr.ndim == 3 else img_bgr
-    geom = prepare_region(gray, cfg)
+    if geom is None:
+        geom = prepare_region(gray, cfg, methods=methods)
     scores, norm = score_cells(geom, cfg)
     cls = classify(scores, cfg)
     if cfg.strict:
@@ -113,13 +132,24 @@ def _recognize_region(img_bgr: np.ndarray, cfg: Config, geometry_out: dict | Non
 
 
 def _shift_region_to_page(res: dict, meta: dict) -> dict:
-    """Dịch tọa độ kết quả từ ảnh vùng cắt sang hệ tọa độ trang gốc (cộng độ lệch crop)."""
+    """Dịch tọa độ kết quả từ ảnh vùng cắt sang hệ tọa độ trang gốc (cộng độ lệch crop).
+
+    Ô chưa xác định có tọa độ nhận diện None nên được giữ nguyên None; khung gợi ý
+    best_guess_box (luôn có tọa độ) cũng được dịch theo.
+    """
     ox, oy = meta["offset"]
     for d in res["digits"]:
-        d["x"] += ox
-        d["y"] += oy
-        d["cx"] = round(d["cx"] + ox, 1)
-        d["cy"] = round(d["cy"] + oy, 1)
+        if d.get("x") is not None:
+            d["x"] += ox
+            d["y"] += oy
+            d["cx"] = round(d["cx"] + ox, 1)
+            d["cy"] = round(d["cy"] + oy, 1)
+        box = d.get("best_guess_box")
+        if box is not None:
+            box["x"] += ox
+            box["y"] += oy
+            box["cx"] = round(box["cx"] + ox, 1)
+            box["cy"] = round(box["cy"] + oy, 1)
     gx0, gy0, gx1, gy1 = res["grid"]["bbox"]
     res["grid"]["bbox"] = [gx0 + ox, gy0 + oy, gx1 + ox, gy1 + oy]
     return res
@@ -127,8 +157,8 @@ def _shift_region_to_page(res: dict, meta: dict) -> dict:
 
 def _recognize_page(img: np.ndarray, cfg: Config, geometry_out: dict | None = None) -> dict:
     """Dò vùng SBD trên ảnh toàn trang rồi nhận diện trên vùng đã cắt (phần c + a + b)."""
-    crop, meta = locate_sbd_region(img, cfg)
-    result = _recognize_region(crop, cfg, geometry_out)
+    crop, meta, geom = locate_sbd_region(img, cfg)
+    result = _recognize_region(crop, cfg, geometry_out, geom=geom)
     result = _shift_region_to_page(result, meta)
     result["mode"] = "page"
     result["region"] = {k: meta[k] for k in
@@ -137,12 +167,14 @@ def _recognize_page(img: np.ndarray, cfg: Config, geometry_out: dict | None = No
     return result
 
 
-def _looks_like_page(res: dict, img: np.ndarray) -> bool:
-    """Ảnh toàn trang nếu lưới phát hiện được chỉ chiếm phần nhỏ diện tích ảnh."""
+def _region_area_ratio(res: dict, img: np.ndarray) -> float:
+    """Tỉ lệ diện tích vùng SBD được cắt (chế độ page) so với toàn ảnh."""
     h, w = img.shape[:2]
-    gx0, gy0, gx1, gy1 = res["grid"]["bbox"]
-    area = max(0, gx1 - gx0) * max(0, gy1 - gy0)
-    return area < 0.45 * float(w * h)
+    rb = res.get("region", {}).get("bbox")
+    if not rb:
+        return 1.0
+    area = max(0, rb[2] - rb[0]) * max(0, rb[3] - rb[1])
+    return area / float(w * h) if w and h else 1.0
 
 
 def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None) -> dict:
@@ -187,24 +219,40 @@ def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None
                         f"chế độ vùng thất bại ({e_region.message})",
                         details={"page_error": e_page.message, "region_error": e_region.message})
         else:
-            region_err = None
-            # Thử chế độ vùng trước; chỉ khi không định vị được lưới mới dò toàn trang
+            # 1) Thử nhanh phương pháp đường kẻ ở chế độ vùng (đa số ảnh vùng SBD đi lối này)
+            result = None
+            err_lines = None
             try:
-                res_region = _recognize_region(img, cfg, geometry_out)
-            except GridNotFoundError as e:
-                region_err = e
-                res_region = None
-            if res_region is not None:
-                result = res_region
+                result = _recognize_region(img, cfg, geometry_out, methods=("lines",))
                 result["mode"] = "region"
-            else:
+            except GridNotFoundError as e:
+                err_lines = e
+            # 2) Thử dò toàn trang; chỉ nhận nếu vùng SBD tìm được chiếm phần nhỏ của ảnh
+            if result is None:
+                err_page = None
                 try:
-                    result = _recognize_page(img, cfg, geometry_out)
-                except GridNotFoundError as e_page:
-                    raise GridNotFoundError(
-                        f"Không nhận diện được lưới SBD: chế độ vùng thất bại ({region_err.message}); "
-                        f"chế độ toàn trang thất bại ({e_page.message})",
-                        details={"region_error": region_err.message, "page_error": e_page.message})
+                    cand = _recognize_page(img, cfg, geometry_out)
+                    # Chỉ nhận kết quả chế độ trang khi vùng SBD là một phần nhỏ của ảnh
+                    # (ảnh vùng SBD cắt sát bảng sẽ có tỉ lệ này lớn -> không nhận nhầm)
+                    if _region_area_ratio(cand, img) < 0.5:
+                        result = cand
+                except GridNotFoundError as e:
+                    err_page = e
+                if result is None:
+                    # 3) Các phương pháp vùng còn lại (bộ lọc vòng, contour)
+                    try:
+                        result = _recognize_region(img, cfg, geometry_out,
+                                                   methods=("ringness", "contours"))
+                        result["mode"] = "region"
+                    except GridNotFoundError as e_rest:
+                        msg = (f"Không nhận diện được lưới SBD: phương pháp đường kẻ thất bại "
+                               f"({err_lines.message}); các phương pháp vùng khác thất bại "
+                               f"({e_rest.message})")
+                        details = {"lines_error": err_lines.message, "region_error": e_rest.message}
+                        if err_page is not None:
+                            msg += f"; chế độ toàn trang thất bại ({err_page.message})"
+                            details["page_error"] = err_page.message
+                        raise GridNotFoundError(msg, details=details)
 
     result["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
     return result

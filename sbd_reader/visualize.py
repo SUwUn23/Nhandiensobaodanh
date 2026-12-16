@@ -69,6 +69,10 @@ def annotate(img: np.ndarray, result: dict, cfg: Config | None = None) -> np.nda
     warn_cols = {w_["col"] for w_ in result["warnings"]
                  if w_["code"] in ("empty_column", "multi_mark")}
     for d in result["digits"]:
+        # Cột chưa xác định (digit = null): KHÔNG vẽ khung ô được xác nhận; ô đậm nhất
+        # chỉ là gợi ý (best_guess_box) nên không khoanh trên ảnh kết quả.
+        if d.get("digit") is None or d.get("x") is None:
+            continue
         color = (0, 140, 255) if d["col"] in warn_cols else (0, 0, 255)
         cv2.rectangle(out, (d["x"], d["y"] + dy), (d["x"] + d["w"], d["y"] + d["h"] + dy),
                       color, thick)

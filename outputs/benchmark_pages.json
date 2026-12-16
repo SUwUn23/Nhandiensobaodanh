@@ -1,0 +1,45 @@
+{
+ "size": {
+  "width": 1240,
+  "height": 1754
+ },
+ "synthetic_pages": {
+  "n": 25,
+  "ok": 25,
+  "correct": 25,
+  "modes": {
+   "page": 25
+  },
+  "mean_ms": 267.5,
+  "median_ms": 260.8,
+  "p95_ms": 298.7,
+  "max_ms": 351.8,
+  "min_ms": 234.5
+ },
+ "real_pages": {
+  "n": 10,
+  "ok": 10,
+  "correct": 10,
+  "modes": {
+   "page": 10
+  },
+  "mean_ms": 202.6,
+  "median_ms": 200.3,
+  "p95_ms": 219.9,
+  "max_ms": 221.8,
+  "min_ms": 190.4
+ },
+ "all": {
+  "n": 35,
+  "ok": 35,
+  "correct": 35,
+  "modes": {
+   "page": 35
+  },
+  "mean_ms": 245.2,
+  "median_ms": 250.4,
+  "p95_ms": 294.7,
+  "max_ms": 302.5,
+  "min_ms": 188.5
+ }
+}

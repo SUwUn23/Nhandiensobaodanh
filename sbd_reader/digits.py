@@ -89,9 +89,9 @@ def classify(scores: np.ndarray, cfg: Config):
         above = [int(i) for i in range(n_rows) if col[i] > eff_threshold]
 
         if len(above) == 0:
-            # Cột không tô: chữ số CHƯA XÁC ĐỊNH. Ô đậm nhất chỉ được lưu làm gợi ý
-            # (best_guess), không ghép vào chuỗi SBD.
-            row_sel = winner
+            # Cột không tô: chữ số CHƯA XÁC ĐỊNH. row/digit/score đều None; ô đậm nhất chỉ
+            # được lưu riêng làm gợi ý (best_guess / best_guess_score), không ghép vào SBD.
+            row_sel = None
             digit = None
             determined = False
             warnings.append({
@@ -137,14 +137,24 @@ def classify(scores: np.ndarray, cfg: Config):
                 "score": round(float(col[row_sel]), 4), "runner_score": round(r_score, 4),
             })
 
-        digits.append({
-            "col": j + 1, "row": row_sel, "digit": digit, "determined": determined,
-            "best_guess": winner,
-            "score": round(float(col[row_sel]), 4),
-            "best_guess_score": round(w_score, 4),
-            "runner_up": runner, "runner_score": round(r_score, 4),
-            "above_threshold": above,
-        })
+        if determined:
+            digits.append({
+                "col": j + 1, "row": row_sel, "digit": digit, "determined": True,
+                "best_guess": winner,
+                "score": round(float(col[row_sel]), 4),
+                "best_guess_score": round(w_score, 4),
+                "runner_up": runner, "runner_score": round(r_score, 4),
+                "above_threshold": above,
+            })
+        else:
+            digits.append({
+                "col": j + 1, "row": None, "digit": None, "determined": False,
+                "best_guess": winner,
+                "score": None,
+                "best_guess_score": round(w_score, 4),
+                "runner_up": None, "runner_score": None,
+                "above_threshold": [],
+            })
 
     all_determined = all(d["determined"] for d in digits)
     sbd = "".join(str(d["digit"]) for d in digits) if all_determined else None

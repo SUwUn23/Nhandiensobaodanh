@@ -17,6 +17,7 @@ import cv2
 import numpy as np
 
 from .config import Config
+from .digits import classify, score_cells
 from .errors import GridNotFoundError
 from .grid import compute_norm, prepare_region
 from .preprocess import to_gray
@@ -43,7 +44,7 @@ def _candidate_tables(line_map: np.ndarray, cfg: Config) -> list:
         return []
     thr = max(0.012, 0.35 * float(np.percentile(pos, 90)))
     bin_img = (line_map > thr).astype(np.uint8) * 255
-    bin_img = cv2.dilate(bin_img, np.ones((5, 5), np.uint8))
+    bin_img = cv2.dilate(bin_img, np.ones((3, 3), np.uint8))
     n, _labels, stats, _cents = cv2.connectedComponentsWithStats(bin_img, 8)
     out = []
     for i in range(1, n):
@@ -59,9 +60,11 @@ def _candidate_tables(line_map: np.ndarray, cfg: Config) -> list:
 def locate_sbd_region(img: np.ndarray, cfg: Config):
     """Dò lưới SBD 6x10 trên ảnh toàn trang và cắt vùng SBD.
 
-    Trả về (crop BGR, meta dict):
+    Trả về (crop BGR, meta dict, geom RegionGeometry):
         meta: bbox (x0,y0,x1,y1) trên trang gốc, corners_orig, offset, angle,
               support, spacing_cv, line_contrast, n_candidates.
+        geom: hình học lưới đã định vị trên vùng cắt (tái sử dụng khi nhận diện, khỏi
+              định vị lưới lần thứ hai).
     """
     if img is None:
         raise ValueError("Ảnh đầu vào là None")
@@ -76,19 +79,47 @@ def locate_sbd_region(img: np.ndarray, cfg: Config):
         raise GridNotFoundError(
             "Không phát hiện khung bảng nào trên trang (không đủ cấu trúc đường kẻ dài)")
 
+    # Ưu tiên khung có dáng gần với lưới SBD (6 cột x 10 hàng, cao hơn rộng ~2,4 lần)
+    # để thử trước; dừng sớm khi đã xác định được SBD.
+    EXPECTED_ASPECT = 0.42
+
+    def _aspect_rank(c):
+        aspect = c[2] / float(max(1, c[3]))
+        return abs(math.log(max(aspect, 1e-3) / EXPECTED_ASPECT))
+
+    ordered = sorted(cands, key=_aspect_rank)
     best = None
-    for (x, y, bw, bh) in cands:
+    best_determined = None
+
+    def _try_candidate(c, methods_seq):
+        nonlocal best, best_determined
+        x, y, bw, bh = c
         margin = int(max(6, round(cfg.page_margin_factor * 0.25 * min(bw, bh))))
         x0 = max(0, x - margin)
         y0 = max(0, y - margin)
         x1 = min(w, x + bw + margin)
         y1 = min(h, y + bh + margin)
         crop = img[y0:y1, x0:x1]
-        try:
-            geom = prepare_region(crop, cfg)
-        except GridNotFoundError:
-            continue
-        lat = geom.lattice
+        cand_geom = None
+        cand_cls = None
+        cand_rank = None
+        for mname in methods_seq:
+            try:
+                g = prepare_region(crop, cfg, methods=(mname,), check_span=False)
+            except GridNotFoundError:
+                continue
+            sc, _ = score_cells(g, cfg)
+            cc = classify(sc, cfg)
+            rank = (1 if cc["sbd"] is not None else 0,
+                    1 if cc["status"] != "undetermined" else 0,
+                    float(np.median(sc)))
+            if cand_rank is None or rank > cand_rank:
+                cand_geom, cand_cls, cand_rank = g, cc, rank
+            if cc["sbd"] is not None:
+                break
+        if cand_geom is None:
+            return
+        lat = cand_geom.lattice
         cy = (y0 + y1) / 2.0
         cx = (x0 + x1) / 2.0
         score = (lat.support / float(cfg.n_cols * cfg.n_rows)
@@ -96,13 +127,29 @@ def locate_sbd_region(img: np.ndarray, cfg: Config):
                  - 2.0 * lat.spacing_cv)
         if cy < cfg.page_top_bias_y * h:
             score += cfg.page_top_bonus
-        # ưu tiên vùng có lưới chiếm phần lớn vùng cắt (bảng SBD thật sự nằm trong khung)
         fill_ratio = (lat.xs[-1] - lat.xs[0] + lat.dx) * (lat.ys[-1] - lat.ys[0] + lat.dy) / float(bw * bh)
         score += 0.10 * min(fill_ratio, 1.5)
+        if cand_cls["sbd"] is not None:
+            score += 0.30
         cand = {"score": float(score), "crop": crop, "bbox": (x0, y0, x1, y1),
-                "geom": geom, "cx": cx, "cy": cy}
+                "geom": cand_geom, "cx": cx, "cy": cy, "determined": cand_cls["sbd"] is not None}
         if best is None or cand["score"] > best["score"]:
             best = cand
+        if cand["determined"]:
+            best_determined = cand
+
+    for c in ordered:
+        _try_candidate(c, ("lines", "ringness"))
+        if best_determined is not None:
+            break
+    if best is None:
+        # Trường hợp hiếm: hai phương pháp trên không dựng được lưới nào -> thử contour
+        for c in ordered:
+            _try_candidate(c, ("contours",))
+            if best_determined is not None:
+                break
+    if best_determined is not None and best is not None and best["score"] < best_determined["score"]:
+        best = best_determined
 
     if best is None:
         raise GridNotFoundError(
@@ -122,4 +169,4 @@ def locate_sbd_region(img: np.ndarray, cfg: Config):
         "n_candidates": int(len(cands)),
         "score": round(float(best["score"]), 4),
     }
-    return best["crop"], meta
+    return best["crop"], meta, geom

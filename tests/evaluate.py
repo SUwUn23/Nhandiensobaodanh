@@ -77,8 +77,12 @@ def evaluate(verbose: bool = True) -> dict:
             # trạng thái xác định / chưa xác định
             empty_cols_expected = [j for j, e in enumerate(exp_digits) if e is None]
             if exp_sbd is None:
-                # Ảnh có cột trống: BẮT BUỘC không được trả chuỗi SBD
-                cols_ok = all(res["digits"][j]["digit"] is None for j in empty_cols_expected)
+                # Ảnh có cột trống: BẮT BUỘC không được trả chuỗi SBD; cột trống phải có
+                # digit/row và toàn bộ tọa độ nhận diện (x,y,w,h,cx,cy) = None
+                cols_ok = all(
+                    res["digits"][j]["digit"] is None and res["digits"][j]["row"] is None
+                    and all(res["digits"][j].get(k) is None for k in ("x", "y", "w", "h", "cx", "cy"))
+                    for j in empty_cols_expected)
                 rec["undetermined_ok"] = bool(res["sbd"] is None and cols_ok
                                               and res["status"] == "undetermined")
                 rec["string_ok"] = None
@@ -115,17 +119,21 @@ def evaluate(verbose: bool = True) -> dict:
             rec["warn_extra"] = []
             rec["multi_choice_ok"] = False
 
+        # Chế độ strict: chỉ chấp nhận SBDReadError cho ca cần từ chối; ngoại lệ khác
+        # (TypeError, ValueError, lỗi OpenCV...) là lỗi chương trình -> kiểm thử KHÔNG đạt.
         exp_fatal = any(w["code"] in ("empty_column", "multi_mark") for w in exp_warn)
+        strict_raised = False
+        strict_error = ""
         try:
             recognize(path, Config(mode="auto", strict=True))
-            strict_raised = False
         except SBDReadError:
             strict_raised = True
-        except Exception:  # noqa: BLE001
-            strict_raised = True
+        except Exception as e:  # noqa: BLE001
+            strict_error = f"{type(e).__name__}: {e}"
         rec["strict_expected_raise"] = exp_fatal
         rec["strict_raised"] = strict_raised
-        rec["strict_ok"] = (strict_raised == exp_fatal)
+        rec["strict_error"] = strict_error
+        rec["strict_ok"] = bool(strict_raised == exp_fatal and not strict_error)
 
         bad = (not rec["ok"]) or (not rec["mode_ok"]) or rec["digit_ok"] != rec["digit_total"] \
             or rec["string_ok"] is False or (not rec["undetermined_ok"]) \
@@ -197,6 +205,8 @@ def evaluate(verbose: bool = True) -> dict:
         if not r["ok"]:
             continue
         for c, ru in zip(r["chosen_scores"], r["runner_scores"]):
+            if c is None or ru is None:
+                continue
             if c > r.get("eff_threshold", r["threshold"]):
                 all_chosen.append(c)
                 all_runner.append(ru)
@@ -275,7 +285,7 @@ def evaluate(verbose: bool = True) -> dict:
                       f"pattern={r.get('sbd_pattern')} status={r.get('status')} "
                       f"| mode {r['mode_expected']}->{r.get('mode')} "
                       f"| cảnh báo {r['warn_hit']}/{r['warn_need']} extra={r['warn_extra']} "
-                      f"| strict_ok={r['strict_ok']} {r.get('error', '')}")
+                      f"| strict_ok={r['strict_ok']} {r.get('strict_error', '')} {r.get('error', '')}")
     return report
 
 

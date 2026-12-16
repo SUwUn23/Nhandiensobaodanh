@@ -191,7 +191,9 @@ def _comb_fit(p: np.ndarray, n_lines: int, T_min: float = 6.0):
         os_ = np.arange(o_max + 1, dtype=np.float64)[:, None]
         vals = np.interp(os_ + ks[None, :] * T, idx, ps)                 # (n_o, n_lines)
         mid = np.interp(os_ + (ks[None, :-1] + 0.5) * T, idx, ps)        # (n_o, n_lines-1)
-        score = vals.sum(axis=1) - mid.sum(axis=1)
+        # Tổng độ tối tại các đường trừ trung điểm, cộng phạt vị trí yếu nhất:
+        # lược đúng phải có mọi đường kẻ đều nổi (loại lược "vét" vài đường mạnh + chỗ trống)
+        score = vals.sum(axis=1) - mid.sum(axis=1) + 0.5 * vals.min(axis=1)
         i = int(np.argmax(score))
         return (float(score[i]), float(T), float(os_[i, 0]), vals[i], mid[i])
 
@@ -241,10 +243,10 @@ def _ring_scores(norm: np.ndarray, paper: float, xs, ys, R: float) -> np.ndarray
     r_out = 1.18 * R
     for i, cy in enumerate(ys):
         for j, cx in enumerate(xs):
-            x0 = int(max(0, math.floor(cx - r_out)))
-            x1 = int(min(w, math.ceil(cx + r_out))) + 1
-            y0 = int(max(0, math.floor(cy - r_out)))
-            y1 = int(min(h, math.ceil(cy + r_out))) + 1
+            x0 = max(0, int(math.floor(cx - r_out)))
+            x1 = min(w, int(math.ceil(cx + r_out)) + 1)
+            y0 = max(0, int(math.floor(cy - r_out)))
+            y1 = min(h, int(math.ceil(cy + r_out)) + 1)
             if x1 <= x0 or y1 <= y0:
                 continue
             yy, xx = np.mgrid[y0:y1, x0:x1]
@@ -605,7 +607,7 @@ def _comb_centers(p: np.ndarray, n: int, T_min: float = 6.0, topk: int = 3) -> l
     idx = np.arange(L, dtype=np.float64)
     ks = np.arange(n, dtype=np.float64)
     cands = []
-    for T in np.arange(max(T_min, 0.35 * T_max), T_max + 1e-9, 0.2):
+    for T in np.arange(max(T_min, 0.10 * T_max), T_max + 1e-9, 0.2):
         o_max = int(L - 1 - (n - 1) * T)
         if o_max < 0:
             continue
@@ -630,7 +632,7 @@ def _comb_centers(p: np.ndarray, n: int, T_min: float = 6.0, topk: int = 3) -> l
     return out
 
 
-def _prepare_by_ringness(gray: np.ndarray, cfg: Config) -> RegionGeometry:
+def _prepare_by_ringness(gray: np.ndarray, cfg: Config, check_span: bool = True) -> RegionGeometry:
     """Phương pháp dự phòng thứ hai: dò tâm bong bóng bằng bộ lọc vòng (ring matched filter).
 
     Dùng cho ảnh thật có đường kẻ rất mảnh/đứt nét (ảnh quét mờ, photocopy): thay vì dựa vào
@@ -702,7 +704,7 @@ def _prepare_by_ringness(gray: np.ndarray, cfg: Config) -> RegionGeometry:
             f"(bằng chứng tốt nhất: {0.0 if best is None else best[0]:.3f})")
     med_ev, rv, rh, xs, ys, dx, dy = best
     span_ratio = (6.0 * dx) * (10.0 * dy) / float(w * h)
-    if span_ratio < cfg.ring_fit_min_span:
+    if check_span and span_ratio < cfg.ring_fit_min_span:
         raise GridNotFoundError(
             f"Lưới vòng bong bóng chỉ chiếm {span_ratio:.2f} diện tích ảnh (cần >= {cfg.ring_fit_min_span})")
     cv_x = float(np.std(np.diff(xs)) / np.mean(np.diff(xs)))
@@ -802,29 +804,31 @@ def _prepare_by_contours(gray: np.ndarray, cfg: Config) -> RegionGeometry:
                           ring_scores=rs)
 
 
-def prepare_region(gray: np.ndarray, cfg: Config) -> RegionGeometry:
-    """Định vị lưới 6x10 trên vùng SBD: ưu tiên phương pháp đường kẻ, dự phòng contour."""
+def prepare_region(gray: np.ndarray, cfg: Config, methods=("lines", "ringness", "contours"),
+                   check_span: bool = True) -> RegionGeometry:
+    """Định vị lưới 6x10 trên vùng SBD.
+
+    methods: thứ tự các phương pháp được phép thử:
+      - "lines"    : mạng đường kẻ + hình chiếu + khớp lược đồ (phương pháp chính)
+      - "ringness" : bộ lọc vòng bong bóng (dự phòng khi đường kẻ quá mờ/đứt)
+      - "contours" : contour bong bóng trên dải ngưỡng (dự phòng cuối)
+    """
     gray = to_gray(gray)
-    err_lines = None
-    try:
-        return _prepare_by_lines(gray, cfg)
-    except GridNotFoundError as e:
-        err_lines = e
-    err_ring = None
-    try:
-        return _prepare_by_ringness(gray, cfg)
-    except GridNotFoundError as e:
-        err_ring = e
-    try:
-        return _prepare_by_contours(gray, cfg)
-    except GridNotFoundError as e2:
-        raise GridNotFoundError(
-            f"Không định vị được lưới {cfg.n_cols}x{cfg.n_rows}: "
-            f"phương pháp đường kẻ thất bại ({err_lines.message}); "
-            f"phương pháp vòng bong bóng thất bại ({err_ring.message}); "
-            f"phương pháp contour thất bại ({e2.message})",
-            details={"lines_error": err_lines.message, "ring_error": err_ring.message,
-                     "contours_error": e2.message})
+    errors = {}
+    for name in methods:
+        try:
+            if name == "lines":
+                return _prepare_by_lines(gray, cfg)
+            if name == "ringness":
+                return _prepare_by_ringness(gray, cfg, check_span=check_span)
+            if name == "contours":
+                return _prepare_by_contours(gray, cfg)
+            raise ValueError(f"Phương pháp định vị không hợp lệ: {name}")
+        except GridNotFoundError as e:
+            errors[name] = e.message
+    detail = "; ".join(f"{k} thất bại ({v})" for k, v in errors.items())
+    raise GridNotFoundError(
+        f"Không định vị được lưới {cfg.n_cols}x{cfg.n_rows}: {detail}", details=errors)
 
 
 def map_point_to_original(geom: RegionGeometry, x: float, y: float) -> tuple:

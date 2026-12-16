@@ -5,161 +5,215 @@
   "digits": [
     {
       "col": 1,
-      "row": 6,
+      "row": null,
       "digit": null,
       "determined": false,
       "best_guess": 6,
-      "score": 0.2225,
-      "best_guess_score": 0.2225,
-      "runner_up": 8,
-      "runner_score": 0.2124,
+      "score": null,
+      "best_guess_score": 0.2233,
+      "runner_up": null,
+      "runner_score": null,
       "above_threshold": [],
-      "x": 21,
-      "y": 151,
-      "w": 10,
-      "h": 10,
-      "cx": 26.0,
-      "cy": 155.4
+      "best_guess_box": {
+        "row": 6,
+        "x": 21,
+        "y": 150,
+        "w": 10,
+        "h": 10,
+        "cx": 26.0,
+        "cy": 155.2
+      },
+      "x": null,
+      "y": null,
+      "w": null,
+      "h": null,
+      "cx": null,
+      "cy": null
     },
     {
       "col": 2,
-      "row": 8,
-      "digit": null,
-      "determined": false,
-      "best_guess": 8,
-      "score": 0.2361,
-      "best_guess_score": 0.2361,
-      "runner_up": 6,
-      "runner_score": 0.2255,
-      "above_threshold": [],
-      "x": 37,
-      "y": 187,
-      "w": 10,
-      "h": 10,
-      "cx": 42.1,
-      "cy": 191.8
-    },
-    {
-      "col": 3,
-      "row": 9,
+      "row": null,
       "digit": null,
       "determined": false,
       "best_guess": 9,
-      "score": 0.2117,
-      "best_guess_score": 0.2117,
-      "runner_up": 8,
-      "runner_score": 0.2038,
+      "score": null,
+      "best_guess_score": 0.2351,
+      "runner_up": null,
+      "runner_score": null,
       "above_threshold": [],
-      "x": 53,
-      "y": 205,
-      "w": 10,
-      "h": 10,
-      "cx": 58.1,
-      "cy": 210.0
+      "best_guess_box": {
+        "row": 9,
+        "x": 37,
+        "y": 205,
+        "w": 10,
+        "h": 10,
+        "cx": 42.0,
+        "cy": 209.8
+      },
+      "x": null,
+      "y": null,
+      "w": null,
+      "h": null,
+      "cx": null,
+      "cy": null
+    },
+    {
+      "col": 3,
+      "row": null,
+      "digit": null,
+      "determined": false,
+      "best_guess": 9,
+      "score": null,
+      "best_guess_score": 0.2157,
+      "runner_up": null,
+      "runner_score": null,
+      "above_threshold": [],
+      "best_guess_box": {
+        "row": 9,
+        "x": 53,
+        "y": 205,
+        "w": 10,
+        "h": 10,
+        "cx": 58.0,
+        "cy": 209.8
+      },
+      "x": null,
+      "y": null,
+      "w": null,
+      "h": null,
+      "cx": null,
+      "cy": null
     },
     {
       "col": 4,
-      "row": 6,
+      "row": null,
       "digit": null,
       "determined": false,
       "best_guess": 6,
-      "score": 0.2256,
-      "best_guess_score": 0.2256,
-      "runner_up": 8,
-      "runner_score": 0.2174,
+      "score": null,
+      "best_guess_score": 0.2145,
+      "runner_up": null,
+      "runner_score": null,
       "above_threshold": [],
-      "x": 69,
-      "y": 151,
-      "w": 10,
-      "h": 10,
-      "cx": 74.2,
-      "cy": 155.4
+      "best_guess_box": {
+        "row": 6,
+        "x": 69,
+        "y": 150,
+        "w": 10,
+        "h": 10,
+        "cx": 74.0,
+        "cy": 155.2
+      },
+      "x": null,
+      "y": null,
+      "w": null,
+      "h": null,
+      "cx": null,
+      "cy": null
     },
     {
       "col": 5,
-      "row": 8,
-      "digit": null,
-      "determined": false,
-      "best_guess": 8,
-      "score": 0.1737,
-      "best_guess_score": 0.1737,
-      "runner_up": 6,
-      "runner_score": 0.1719,
-      "above_threshold": [],
-      "x": 85,
-      "y": 187,
-      "w": 10,
-      "h": 10,
-      "cx": 90.3,
-      "cy": 191.8
-    },
-    {
-      "col": 6,
-      "row": 0,
+      "row": null,
       "digit": null,
       "determined": false,
       "best_guess": 0,
-      "score": 0.1945,
-      "best_guess_score": 0.1945,
-      "runner_up": 8,
-      "runner_score": 0.1698,
+      "score": null,
+      "best_guess_score": 0.168,
+      "runner_up": null,
+      "runner_score": null,
       "above_threshold": [],
-      "x": 102,
-      "y": 41,
-      "w": 10,
-      "h": 10,
-      "cx": 106.3,
-      "cy": 46.0
+      "best_guess_box": {
+        "row": 0,
+        "x": 85,
+        "y": 41,
+        "w": 10,
+        "h": 10,
+        "cx": 90.0,
+        "cy": 46.0
+      },
+      "x": null,
+      "y": null,
+      "w": null,
+      "h": null,
+      "cx": null,
+      "cy": null
+    },
+    {
+      "col": 6,
+      "row": null,
+      "digit": null,
+      "determined": false,
+      "best_guess": 0,
+      "score": null,
+      "best_guess_score": 0.1967,
+      "runner_up": null,
+      "runner_score": null,
+      "above_threshold": [],
+      "best_guess_box": {
+        "row": 0,
+        "x": 101,
+        "y": 41,
+        "w": 10,
+        "h": 10,
+        "cx": 106.0,
+        "cy": 46.0
+      },
+      "x": null,
+      "y": null,
+      "w": null,
+      "h": null,
+      "cx": null,
+      "cy": null
     }
   ],
   "warnings": [
     {
       "code": "empty_column",
       "col": 1,
-      "message": "Cột 1: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.222 tại hàng 6)",
+      "message": "Cột 1: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.223 tại hàng 6)",
       "candidates": [],
       "chosen": 6,
-      "score": 0.2225
+      "score": 0.2233
     },
     {
       "code": "empty_column",
       "col": 2,
-      "message": "Cột 2: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.236 tại hàng 8)",
+      "message": "Cột 2: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.235 tại hàng 9)",
       "candidates": [],
-      "chosen": 8,
-      "score": 0.2361
+      "chosen": 9,
+      "score": 0.2351
     },
     {
       "code": "empty_column",
       "col": 3,
-      "message": "Cột 3: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.212 tại hàng 9)",
+      "message": "Cột 3: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.216 tại hàng 9)",
       "candidates": [],
       "chosen": 9,
-      "score": 0.2117
+      "score": 0.2157
     },
     {
       "code": "empty_column",
       "col": 4,
-      "message": "Cột 4: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.226 tại hàng 6)",
+      "message": "Cột 4: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.214 tại hàng 6)",
       "candidates": [],
       "chosen": 6,
-      "score": 0.2256
+      "score": 0.2145
     },
     {
       "code": "empty_column",
       "col": 5,
-      "message": "Cột 5: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.174 tại hàng 8)",
+      "message": "Cột 5: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.168 tại hàng 0)",
       "candidates": [],
-      "chosen": 8,
-      "score": 0.1737
+      "chosen": 0,
+      "score": 0.168
     },
     {
       "code": "empty_column",
       "col": 6,
-      "message": "Cột 6: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.194 tại hàng 0)",
+      "message": "Cột 6: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.197 tại hàng 0)",
       "candidates": [],
       "chosen": 0,
-      "score": 0.1945
+      "score": 0.1967
     }
   ],
   "grid": {
@@ -171,101 +225,101 @@
     ],
     "cols": 6,
     "rows": 10,
-    "dx": 32.14,
-    "dy": 36.46,
-    "radius": 9.64,
+    "dx": 32.0,
+    "dy": 36.4,
+    "radius": 9.6,
     "support": 60,
     "n_blobs": 0,
     "spacing_cv": 0.0,
     "angle": 0.0,
     "scale": 2.0,
     "method": "ringness",
-    "line_contrast": 0.5359
+    "line_contrast": 0.5471
   },
   "threshold": 0.18,
   "effective_threshold": 0.3,
-  "otsu_raw": 0.1573,
+  "otsu_raw": 0.1504,
   "fallback": false,
   "scores": [
     [
       0.1642,
-      0.1636,
-      0.1703,
-      0.1801,
-      0.1678,
-      0.1945
+      0.1674,
+      0.1767,
+      0.185,
+      0.168,
+      0.1967
     ],
     [
       0.0996,
-      0.1023,
-      0.1257,
-      0.0826,
-      0.0649,
-      0.115
+      0.1014,
+      0.1241,
+      0.083,
+      0.0637,
+      0.1097
     ],
     [
-      0.1374,
-      0.1391,
-      0.1479,
-      0.1302,
-      0.0963,
-      0.1366
+      0.1349,
+      0.1398,
+      0.1458,
+      0.1274,
+      0.0913,
+      0.127
     ],
     [
-      0.178,
-      0.1826,
-      0.1899,
-      0.1871,
-      0.1143,
-      0.1456
+      0.1794,
+      0.1814,
+      0.1887,
+      0.1856,
+      0.1125,
+      0.1347
     ],
     [
-      0.1612,
-      0.1675,
-      0.1898,
-      0.1805,
-      0.0994,
-      0.1281
+      0.1593,
+      0.1688,
+      0.1834,
+      0.1742,
+      0.0941,
+      0.1159
     ],
     [
-      0.1971,
-      0.2044,
-      0.1902,
-      0.2138,
-      0.1596,
-      0.1512
-    ],
-    [
-      0.2225,
-      0.2255,
-      0.1942,
-      0.2256,
-      0.1719,
-      0.155
-    ],
-    [
-      0.1342,
-      0.1291,
-      0.1124,
-      0.1258,
-      0.0946,
-      0.0935
-    ],
-    [
-      0.2124,
-      0.2361,
-      0.2038,
-      0.2174,
-      0.1737,
-      0.1698
-    ],
-    [
+      0.1975,
+      0.2024,
+      0.1854,
       0.2052,
-      0.2247,
-      0.2117,
-      0.2033,
-      0.1277,
-      0.1454
+      0.1459,
+      0.1368
+    ],
+    [
+      0.2233,
+      0.2252,
+      0.1886,
+      0.2145,
+      0.1601,
+      0.1428
+    ],
+    [
+      0.1341,
+      0.1288,
+      0.1071,
+      0.117,
+      0.087,
+      0.0896
+    ],
+    [
+      0.2133,
+      0.226,
+      0.1929,
+      0.2031,
+      0.1567,
+      0.1548
+    ],
+    [
+      0.213,
+      0.2351,
+      0.2157,
+      0.2032,
+      0.1293,
+      0.1426
     ]
   ],
   "image_size": [
@@ -274,5 +328,5 @@
   ],
   "strict": false,
   "mode": "region",
-  "elapsed_ms": 81.71
+  "elapsed_ms": 84.29
 }
