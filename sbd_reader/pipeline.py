@@ -91,6 +91,8 @@ def _recognize_region(img_bgr: np.ndarray, cfg: Config, geometry_out: dict | Non
     """
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY) if img_bgr.ndim == 3 else img_bgr
     if geom is None:
+        if methods is None:
+            methods = ("lines", "ringness", "contours")
         geom = prepare_region(gray, cfg, methods=methods)
     scores, norm = score_cells(geom, cfg)
     cls = classify(scores, cfg)
@@ -260,19 +262,113 @@ def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None
                     err_rest = e
                     return None
 
+            def _try_region_scaled(methods=("lines", "ringness", "contours")):
+                """Thử lại vùng SBD ở độ phân giải cao hơn khi ảnh vùng bị thu nhỏ hoặc mờ.
+
+                Chỉ dùng cho auto; các tỷ lệ vừa đủ để tăng chu kỳ ô mà không tạo biến đổi
+                lớn về hình học.
+                """
+                nonlocal err_rest
+                for factor in (1.5, 2.0):
+                    scaled = cv2.resize(
+                        img, None, fx=factor, fy=factor,
+                        interpolation=cv2.INTER_CUBIC)
+                    try:
+                        cand = _recognize_region(
+                            scaled, cfg, geometry_out, methods=methods)
+                        # Quy tọa độ/grid về hệ ảnh gốc trước khi trả kết quả.
+                        gx0, gy0, gx1, gy1 = cand["grid"]["bbox"]
+                        cand["grid"]["bbox"] = [
+                            int(round(gx0 / factor)), int(round(gy0 / factor)),
+                            int(round(gx1 / factor)), int(round(gy1 / factor))]
+                        for d in cand["digits"]:
+                            box = d.get("best_guess_box")
+                            if box is not None:
+                                box["x"] = int(round(box["x"] / factor))
+                                box["y"] = int(round(box["y"] / factor))
+                                box["w"] = int(round(box["w"] / factor))
+                                box["h"] = int(round(box["h"] / factor))
+                                box["cx"] = round(box["cx"] / factor, 1)
+                                box["cy"] = round(box["cy"] / factor, 1)
+                            if d.get("x") is not None:
+                                d["x"] = int(round(d["x"] / factor))
+                                d["y"] = int(round(d["y"] / factor))
+                                d["w"] = int(round(d["w"] / factor))
+                                d["h"] = int(round(d["h"] / factor))
+                                d["cx"] = round(d["cx"] / factor, 1)
+                                d["cy"] = round(d["cy"] / factor, 1)
+                        return cand
+                    except GridNotFoundError as e:
+                        err_rest = e
+                return None
+
+            def _try_page_scaled():
+                """Thử dò trang ở độ phân giải cao hơn và quy mọi tọa độ về ảnh gốc."""
+                nonlocal err_page
+                for factor in (1.5, 2.0):
+                    scaled = cv2.resize(
+                        img, None, fx=factor, fy=factor,
+                        interpolation=cv2.INTER_CUBIC)
+                    try:
+                        cand = _recognize_page(
+                            scaled, cfg, geometry_out, max_area_ratio=0.5)
+                        gx0, gy0, gx1, gy1 = cand["grid"]["bbox"]
+                        cand["grid"]["bbox"] = [
+                            int(round(gx0 / factor)), int(round(gy0 / factor)),
+                            int(round(gx1 / factor)), int(round(gy1 / factor))]
+                        rb = cand.get("region", {}).get("bbox")
+                        if rb:
+                            cand["region"]["bbox"] = [
+                                int(round(v / factor)) for v in rb]
+                            cand["region"]["corners_orig"] = [
+                                [int(round(v[0] / factor)), int(round(v[1] / factor))]
+                                for v in cand["region"]["corners_orig"]]
+                        for d in cand["digits"]:
+                            if d.get("x") is not None:
+                                d["x"] = int(round(d["x"] / factor))
+                                d["y"] = int(round(d["y"] / factor))
+                                d["w"] = int(round(d["w"] / factor))
+                                d["h"] = int(round(d["h"] / factor))
+                                d["cx"] = round(d["cx"] / factor, 1)
+                                d["cy"] = round(d["cy"] / factor, 1)
+                            box = d.get("best_guess_box")
+                            if box is not None:
+                                box["x"] = int(round(box["x"] / factor))
+                                box["y"] = int(round(box["y"] / factor))
+                                box["w"] = int(round(box["w"] / factor))
+                                box["h"] = int(round(box["h"] / factor))
+                                box["cx"] = round(box["cx"] / factor, 1)
+                                box["cy"] = round(box["cy"] / factor, 1)
+                        if _region_area_ratio(cand, img) < 0.5:
+                            if cand.get("sbd") is not None:
+                                return cand
+                    except GridNotFoundError as e:
+                        err_page = e
+                return None
+
             if result is None:
                 if (w * h) <= cfg.auto_small_area:
                     result = _try_region_rest()
                     if result is not None:
                         result["mode"] = "region"
                     else:
-                        result = _try_page()
+                        result = _try_region_scaled()
+                        if result is not None:
+                            result["mode"] = "region"
+                        else:
+                            result = _try_page()
                 else:
                     result = _try_page()
                     if result is None:
                         result = _try_region_rest()
                         if result is not None:
                             result["mode"] = "region"
+                        else:
+                            result = _try_page_scaled()
+                            if result is None:
+                                result = _try_region_scaled()
+                                if result is not None:
+                                    result["mode"] = "region"
 
             if result is None:
                 if page_cand is not None:

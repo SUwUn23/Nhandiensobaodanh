@@ -32,8 +32,8 @@ class Config:
     ring_evidence_min: float = 0.012    # độ tối tối thiểu trên vành khuyên để coi là có vòng bong bóng
     min_cell_spacing: float = 20.0      # nếu khoảng cách ô nhỏ hơn thì phóng to ảnh để chấm điểm
     # --- Định vị lưới bằng bộ lọc vòng bong bóng (dự phòng khi đường kẻ quá mờ/đứt) ---
-    ring_fit_min_evidence: float = 0.025 # trung vị phản hồi vòng yếu nhất (theo cột/hàng) tại 60 tâm ô
-    ring_fit_min_margin: float = 0.012   # mức vượt tối thiểu của tâm so với điểm giữa hai tâm liền kề
+    ring_fit_min_evidence: float = 0.018 # trung vị phản hồi vòng yếu nhất (theo cột/hàng) tại 60 tâm ô
+    ring_fit_min_margin: float = 0.005   # mức vượt tối thiểu của tâm so với điểm giữa hai tâm liền kề
     ring_aspect_min: float = 0.50        # tỉ lệ dx/dy nhỏ nhất của lưới bong bóng (ô cao hơn rộng)
     ring_aspect_max: float = 1.40        # tỉ lệ dx/dy lớn nhất của lưới bong bóng
     ring_refine_topk: int = 8            # số cặp ứng viên (cột x hàng) tốt nhất được tinh chỉnh vị trí
