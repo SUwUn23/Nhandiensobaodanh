@@ -91,30 +91,41 @@ def jpeg_roundtrip(img: np.ndarray, quality: int) -> np.ndarray:
     return cv2.imdecode(buf, cv2.IMREAD_COLOR) if ok else img
 
 
-def make_variant(img: np.ndarray, rng, is_page: bool):
-    """Áp dụng tổ hợp biến đổi chụp/scan ngẫu nhiên. Trả về (ảnh, params)."""
+def make_variant(img: np.ndarray, rng, is_page: bool, hard: bool = False):
+    """Áp dụng tổ hợp biến đổi chụp/scan ngẫu nhiên. Trả về (ảnh, params).
+
+    hard=False: dải biến đổi tiêu chuẩn (bộ tests/real_variants).
+    hard=True : dải khó hơn (xoay/nhòe/nhiễu/lề/co giãn mạnh hơn, JPEG thấp hơn) để
+                kiểm tra độ bền ngoài vùng tham số đã dùng khi tinh chỉnh.
+    """
     p = {}
     border = paper_color(img)
     if is_page:
         # thêm lề trắng ngẫu nhiên như khi scan/chụp lệch trang
-        t, l, r, b = (int(rng.integers(0, 80)), int(rng.integers(0, 60)),
-                      int(rng.integers(0, 60)), int(rng.integers(0, 160)))
+        if hard:
+            t, l, r, b = (int(rng.integers(0, 110)), int(rng.integers(0, 90)),
+                          int(rng.integers(0, 90)), int(rng.integers(0, 200)))
+            sc, rot, bl, ns = (0.80, 1.25), 4.5, 1.0, 7.0
+        else:
+            t, l, r, b = (int(rng.integers(0, 80)), int(rng.integers(0, 60)),
+                          int(rng.integers(0, 60)), int(rng.integers(0, 160)))
+            sc, rot, bl, ns = (0.85, 1.2), 3.2, 0.7, 5.0
         base = cv2.copyMakeBorder(img, t, b, l, r, cv2.BORDER_CONSTANT, value=(250, 250, 250))
         p["pad"] = [t, b, l, r]
-        p["scale"] = round(float(rng.uniform(0.85, 1.2)), 3)
-        p["rotate"] = round(float(rng.uniform(-3.2, 3.2)), 2)
-        p["blur"] = round(float(rng.uniform(0.0, 0.7)), 3)
-        p["noise"] = round(float(rng.uniform(0.0, 5.0)), 2)
     else:
         base = pad_border(img, 10, border)
-        p["scale"] = round(float(rng.uniform(0.8, 1.3)), 3)
-        p["rotate"] = round(float(rng.uniform(-4.5, 4.5)), 2)
-        p["blur"] = round(float(rng.uniform(0.0, 0.8)), 3)
-        p["noise"] = round(float(rng.uniform(0.0, 6.0)), 2)
+        if hard:
+            sc, rot, bl, ns = (0.72, 1.35), 6.0, 1.0, 8.0
+        else:
+            sc, rot, bl, ns = (0.8, 1.3), 4.5, 0.8, 6.0
+    p["scale"] = round(float(rng.uniform(*sc)), 3)
+    p["rotate"] = round(float(rng.uniform(-rot, rot)), 2)
+    p["blur"] = round(float(rng.uniform(0.0, bl)), 3)
+    p["noise"] = round(float(rng.uniform(0.0, ns)), 2)
     p["gradient"] = round(float(rng.uniform(-0.14, 0.14)), 3)
     p["alpha"] = round(float(rng.uniform(0.88, 1.12)), 3)
     p["beta"] = round(float(rng.uniform(-12, 10)), 2)
-    p["jpeg"] = int(rng.choice([55, 70, 85, 0]))
+    p["jpeg"] = int(rng.choice([45, 55, 70, 85, 0] if hard else [55, 70, 85, 0]))
 
     out = lighting_gradient(base, p["gradient"])
     out = gain_offset(out, p["alpha"], p["beta"])
@@ -127,10 +138,12 @@ def make_variant(img: np.ndarray, rng, is_page: bool):
     return out, p
 
 
-def generate(seed: int = 20261216, verbose: bool = True) -> Path:
+def generate(seed: int = 20261216, out_dir: Path | None = None, per: int = PER_SOURCE,
+             hard: bool = False, verbose: bool = True) -> Path:
     rng = np.random.default_rng(seed)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for old in OUT_DIR.glob("*.png"):
+    out_dir = Path(out_dir) if out_dir is not None else OUT_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.png"):
         old.unlink()
     labels = []
     for si, src in enumerate(SOURCES, start=1):
@@ -138,23 +151,32 @@ def generate(seed: int = 20261216, verbose: bool = True) -> Path:
         if img is None:
             raise FileNotFoundError(SRC_DIR / src["file"])
         is_page = (src["mode"] == "page")
-        for k in range(1, PER_SOURCE + 1):
-            out, params = make_variant(img, rng, is_page)
+        for k in range(1, per + 1):
+            out, params = make_variant(img, rng, is_page, hard=hard)
             name = f"realv_{si:02d}_{k:02d}.png"
-            cv2.imwrite(str(OUT_DIR / name), out)
+            cv2.imwrite(str(out_dir / name), out)
             labels.append({
                 "file": name, "source": src["file"], "category": "real_variant",
                 "mode": src["mode"], "sbd": src["sbd"], "digits": src["digits"],
                 "warnings": src["warnings"], "params": params,
             })
-    with open(OUT_DIR / "labels.json", "w", encoding="utf-8") as f:
-        json.dump({"seed": seed, "count": len(labels), "items": labels}, f,
+    with open(out_dir / "labels.json", "w", encoding="utf-8") as f:
+        json.dump({"seed": seed, "hard": bool(hard), "count": len(labels), "items": labels}, f,
                   ensure_ascii=False, indent=1)
     if verbose:
-        print(f"Đã sinh {len(labels)} biến thể ảnh thật vào {OUT_DIR}")
-    return OUT_DIR
+        print(f"Đã sinh {len(labels)} biến thể ảnh thật vào {out_dir}")
+    return out_dir
 
 
 if __name__ == "__main__":
-    seed = int(sys.argv[1]) if len(sys.argv) > 1 else 20261216
-    generate(seed)
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Sinh bộ biến thể từ 3 ảnh phiếu thật")
+    ap.add_argument("seed_pos", nargs="?", type=int, default=None, help="(cách cũ) hạt giống")
+    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--per", type=int, default=PER_SOURCE)
+    ap.add_argument("--hard", action="store_true")
+    args = ap.parse_args()
+    seed = args.seed if args.seed is not None else (args.seed_pos if args.seed_pos is not None else 20261216)
+    generate(seed, out_dir=args.out, per=args.per, hard=args.hard)

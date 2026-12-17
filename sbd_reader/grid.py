@@ -191,9 +191,11 @@ def _comb_fit(p: np.ndarray, n_lines: int, T_min: float = 6.0):
         os_ = np.arange(o_max + 1, dtype=np.float64)[:, None]
         vals = np.interp(os_ + ks[None, :] * T, idx, ps)                 # (n_o, n_lines)
         mid = np.interp(os_ + (ks[None, :-1] + 0.5) * T, idx, ps)        # (n_o, n_lines-1)
-        # Tổng độ tối tại các đường trừ trung điểm, cộng phạt vị trí yếu nhất:
-        # lược đúng phải có mọi đường kẻ đều nổi (loại lược "vét" vài đường mạnh + chỗ trống)
-        score = vals.sum(axis=1) - mid.sum(axis=1) + 0.5 * vals.min(axis=1)
+        # Tổng độ tối tại các đường trừ trung điểm, cộng phạt mạnh vị trí yếu nhất:
+        # lược đúng phải có MỌI đường kẻ đều nổi. Với ảnh thật có bảng "Mã đề" bên cạnh,
+        # lược lệch pha trùm qua bảng Mã đề có tổng lớn hơn chút ít nhưng có một đường kẻ
+        # rơi vào khoảng trống (giá trị ~0) -> bị phạt và thua lược SBD thật.
+        score = vals.sum(axis=1) - mid.sum(axis=1) + 1.5 * vals.min(axis=1)
         i = int(np.argmax(score))
         return (float(score[i]), float(T), float(os_[i, 0]), vals[i], mid[i])
 
@@ -595,8 +597,13 @@ def _ringness_map(cs: np.ndarray, r: float) -> np.ndarray:
     return cv2.filter2D(cs, cv2.CV_32F, ann - out, borderType=cv2.BORDER_REPLICATE)
 
 
-def _comb_centers(p: np.ndarray, n: int, T_min: float = 6.0, topk: int = 3) -> list:
-    """Tìm n vị trí cách đều (tâm hàng/cột) tối đa hóa tổng profile p. Trả về tối đa topk ứng viên."""
+def _comb_centers(p: np.ndarray, n: int, T_min: float = 6.0, topk: int = 6) -> list:
+    """Tìm n vị trí cách đều (tâm hàng/cột) tối đa hóa tổng profile p.
+
+    Điểm của một chu kỳ T và pha o = tổng p tại n vị trí cộng phạt vị trí yếu nhất
+    (0.5 * min) để tránh lược "vét" vài đỉnh mạnh còn các vị trí khác rơi vào nền.
+    Trả về tối đa topk ứng viên khác nhau về chu kỳ/pha (đã khử trùng).
+    """
     L = len(p)
     ps = _smooth1d(p, 1.2)
     bg = float(np.median(ps))
@@ -613,7 +620,7 @@ def _comb_centers(p: np.ndarray, n: int, T_min: float = 6.0, topk: int = 3) -> l
             continue
         os_ = np.arange(o_max + 1, dtype=np.float64)[:, None]
         vals = np.interp(os_ + ks[None, :] * T, idx, ps)
-        score = vals.sum(axis=1)
+        score = vals.sum(axis=1) + 0.5 * vals.min(axis=1)
         i = int(np.argmax(score))
         cands.append((float(score[i]), float(T), float(os_[i, 0]), vals[i]))
     cands.sort(key=lambda r: -r[0])
@@ -626,10 +633,83 @@ def _comb_centers(p: np.ndarray, n: int, T_min: float = 6.0, topk: int = 3) -> l
             break
     out = []
     for S, T, o, vals in kept:
-        pos = o + ks * T
-        out.append({"T": T, "pos": pos, "S": S,
+        out.append({"T": T, "pos": o + ks * T, "S": S,
                     "contrast": (float(np.median(vals)) - bg) / max(p95 - bg, 1e-6)})
     return out
+
+
+def _refine_ring_lattice(rmap: np.ndarray, xs, ys, iters: int = 4):
+    """Tinh chỉnh vị trí 6 tâm cột / 10 tâm hàng để tổng phản hồi vòng tại các tâm đạt cực đại.
+
+    Mỗi lượt: cố định các hàng, trượt từng cột trong ±0,45 chu kỳ để cực đại hóa tổng rmap
+    dọc theo cột (nội suy parabol quanh đỉnh), rồi khớp đường thẳng bình phương tối thiểu
+    qua các vị trí cột; làm tương tự cho các hàng. Lặp vài lượt để hội tụ – nhờ đó lưới
+    không bị trôi tích lũy khi chu kỳ ước lượng ban đầu lệch nhẹ (ảnh mờ/nhỏ).
+    """
+    h, w = rmap.shape
+    xs = np.asarray(xs, dtype=np.float64)
+    ys = np.asarray(ys, dtype=np.float64)
+    kx = np.arange(len(xs), dtype=np.float64)
+    ky = np.arange(len(ys), dtype=np.float64)
+
+    def _snap(centers, other_idx, axis_len, along_rows):
+        period = float(np.mean(np.diff(centers)))
+        new = []
+        for c in centers:
+            lo = max(1, int(math.floor(c - 0.45 * period)))
+            hi = min(axis_len - 2, int(math.ceil(c + 0.45 * period)))
+            if hi <= lo:
+                new.append(float(c))
+                continue
+            if along_rows:
+                vals = rmap[np.ix_(other_idx, np.arange(lo, hi + 1))].sum(axis=0)
+            else:
+                vals = rmap[np.ix_(np.arange(lo, hi + 1), other_idx)].sum(axis=1)
+            k = int(np.argmax(vals))
+            pos = float(lo + k)
+            if 0 < k < len(vals) - 1:
+                a, b, c2 = float(vals[k - 1]), float(vals[k]), float(vals[k + 1])
+                den = a - 2.0 * b + c2
+                if abs(den) > 1e-9:
+                    pos += 0.5 * (a - c2) / den
+            new.append(pos)
+        return np.asarray(new, dtype=np.float64)
+
+    for _ in range(iters):
+        yi = np.clip(np.round(ys).astype(int), 0, h - 1)
+        nx = _snap(xs, yi, w, True)
+        b, a = np.polyfit(kx, nx, 1)
+        xs = a + kx * b
+        xi = np.clip(np.round(xs).astype(int), 0, w - 1)
+        ny = _snap(ys, xi, h, False)
+        b, a = np.polyfit(ky, ny, 1)
+        ys = a + ky * b
+    return xs, ys
+
+
+def _ring_lattice_evidence(rmap: np.ndarray, xs, ys):
+    """Bằng chứng vòng của một lưới ứng viên: (weakest, med_center, med_mid) hoặc None.
+
+    weakest   = giá trị nhỏ nhất trong các trung vị theo cột và theo hàng của rmap tại các
+                tâm ô – mọi cột và mọi hàng đều phải có vòng bong bóng (lưới 6 cột "khớp"
+                lên lưới 3 cột kiểu Mã đề sẽ có 3 cột trống -> weakest thấp và bị loại).
+    med_center = trung vị rmap tại 60 tâm ô.
+    med_mid    = trung vị rmap tại các điểm giữa hai tâm liền kề (nửa bước) – lưới đúng có
+                tâm sáng hơn hẳn nửa bước.
+    """
+    h, w = rmap.shape
+    xi = np.round(xs).astype(int)
+    yi = np.round(ys).astype(int)
+    if (xi < 0).any() or (xi >= w).any() or (yi < 0).any() or (yi >= h).any():
+        return None
+    C = rmap[np.ix_(yi, xi)]
+    xm = np.clip(np.round((xs[:-1] + xs[1:]) / 2.0).astype(int), 0, w - 1)
+    ym = np.clip(np.round((ys[:-1] + ys[1:]) / 2.0).astype(int), 0, h - 1)
+    mid = np.concatenate([rmap[np.ix_(yi, xm)].ravel(), rmap[np.ix_(ym, xi)].ravel()])
+    col_med = np.median(C, axis=0)
+    row_med = np.median(C, axis=1)
+    weakest = float(min(float(col_med.min()), float(row_med.min())))
+    return weakest, float(np.median(C)), float(np.median(mid))
 
 
 def _prepare_by_ringness(gray: np.ndarray, cfg: Config, check_span: bool = True) -> RegionGeometry:
@@ -670,39 +750,52 @@ def _prepare_by_ringness(gray: np.ndarray, cfg: Config, check_span: bool = True)
         m = _ringness_map(cs, r)
         upd = m > rmap
         rmap[upd] = m[upd]
-    prof_v = _tophat1d(rmap.sum(axis=0), 0.55 * w / float(cfg.n_cols))
-    prof_h = _tophat1d(rmap.sum(axis=1), 0.55 * h / float(cfg.n_rows))
-    cand_v = _comb_centers(prof_v, cfg.n_cols)
-    cand_h = _comb_centers(prof_h, cfg.n_rows)
+    prof_v = _tophat1d(rmap.sum(axis=0), max(5.0, 0.55 * w / float(cfg.n_cols)))
+    prof_h = _tophat1d(rmap.sum(axis=1), max(5.0, 0.55 * h / float(cfg.n_rows)))
+    # Giữ nhiều ứng viên (12 chu kỳ/pha mỗi trục): trên ảnh thật, các cột "Mã đề" có bong
+    # bóng tô đậm cho phản hồi vòng rất mạnh nên vài ứng viên đầu thường rơi vào đó; lưới SBD
+    # thật (vòng mờ hơn) có thể nằm ở ứng viên thứ 5–10. Việc chọn lọc do bằng chứng vòng
+    # quyết định (mọi cột/hàng đều phải có vòng, tâm phải nổi hơn nửa bước).
+    cand_v = _comb_centers(prof_v, cfg.n_cols, topk=12)
+    cand_h = _comb_centers(prof_h, cfg.n_rows, topk=12)
     if not cand_v or not cand_h:
         raise GridNotFoundError("Không tìm thấy chuỗi tâm hàng/cột từ bản đồ vòng bong bóng")
 
-    best = None
+    # Lọc nhanh theo bằng chứng thô (chưa tinh chỉnh) rồi chỉ tinh chỉnh các cặp tốt nhất:
+    # tinh chỉnh là bước tốn thời gian nhất và chỉ làm thay đổi cục bộ vài pixel.
+    pairs = []
     for rv in cand_v:
-        if rv["contrast"] < cfg.ring_fit_min_contrast:
-            continue
         for rh in cand_h:
-            if rh["contrast"] < cfg.ring_fit_min_contrast:
+            aspect = rv["T"] / rh["T"] if rh["T"] > 0 else 0.0
+            if not (cfg.ring_aspect_min <= aspect <= cfg.ring_aspect_max):
                 continue
-            xs, ys = rv["pos"], rh["pos"]
-            dx = float(np.mean(np.diff(xs)))
-            dy = float(np.mean(np.diff(ys)))
-            if dx <= 0 or dy <= 0:
-                continue
-            ev = []
-            for cy in ys:
-                for cx in xs:
-                    xi, yi = int(round(float(cx))), int(round(float(cy)))
-                    if 0 <= yi < h and 0 <= xi < w:
-                        ev.append(float(rmap[yi, xi]))
-            med_ev = float(np.median(ev)) if ev else -1.0
-            if best is None or med_ev > best[0]:
-                best = (med_ev, rv, rh, xs, ys, dx, dy)
-    if best is None or best[0] < cfg.ring_fit_min_evidence:
+            ev0 = _ring_lattice_evidence(rmap, rv["pos"], rh["pos"])
+            raw = -1e9 if ev0 is None else (ev0[0] - ev0[2])
+            pairs.append((raw, rv, rh))
+    pairs.sort(key=lambda item: -item[0])
+
+    best = None
+    for _raw, rv, rh in pairs[:cfg.ring_refine_topk]:
+        xs, ys = _refine_ring_lattice(rmap, rv["pos"], rh["pos"])
+        ev = _ring_lattice_evidence(rmap, xs, ys)
+        if ev is None:
+            continue
+        weakest, med_c, med_m = ev
+        score = weakest - med_m
+        if best is None or score > best[0]:
+            best = (score, weakest, med_c, med_m, rv, rh, xs, ys)
+    if best is None:
+        raise GridNotFoundError(
+            "Không tìm thấy chuỗi tâm hàng/cột hợp lệ (đúng chu kỳ, tỉ lệ ô) từ bản đồ vòng bong bóng")
+    score, weakest, med_c, med_m, rv, rh, xs, ys = best
+    if weakest < cfg.ring_fit_min_evidence or score < cfg.ring_fit_min_margin:
         raise GridNotFoundError(
             "Không đủ bằng chứng vòng bong bóng để định vị lưới "
-            f"(bằng chứng tốt nhất: {0.0 if best is None else best[0]:.3f})")
-    med_ev, rv, rh, xs, ys, dx, dy = best
+            f"(cột/hàng yếu nhất: {weakest:.3f}, lợi thế so với nửa bước: {score:.3f})")
+    dx = float(np.mean(np.diff(xs)))
+    dy = float(np.mean(np.diff(ys)))
+    if dx <= 0 or dy <= 0:
+        raise GridNotFoundError("Chu kỳ lưới vòng bong bóng không hợp lệ")
     span_ratio = (6.0 * dx) * (10.0 * dy) / float(w * h)
     if check_span and span_ratio < cfg.ring_fit_min_span:
         raise GridNotFoundError(

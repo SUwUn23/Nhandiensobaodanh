@@ -1,4 +1,4 @@
 ﻿file,mode,status,sbd,sbd_pattern,warnings,threshold,elapsed_ms,error
-real_01_sbd_002345.jpg,region,ok,002345,002345,,0.6,122.05,
-real_02_empty_sbd.png,region,undetermined,,??????,empty_column,0.18,84.29,
-real_03_page_012345.jpg,page,ok,012345,012345,,0.6,206.71,
+real_01_sbd_002345.jpg,region,ok,002345,002345,,0.6,112.93,
+real_02_empty_sbd.png,region,undetermined,,??????,empty_column,0.18,99.95,
+real_03_page_012345.jpg,page,ok,012345,012345,,0.6,220.14,

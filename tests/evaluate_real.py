@@ -108,11 +108,15 @@ def _check_item(it: dict, folder: Path, cfg: Config) -> dict:
     return rec
 
 
-def evaluate_real(verbose: bool = True) -> dict:
+def evaluate_real(verbose: bool = True, holdout: Path | None = None) -> dict:
     cfg = Config(mode="auto", strict=False)
     rows = []
     groups = {}
-    for gname, folder in GROUPS:
+    group_list = list(GROUPS)
+    if holdout is not None:
+        # Bộ giữ lại (held-out): chỉ đánh giá các biến thể trong thư mục này, ghi báo cáo riêng
+        group_list = [("holdout", Path(holdout))]
+    for gname, folder in group_list:
         lpath = folder / "labels.json"
         if not lpath.exists():
             continue
@@ -147,9 +151,14 @@ def evaluate_real(verbose: bool = True) -> dict:
     overall = summarize(rows)
     report = {"overall": overall, "by_group": by_group, "items": rows}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "eval_real_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1),
-                                               encoding="utf-8")
-    with open(OUT / "eval_real_summary.csv", "w", newline="", encoding="utf-8-sig") as f:
+    if holdout is not None:
+        tag = Path(holdout).name.replace("real_variants_", "") or "holdout"
+        stem = f"eval_real_{tag}"
+    else:
+        stem = "eval_real"
+    (OUT / f"{stem}_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1),
+                                             encoding="utf-8")
+    with open(OUT / f"{stem}_summary.csv", "w", newline="", encoding="utf-8-sig") as f:
         cols = ["group", "file", "mode_expected", "mode", "method", "sbd_expected", "sbd",
                 "sbd_pattern", "status", "digits", "warning_codes", "sbd_ok", "digits_ok",
                 "mode_ok", "warnings_ok", "strict_ok", "pass", "elapsed_ms", "error"]
@@ -159,7 +168,9 @@ def evaluate_real(verbose: bool = True) -> dict:
             w.writerow(r)
 
     if verbose:
-        print(f"\n=== Kiểm thử ảnh phiếu thật và biến thể ({len(rows)} ảnh) ===")
+        title = (f"Bộ giữ lại (held-out): {Path(holdout).name}" if holdout is not None
+                 else "Ảnh phiếu thật và biến thể")
+        print(f"\n=== Kiểm thử {title} ({len(rows)} ảnh) ===")
         for gname, g_rows in groups.items():
             fails = [r for r in g_rows if not r["pass"]]
             o = by_group[gname]
@@ -184,4 +195,9 @@ def evaluate_real(verbose: bool = True) -> dict:
 
 
 if __name__ == "__main__":
-    evaluate_real()
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Đánh giá trên ảnh thật và biến thể")
+    ap.add_argument("--holdout", default=None, help="thư mục bộ giữ lại (ghi báo cáo riêng)")
+    args = ap.parse_args()
+    evaluate_real(holdout=Path(args.holdout) if args.holdout else None)

@@ -10,11 +10,11 @@
   "modes": {
    "page": 25
   },
-  "mean_ms": 267.5,
-  "median_ms": 260.8,
-  "p95_ms": 298.7,
-  "max_ms": 351.8,
-  "min_ms": 234.5
+  "mean_ms": 254.8,
+  "median_ms": 251.0,
+  "p95_ms": 276.4,
+  "max_ms": 307.8,
+  "min_ms": 223.8
  },
  "real_pages": {
   "n": 10,
@@ -23,11 +23,11 @@
   "modes": {
    "page": 10
   },
-  "mean_ms": 202.6,
-  "median_ms": 200.3,
-  "p95_ms": 219.9,
-  "max_ms": 221.8,
-  "min_ms": 190.4
+  "mean_ms": 192.5,
+  "median_ms": 188.9,
+  "p95_ms": 210.3,
+  "max_ms": 214.2,
+  "min_ms": 182.7
  },
  "all": {
   "n": 35,
@@ -36,10 +36,10 @@
   "modes": {
    "page": 35
   },
-  "mean_ms": 245.2,
-  "median_ms": 250.4,
-  "p95_ms": 294.7,
-  "max_ms": 302.5,
-  "min_ms": 188.5
+  "mean_ms": 235.4,
+  "median_ms": 244.4,
+  "p95_ms": 278.5,
+  "max_ms": 291.4,
+  "min_ms": 182.0
  }
 }

@@ -155,9 +155,10 @@ def _shift_region_to_page(res: dict, meta: dict) -> dict:
     return res
 
 
-def _recognize_page(img: np.ndarray, cfg: Config, geometry_out: dict | None = None) -> dict:
+def _recognize_page(img: np.ndarray, cfg: Config, geometry_out: dict | None = None,
+                    max_area_ratio: float | None = None) -> dict:
     """Dò vùng SBD trên ảnh toàn trang rồi nhận diện trên vùng đã cắt (phần c + a + b)."""
-    crop, meta, geom = locate_sbd_region(img, cfg)
+    crop, meta, geom = locate_sbd_region(img, cfg, max_area_ratio=max_area_ratio)
     result = _recognize_region(crop, cfg, geometry_out, geom=geom)
     result = _shift_region_to_page(result, meta)
     result["mode"] = "page"
@@ -227,15 +228,22 @@ def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None
                 result["mode"] = "region"
             except GridNotFoundError as e:
                 err_lines = e
-            # 2) Thử dò toàn trang; chỉ nhận nếu vùng SBD tìm được chiếm phần nhỏ của ảnh
+            # 2) Thử dò toàn trang; chỉ nhận ngay nếu vùng SBD chiếm phần nhỏ của ảnh VÀ
+            #    đã xác định được SBD. Nếu chế độ trang chỉ ra kết quả "chưa xác định"
+            #    (ảnh vùng SBD cắt sát bảng có thể bị dò nhầm sang chế độ trang), tạm giữ
+            #    lại để thử tiếp các phương pháp vùng trước.
             if result is None:
                 err_page = None
+                page_cand = None
                 try:
-                    cand = _recognize_page(img, cfg, geometry_out)
-                    # Chỉ nhận kết quả chế độ trang khi vùng SBD là một phần nhỏ của ảnh
-                    # (ảnh vùng SBD cắt sát bảng sẽ có tỉ lệ này lớn -> không nhận nhầm)
+                    # Chỉ xét các khung bảng nhỏ hơn 50% diện tích ảnh (ảnh vùng SBD cắt sát
+                    # bảng sẽ có khung to gần bằng ảnh -> không tốn thời gian thử chế độ trang)
+                    cand = _recognize_page(img, cfg, geometry_out, max_area_ratio=0.5)
                     if _region_area_ratio(cand, img) < 0.5:
-                        result = cand
+                        if cand.get("sbd") is not None:
+                            result = cand
+                        else:
+                            page_cand = cand
                 except GridNotFoundError as e:
                     err_page = e
                 if result is None:
@@ -245,14 +253,19 @@ def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None
                                                    methods=("ringness", "contours"))
                         result["mode"] = "region"
                     except GridNotFoundError as e_rest:
-                        msg = (f"Không nhận diện được lưới SBD: phương pháp đường kẻ thất bại "
-                               f"({err_lines.message}); các phương pháp vùng khác thất bại "
-                               f"({e_rest.message})")
-                        details = {"lines_error": err_lines.message, "region_error": e_rest.message}
-                        if err_page is not None:
-                            msg += f"; chế độ toàn trang thất bại ({err_page.message})"
-                            details["page_error"] = err_page.message
-                        raise GridNotFoundError(msg, details=details)
+                        if page_cand is not None:
+                            # Không phương pháp vùng nào định vị được: dùng kết quả chế độ
+                            # trang (chưa xác định được SBD, kèm cảnh báo cột trống)
+                            result = page_cand
+                        else:
+                            msg = (f"Không nhận diện được lưới SBD: phương pháp đường kẻ thất bại "
+                                   f"({err_lines.message}); các phương pháp vùng khác thất bại "
+                                   f"({e_rest.message})")
+                            details = {"lines_error": err_lines.message, "region_error": e_rest.message}
+                            if err_page is not None:
+                                msg += f"; chế độ toàn trang thất bại ({err_page.message})"
+                                details["page_error"] = err_page.message
+                            raise GridNotFoundError(msg, details=details)
 
     result["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
     return result

@@ -36,29 +36,73 @@ def _line_map(norm: np.ndarray, paper: float, cfg: Config) -> np.ndarray:
     return np.clip(oh + ov, 0.0, None)
 
 
+def _split_by_gutters(raw_mask: np.ndarray, box, min_w: int) -> list:
+    """Tách một khung bảng rộng tại các "rãnh" trống theo chiều dọc.
+
+    Trên ảnh thật (có lề, bị xoay, nén JPEG), khung SBD và khung "Mã đề" hoặc bảng thông tin
+    bên cạnh đôi khi dính thành một thành phần liên thông. Rãnh trống giữa các bảng (cột gần
+    như không có đường kẻ) cho phép tách lại thành từng bảng riêng để định vị lưới SBD.
+    """
+    x, y, bw, bh = box
+    sub = raw_mask[y:y + bh, x:x + bw]
+    col = sub.sum(axis=0).astype(np.float64)
+    nz = col[col > 0]
+    if nz.size == 0:
+        return [box]
+    low = col <= 0.30 * float(np.median(nz))
+    min_gap = max(3, int(round(0.02 * bw)))
+    segs = []
+    start = 0
+    i = 0
+    while i < bw:
+        if low[i]:
+            j = i
+            while j < bw and low[j]:
+                j += 1
+            if j - i >= min_gap:
+                if i > start:
+                    segs.append((start, i))
+                start = j
+            i = j
+        else:
+            i += 1
+    if start < bw:
+        segs.append((start, bw))
+    parts = [(x + a, y, b - a, bh) for a, b in segs if (b - a) >= min_w]
+    if len(parts) <= 1 and (len(parts) == 0 or parts[0][2] >= bw):
+        return [box]
+    # Trả về các phần đã tách kèm khung gốc làm phương án dự phòng
+    return parts + [box]
+
+
 def _candidate_tables(line_map: np.ndarray, cfg: Config) -> list:
-    """Tìm các khung bảng ứng viên (bbox) từ bản đồ đường kẻ."""
+    """Tìm các khung bảng ứng viên (bbox) từ bản đồ đường kẻ (có tách khung dính nhau)."""
     h, w = line_map.shape[:2]
     pos = line_map[line_map > 0.01]
     if pos.size < 200:
         return []
     thr = max(0.012, 0.35 * float(np.percentile(pos, 90)))
-    bin_img = (line_map > thr).astype(np.uint8) * 255
-    bin_img = cv2.dilate(bin_img, np.ones((3, 3), np.uint8))
+    raw = (line_map > thr).astype(np.uint8)
+    bin_img = cv2.dilate(raw * 255, np.ones((3, 3), np.uint8))
     n, _labels, stats, _cents = cv2.connectedComponentsWithStats(bin_img, 8)
+    min_w = int(round(cfg.page_min_width_ratio * w))
     out = []
     for i in range(1, n):
         x, y, bw, bh, area = stats[i]
-        if bw < cfg.page_min_width_ratio * w or bh < cfg.page_min_height_ratio * h:
+        if bw < min_w or bh < cfg.page_min_height_ratio * h:
             continue
         if bw > 0.97 * w and bh > 0.97 * h:
             continue
-        out.append((int(x), int(y), int(bw), int(bh)))
+        out.extend(_split_by_gutters(raw, (int(x), int(y), int(bw), int(bh)), min_w))
     return out
 
 
-def locate_sbd_region(img: np.ndarray, cfg: Config):
+def locate_sbd_region(img: np.ndarray, cfg: Config, max_area_ratio: float | None = None):
     """Dò lưới SBD 6x10 trên ảnh toàn trang và cắt vùng SBD.
+
+    max_area_ratio: nếu khác None, bỏ qua các khung bảng chiếm >= tỉ lệ này diện tích ảnh
+                    (chế độ auto: ảnh mà "khung bảng" to gần bằng cả ảnh thì không phải
+                    ảnh toàn trang – tránh tốn thời gian thử lưới trên ảnh vùng SBD).
 
     Trả về (crop BGR, meta dict, geom RegionGeometry):
         meta: bbox (x0,y0,x1,y1) trên trang gốc, corners_orig, offset, angle,
@@ -78,6 +122,16 @@ def locate_sbd_region(img: np.ndarray, cfg: Config):
     if not cands:
         raise GridNotFoundError(
             "Không phát hiện khung bảng nào trên trang (không đủ cấu trúc đường kẻ dài)")
+    if max_area_ratio is not None:
+        def _expanded_ratio(c):
+            m = int(max(6, round(cfg.page_margin_factor * 0.25 * min(c[2], c[3]))))
+            return (c[2] + 2 * m) * (c[3] + 2 * m) / float(w * h)
+
+        cands = [c for c in cands if _expanded_ratio(c) < max_area_ratio]
+        if not cands:
+            raise GridNotFoundError(
+                f"Không có khung bảng nào chiếm dưới {max_area_ratio:.0%} diện tích ảnh "
+                "(ảnh có dáng vùng SBD chứ không phải ảnh toàn trang)")
 
     # Ưu tiên khung có dáng gần với lưới SBD (6 cột x 10 hàng, cao hơn rộng ~2,4 lần)
     # để thử trước; dừng sớm khi đã xác định được SBD.

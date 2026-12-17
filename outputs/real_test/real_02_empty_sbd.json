@@ -10,7 +10,7 @@
       "determined": false,
       "best_guess": 6,
       "score": null,
-      "best_guess_score": 0.2233,
+      "best_guess_score": 0.214,
       "runner_up": null,
       "runner_score": null,
       "above_threshold": [],
@@ -20,8 +20,8 @@
         "y": 150,
         "w": 10,
         "h": 10,
-        "cx": 26.0,
-        "cy": 155.2
+        "cx": 25.6,
+        "cy": 155.1
       },
       "x": null,
       "y": null,
@@ -37,7 +37,7 @@
       "determined": false,
       "best_guess": 9,
       "score": null,
-      "best_guess_score": 0.2351,
+      "best_guess_score": 0.2294,
       "runner_up": null,
       "runner_score": null,
       "above_threshold": [],
@@ -47,8 +47,8 @@
         "y": 205,
         "w": 10,
         "h": 10,
-        "cx": 42.0,
-        "cy": 209.8
+        "cx": 41.9,
+        "cy": 209.7
       },
       "x": null,
       "y": null,
@@ -64,7 +64,7 @@
       "determined": false,
       "best_guess": 9,
       "score": null,
-      "best_guess_score": 0.2157,
+      "best_guess_score": 0.2244,
       "runner_up": null,
       "runner_score": null,
       "above_threshold": [],
@@ -74,8 +74,8 @@
         "y": 205,
         "w": 10,
         "h": 10,
-        "cx": 58.0,
-        "cy": 209.8
+        "cx": 58.3,
+        "cy": 209.7
       },
       "x": null,
       "y": null,
@@ -89,20 +89,20 @@
       "row": null,
       "digit": null,
       "determined": false,
-      "best_guess": 6,
+      "best_guess": 9,
       "score": null,
-      "best_guess_score": 0.2145,
+      "best_guess_score": 0.223,
       "runner_up": null,
       "runner_score": null,
       "above_threshold": [],
       "best_guess_box": {
-        "row": 6,
-        "x": 69,
-        "y": 150,
+        "row": 9,
+        "x": 70,
+        "y": 205,
         "w": 10,
         "h": 10,
-        "cx": 74.0,
-        "cy": 155.2
+        "cx": 74.6,
+        "cy": 209.7
       },
       "x": null,
       "y": null,
@@ -116,20 +116,20 @@
       "row": null,
       "digit": null,
       "determined": false,
-      "best_guess": 0,
+      "best_guess": 8,
       "score": null,
-      "best_guess_score": 0.168,
+      "best_guess_score": 0.1769,
       "runner_up": null,
       "runner_score": null,
       "above_threshold": [],
       "best_guess_box": {
-        "row": 0,
-        "x": 85,
-        "y": 41,
+        "row": 8,
+        "x": 86,
+        "y": 187,
         "w": 10,
         "h": 10,
-        "cx": 90.0,
-        "cy": 46.0
+        "cx": 90.9,
+        "cy": 191.5
       },
       "x": null,
       "y": null,
@@ -143,20 +143,20 @@
       "row": null,
       "digit": null,
       "determined": false,
-      "best_guess": 0,
+      "best_guess": 8,
       "score": null,
-      "best_guess_score": 0.1967,
+      "best_guess_score": 0.2006,
       "runner_up": null,
       "runner_score": null,
       "above_threshold": [],
       "best_guess_box": {
-        "row": 0,
-        "x": 101,
-        "y": 41,
+        "row": 8,
+        "x": 102,
+        "y": 187,
         "w": 10,
         "h": 10,
-        "cx": 106.0,
-        "cy": 46.0
+        "cx": 107.2,
+        "cy": 191.5
       },
       "x": null,
       "y": null,
@@ -170,64 +170,64 @@
     {
       "code": "empty_column",
       "col": 1,
-      "message": "Cột 1: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.223 tại hàng 6)",
+      "message": "Cột 1: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.214 tại hàng 6)",
       "candidates": [],
       "chosen": 6,
-      "score": 0.2233
+      "score": 0.214
     },
     {
       "code": "empty_column",
       "col": 2,
-      "message": "Cột 2: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.235 tại hàng 9)",
+      "message": "Cột 2: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.229 tại hàng 9)",
       "candidates": [],
       "chosen": 9,
-      "score": 0.2351
+      "score": 0.2294
     },
     {
       "code": "empty_column",
       "col": 3,
-      "message": "Cột 3: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.216 tại hàng 9)",
+      "message": "Cột 3: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.224 tại hàng 9)",
       "candidates": [],
       "chosen": 9,
-      "score": 0.2157
+      "score": 0.2244
     },
     {
       "code": "empty_column",
       "col": 4,
-      "message": "Cột 4: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.214 tại hàng 6)",
+      "message": "Cột 4: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.223 tại hàng 9)",
       "candidates": [],
-      "chosen": 6,
-      "score": 0.2145
+      "chosen": 9,
+      "score": 0.223
     },
     {
       "code": "empty_column",
       "col": 5,
-      "message": "Cột 5: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.168 tại hàng 0)",
+      "message": "Cột 5: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.177 tại hàng 8)",
       "candidates": [],
-      "chosen": 0,
-      "score": 0.168
+      "chosen": 8,
+      "score": 0.1769
     },
     {
       "code": "empty_column",
       "col": 6,
-      "message": "Cột 6: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.197 tại hàng 0)",
+      "message": "Cột 6: không có ô nào vượt ngưỡng 0.300 → chưa xác định được chữ số (ô đậm nhất chỉ đạt 0.201 tại hàng 8)",
       "candidates": [],
-      "chosen": 0,
-      "score": 0.1967
+      "chosen": 8,
+      "score": 0.2006
     }
   ],
   "grid": {
     "bbox": [
-      18,
+      17,
       37,
-      114,
+      115,
       219
     ],
     "cols": 6,
     "rows": 10,
-    "dx": 32.0,
-    "dy": 36.4,
-    "radius": 9.6,
+    "dx": 32.6,
+    "dy": 36.37,
+    "radius": 9.78,
     "support": 60,
     "n_blobs": 0,
     "spacing_cv": 0.0,
@@ -238,88 +238,88 @@
   },
   "threshold": 0.18,
   "effective_threshold": 0.3,
-  "otsu_raw": 0.1504,
+  "otsu_raw": 0.1505,
   "fallback": false,
   "scores": [
     [
-      0.1642,
-      0.1674,
-      0.1767,
+      0.1788,
+      0.1668,
+      0.1653,
+      0.1606,
+      0.1478,
+      0.1807
+    ],
+    [
+      0.0978,
+      0.0993,
+      0.1242,
+      0.0812,
+      0.0639,
+      0.1123
+    ],
+    [
+      0.1406,
+      0.1389,
+      0.1429,
+      0.122,
+      0.0883,
+      0.134
+    ],
+    [
+      0.1792,
+      0.1751,
       0.185,
-      0.168,
-      0.1967
+      0.1756,
+      0.108,
+      0.1436
     ],
     [
-      0.0996,
-      0.1014,
-      0.1241,
-      0.083,
-      0.0637,
-      0.1097
-    ],
-    [
-      0.1349,
-      0.1398,
-      0.1458,
-      0.1274,
-      0.0913,
-      0.127
-    ],
-    [
-      0.1794,
-      0.1814,
-      0.1887,
-      0.1856,
-      0.1125,
-      0.1347
-    ],
-    [
-      0.1593,
-      0.1688,
-      0.1834,
-      0.1742,
-      0.0941,
-      0.1159
-    ],
-    [
-      0.1975,
-      0.2024,
-      0.1854,
-      0.2052,
-      0.1459,
-      0.1368
-    ],
-    [
-      0.2233,
-      0.2252,
-      0.1886,
-      0.2145,
-      0.1601,
-      0.1428
-    ],
-    [
-      0.1341,
-      0.1288,
-      0.1071,
-      0.117,
-      0.087,
-      0.0896
-    ],
-    [
-      0.2133,
-      0.226,
-      0.1929,
-      0.2031,
       0.1567,
-      0.1548
+      0.1649,
+      0.1866,
+      0.1741,
+      0.0995,
+      0.1417
     ],
     [
-      0.213,
-      0.2351,
-      0.2157,
-      0.2032,
-      0.1293,
-      0.1426
+      0.1916,
+      0.1951,
+      0.1861,
+      0.2008,
+      0.1559,
+      0.1568
+    ],
+    [
+      0.214,
+      0.2163,
+      0.1902,
+      0.2154,
+      0.1744,
+      0.1715
+    ],
+    [
+      0.1314,
+      0.1243,
+      0.1116,
+      0.1224,
+      0.1047,
+      0.1105
+    ],
+    [
+      0.1998,
+      0.2138,
+      0.1966,
+      0.2113,
+      0.1769,
+      0.2006
+    ],
+    [
+      0.2014,
+      0.2294,
+      0.2244,
+      0.223,
+      0.1532,
+      0.1937
     ]
   ],
   "image_size": [
@@ -328,5 +328,5 @@
   ],
   "strict": false,
   "mode": "region",
-  "elapsed_ms": 84.29
+  "elapsed_ms": 99.95
 }
