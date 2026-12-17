@@ -180,6 +180,38 @@ def _region_area_ratio(res: dict, img: np.ndarray) -> float:
     return area / float(w * h) if w and h else 1.0
 
 
+def _scale_box(box: dict, factor: float) -> None:
+    """Quy một khung tọa độ từ ảnh phóng lớn về ảnh gốc."""
+    if box is None:
+        return
+    for key in ("x", "y", "w", "h"):
+        if box.get(key) is not None:
+            box[key] = int(round(box[key] / factor))
+    for key in ("cx", "cy"):
+        if box.get(key) is not None:
+            box[key] = round(box[key] / factor, 1)
+
+
+def _scale_result_coordinates(res: dict, factor: float, original_size: tuple) -> None:
+    """Quy grid, ô chọn, khuôn gợi ý và region về hệ tọa độ ảnh gốc."""
+    gx0, gy0, gx1, gy1 = res["grid"]["bbox"]
+    res["grid"]["bbox"] = [
+        int(round(gx0 / factor)), int(round(gy0 / factor)),
+        int(round(gx1 / factor)), int(round(gy1 / factor))]
+    res["image_size"] = [int(original_size[1]), int(original_size[0])]
+    for d in res["digits"]:
+        _scale_box(d, factor)
+        _scale_box(d.get("best_guess_box"), factor)
+    region = res.get("region")
+    if region:
+        if region.get("bbox"):
+            region["bbox"] = [int(round(v / factor)) for v in region["bbox"]]
+        if region.get("corners_orig"):
+            region["corners_orig"] = [
+                [int(round(v[0] / factor)), int(round(v[1] / factor))]
+                for v in region["corners_orig"]]
+
+
 def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None) -> dict:
     """Nhận diện số báo danh từ ảnh.
 
@@ -276,27 +308,7 @@ def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None
                     try:
                         cand = _recognize_region(
                             scaled, cfg, geometry_out, methods=methods)
-                        # Quy tọa độ/grid về hệ ảnh gốc trước khi trả kết quả.
-                        gx0, gy0, gx1, gy1 = cand["grid"]["bbox"]
-                        cand["grid"]["bbox"] = [
-                            int(round(gx0 / factor)), int(round(gy0 / factor)),
-                            int(round(gx1 / factor)), int(round(gy1 / factor))]
-                        for d in cand["digits"]:
-                            box = d.get("best_guess_box")
-                            if box is not None:
-                                box["x"] = int(round(box["x"] / factor))
-                                box["y"] = int(round(box["y"] / factor))
-                                box["w"] = int(round(box["w"] / factor))
-                                box["h"] = int(round(box["h"] / factor))
-                                box["cx"] = round(box["cx"] / factor, 1)
-                                box["cy"] = round(box["cy"] / factor, 1)
-                            if d.get("x") is not None:
-                                d["x"] = int(round(d["x"] / factor))
-                                d["y"] = int(round(d["y"] / factor))
-                                d["w"] = int(round(d["w"] / factor))
-                                d["h"] = int(round(d["h"] / factor))
-                                d["cx"] = round(d["cx"] / factor, 1)
-                                d["cy"] = round(d["cy"] / factor, 1)
+                        _scale_result_coordinates(cand, factor, (h, w))
                         return cand
                     except GridNotFoundError as e:
                         err_rest = e
@@ -312,33 +324,7 @@ def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None
                     try:
                         cand = _recognize_page(
                             scaled, cfg, geometry_out, max_area_ratio=0.5)
-                        gx0, gy0, gx1, gy1 = cand["grid"]["bbox"]
-                        cand["grid"]["bbox"] = [
-                            int(round(gx0 / factor)), int(round(gy0 / factor)),
-                            int(round(gx1 / factor)), int(round(gy1 / factor))]
-                        rb = cand.get("region", {}).get("bbox")
-                        if rb:
-                            cand["region"]["bbox"] = [
-                                int(round(v / factor)) for v in rb]
-                            cand["region"]["corners_orig"] = [
-                                [int(round(v[0] / factor)), int(round(v[1] / factor))]
-                                for v in cand["region"]["corners_orig"]]
-                        for d in cand["digits"]:
-                            if d.get("x") is not None:
-                                d["x"] = int(round(d["x"] / factor))
-                                d["y"] = int(round(d["y"] / factor))
-                                d["w"] = int(round(d["w"] / factor))
-                                d["h"] = int(round(d["h"] / factor))
-                                d["cx"] = round(d["cx"] / factor, 1)
-                                d["cy"] = round(d["cy"] / factor, 1)
-                            box = d.get("best_guess_box")
-                            if box is not None:
-                                box["x"] = int(round(box["x"] / factor))
-                                box["y"] = int(round(box["y"] / factor))
-                                box["w"] = int(round(box["w"] / factor))
-                                box["h"] = int(round(box["h"] / factor))
-                                box["cx"] = round(box["cx"] / factor, 1)
-                                box["cy"] = round(box["cy"] / factor, 1)
+                        _scale_result_coordinates(cand, factor, (h, w))
                         if _region_area_ratio(cand, img) < 0.5:
                             if cand.get("sbd") is not None:
                                 return cand
