@@ -50,7 +50,7 @@ def _split_by_gutters(raw_mask: np.ndarray, box, min_w: int) -> list:
     if nz.size == 0:
         return [box]
     low = col <= 0.30 * float(np.median(nz))
-    min_gap = max(3, int(round(0.02 * bw)))
+    min_gap = max(3, int(round(0.012 * bw)))   # rãnh hẹp 4–5 px vẫn đủ để tách (ảnh xoay/nhòe làm rãnh co lại)
     segs = []
     start = 0
     i = 0

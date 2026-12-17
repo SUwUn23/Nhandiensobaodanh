@@ -197,7 +197,7 @@
     "angle": 0.0,
     "scale": 2.0,
     "method": "ringness",
-    "line_contrast": 0.3796
+    "line_contrast": 0.9629
   },
   "threshold": 0.6,
   "effective_threshold": 0.6,
@@ -319,9 +319,9 @@
     "angle": 0.0,
     "support": 60,
     "spacing_cv": 0.0,
-    "line_contrast": 0.3796,
-    "n_candidates": 3,
-    "score": 1.6759
+    "line_contrast": 0.9629,
+    "n_candidates": 5,
+    "score": 1.7926
   },
-  "elapsed_ms": 220.14
+  "elapsed_ms": 242.95
 }

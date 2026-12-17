@@ -234,7 +234,7 @@
     "angle": 0.0,
     "scale": 2.0,
     "method": "ringness",
-    "line_contrast": 0.5471
+    "line_contrast": 1.0352
   },
   "threshold": 0.18,
   "effective_threshold": 0.3,
@@ -328,5 +328,5 @@
   ],
   "strict": false,
   "mode": "region",
-  "elapsed_ms": 99.95
+  "elapsed_ms": 106.2
 }

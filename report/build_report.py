@@ -32,6 +32,8 @@ pg = json.loads((ROOT / "outputs" / "demo_page.json").read_text(encoding="utf-8"
 real = json.loads((ROOT / "outputs" / "eval_real_report.json").read_text(encoding="utf-8"))
 real_hold = json.loads((ROOT / "outputs" / "eval_real_holdout_report.json").read_text(encoding="utf-8"))
 real_hard = json.loads((ROOT / "outputs" / "eval_real_hard_report.json").read_text(encoding="utf-8"))
+real_hard2 = json.loads((ROOT / "outputs" / "eval_real_hard2_report.json").read_text(encoding="utf-8"))
+real_stress = json.loads((ROOT / "outputs" / "eval_real_stress_report.json").read_text(encoding="utf-8"))
 bench = json.loads((ROOT / "outputs" / "benchmark_pages.json").read_text(encoding="utf-8"))
 OV = rep["overall"]
 MG = rep["score_margins"]
@@ -765,10 +767,17 @@ para("Số đường n + 1 bằng 7 cho phương dọc (6 cột) và 11 cho phư
      "vị trí bắt đầu o được đánh giá đồng thời bằng phép nội suy tuyến tính vector hóa của NumPy. "
      "Sau khi chọn được (T, o), từng đường kẻ được tinh chỉnh về trọng tâm độ tối trong cửa sổ "
      "±T/4 để đạt độ chính xác dưới điểm ảnh.")
-para("Một lưới chỉ được chấp nhận khi thỏa cả ba điều kiện kiểm chứng: (i) độ tương phản đường kẻ "
+para("Điểm S(T, o) còn cộng thêm số hạng phạt mạnh vị trí yếu nhất 1,5 × min_k p′(o + kT): lược "
+     "đúng phải có MỌI đường kẻ đều nổi; trên ảnh thật có bảng “Mã đề” cùng chu kỳ bên cạnh, lược lệch "
+     "pha trùm qua bảng Mã đề có tổng lớn hơn chút ít nhưng có một đường kẻ rơi vào khoảng trống "
+     "(giá trị ~0) nên bị phạt và thua lược SBD thật (mục 4.6).")
+para("Một lưới chỉ được chấp nhận khi thỏa cả bốn điều kiện kiểm chứng: (i) độ tương phản đường kẻ "
      "(trung vị độ tối tại các vị trí lược trừ nền, chuẩn hóa theo phân vị 95) ≥ 0,50; (ii) hệ số "
      "biến thiên khoảng cách giữa các đường ≤ 0,15; (iii) đường kẻ phải tối hơn rõ rệt so với tâm "
-     "ô (trung vị độ tối tại đường > 1,05 lần tại trung điểm). Tâm ô là trung điểm hai đường kẻ "
+     "ô (trung vị độ tối tại đường > 1,05 lần tại trung điểm); (iv) tỉ lệ ô dx/dy nằm trong [0,50; "
+     "1,45] – đo trên 160 ảnh, lưới SBD đúng có dx/dy trong 0,66–1,02, nên điều kiện này loại lưới "
+     "“nửa chu kỳ” trùm qua bảng Mã đề 3 cột (dx/dy ≈ 0,34) và lưới “gấp đôi chu kỳ” (dx/dy ≈ 1,85) "
+     "từng gây đọc nhầm bảng Mã đề thành 6 cột. Tâm ô là trung điểm hai đường kẻ "
      "liền kề; khoảng cách cột dx, hàng dy là trung bình sai phân các tâm; bán kính bong bóng ước "
      "lượng R = 0,30 × min(dx, dy) – phản ánh quan sát trên ảnh mẫu rằng đường kính bong bóng "
      "xấp xỉ 0,6 lần bước cột.")
@@ -819,7 +828,12 @@ para("Ba chi tiết được bổ sung để phương pháp này bền trên ả
      "hàng của bản đồ tại 60 tâm ô (mọi cột và mọi hàng đều phải có vòng – lưới 6 cột “khớp” lên lưới "
      "3 cột kiểu Mã đề sẽ có 3 cột trống nên bị loại) và m là trung vị tại các điểm giữa hai tâm liền "
      "kề (nửa bước); phương án được chọn có w − m lớn nhất và phải thỏa w ≥ 0,025, w − m ≥ 0,012, "
-     "lưới chiếm ≥ 22% diện tích ảnh (khi nhận diện vùng SBD cắt từ trang thì bỏ điều kiện diện tích).")
+     "lưới chiếm ≥ 22% diện tích ảnh (khi nhận diện vùng SBD cắt từ trang thì bỏ điều kiện diện tích). "
+     "Ngoài ra, bước khử nền top-hat 1D trên hình chiếu dùng cửa sổ W = 0,30 × cạnh / số tâm (thay vì "
+     "0,55 như ban đầu): phép mở hình thái chỉ giữ đỉnh nếu cửa sổ NHỎ hơn bước cột/hàng thật; khi ảnh "
+     "vùng SBD có kèm bảng “Mã đề”, lưới chỉ chiếm ~40–50% bề rộng ảnh (nhất là ảnh thu nhỏ còn "
+     "160–180 px) nên bước thật ≈ 0,35·W/6, cửa sổ 0,55·W/6 sẽ “ủi phẳng” cả chuỗi đỉnh và làm mất "
+     "lưới SBD (mục 4.6).")
 
 h2("2.4. Phần (b): chấm điểm ô được tô và xuất chuỗi số báo danh")
 para("Với 60 tâm ô và bán kính R, mỗi ô được chấm **điểm độ tối** s_{ij} (hàng i, cột j) bằng độ "
@@ -874,8 +888,8 @@ numbered(2, "**Khung bảng ứng viên:** nhị phân hóa bản đồ với ng
             "thước trang (không tính khung phủ gần hết trang) là một bảng ứng viên. Trên ảnh thật có "
             "lề/bị xoay, khung SBD và khung “Mã đề” đôi khi dính thành một thành phần: module tách "
             "khung rộng tại các **rãnh trống** theo chiều dọc (cột có mật độ đường kẻ ≤ 30% trung vị, "
-            "rộng ≥ max(3; 2% bề rộng khung)) thành từng bảng riêng, vẫn giữ khung gốc làm phương án "
-            "dự phòng.")
+            "rộng ≥ max(3; 1,2% bề rộng khung) – rãnh hẹp 4–5 px sau khi ảnh bị xoay/nhòe vẫn đủ để "
+            "tách) thành từng bảng riêng, vẫn giữ khung gốc làm phương án dự phòng.")
 numbered(3, "**Thử lưới và chấm điểm từng ứng viên:** sắp xếp khung theo độ gần với dáng lưới SBD "
             "(cao/rộng ≈ 0,42), cắt vùng ảnh quanh khung kèm lề và thử lần lượt phương pháp đường kẻ "
             "rồi bộ lọc vòng (phương án cho ra SBD xác định được ưu tiên và dừng sớm; chỉ thử contour "
@@ -887,7 +901,9 @@ para("trong đó C_{line} là độ tương phản đường kẻ, CV là hệ s
      "các tọa độ ô nhận được sau đó được cộng độ lệch vùng cắt để trả về hệ tọa độ trang gốc. Nếu "
      "không ứng viên nào cho lưới hợp lệ, module ném lỗi GridNotFoundError kèm mô tả. Ở chế độ auto "
      "với ảnh không có dáng trang giấy, các khung chiếm ≥ 50% diện tích ảnh (kể cả lề) bị bỏ qua "
-     "trước khi thử lưới để không tốn thời gian trên ảnh vùng SBD cắt sát bảng.")
+     "trước khi thử lưới để không tốn thời gian trên ảnh vùng SBD cắt sát bảng. Với ảnh nhỏ (diện tích "
+     "≤ 200.000 điểm ảnh, gần như chắc chắn là ảnh vùng SBD), chế độ auto thử các phương pháp vùng "
+     "(bộ lọc vòng, contour) TRƯỚC khi dò toàn trang; ảnh lớn hơn mới thử chế độ trang trước.")
 para("Hình 2.6 là ảnh A4 tổng hợp dùng thử (tiêu đề, nhãn “SO BAO DANH”, lưới SBD đặt ở nửa trên "
      "bên trái và lưới đáp án 4 × 35 bong bóng ở bên phải làm nhiễu); Hình 2.7 là kết quả: khung cam "
      "là vùng SBD được cắt (bảng bbox [%d, %d, %d, %d] trên trang), góc nghiêng ước lượng %.1f°, "
@@ -906,13 +922,13 @@ para("Toàn bộ tham số nằm trong lớp `Config` (`config.py`), đổi đư
 table("Bảng 2.3. Các tham số cấu hình chính của module (giá trị mặc định)",
       ["Tham số", "Giá trị", "Ý nghĩa"],
       [["`n_cols`, `n_rows`", "6, 10", "Số cột và số hàng của lưới SBD"],
-       ["`line_contrast_min`", "0,50", "Độ tương phản tối thiểu để chấp nhận lưới đường kẻ"],
-       ["`min_cell_spacing`", "20,0 px", "Dưới ngưỡng này thì phóng to ảnh nội bộ để chấm điểm"],
-       ["`inner_disc_factor`", "0,55", "Bán kính đĩa chấm điểm theo bán kính bong bóng"],
-       ["`otsu_floor`, `otsu_cap`, `min_mark_score`", "0,18; 0,60; 0,30", "Kẹp ngưỡng Otsu và sàn điểm hiệu dụng để coi một ô là có tô"],
-       ["`ring_fit_min_evidence`, `ring_fit_min_margin`, `ring_fit_min_span`", "0,025; 0,012; 0,22", "Bằng chứng vòng yếu nhất, lợi thế so với nửa bước và diện tích lưới tối thiểu của phương pháp bộ lọc vòng"],
-       ["`ring_aspect_min`, `ring_aspect_max`, `ring_refine_topk`", "0,50; 1,40; 8", "Tỉ lệ ô dx/dy hợp lệ và số cặp ứng viên được tinh chỉnh vị trí"]],
-      [5.4, 3.2, 7.2], align=["l", "c", "l"], size=9)
+       ["`line_contrast_min`; `lines_aspect_min/max`", "0,50; 0,50/1,45", "Ngưỡng tương phản và tỉ lệ ô của lưới đường kẻ"],
+       ["`min_cell_spacing`, `inner_disc_factor`", "20,0 px; 0,55", "Phóng to nếu ô nhỏ hơn ngưỡng; bán kính đĩa chấm điểm"],
+       ["`otsu_floor`, `otsu_cap`, `min_mark_score`", "0,18; 0,60; 0,30", "Kẹp ngưỡng Otsu và sàn điểm hiệu dụng của ô có tô"],
+       ["`ring_fit_min_evidence`, `ring_fit_min_margin`, `ring_fit_min_span`", "0,025; 0,012; 0,22", "Bằng chứng vòng yếu nhất, lợi thế so với nửa bước, diện tích lưới tối thiểu"],
+       ["`ring_aspect_min`, `ring_aspect_max`, `ring_refine_topk`", "0,50; 1,40; 8", "Tỉ lệ ô dx/dy hợp lệ và số cặp ứng viên được tinh chỉnh"],
+       ["`ring_tophat_factor`, `auto_small_area`", "0,30; 200.000 px²", "Cửa sổ top-hat 1D của bộ lọc vòng; ngưỡng diện tích ưu tiên phương pháp vùng"]],
+      [5.0, 2.8, 8.0], align=["l", "c", "l"], size=9)
 
 # ============================================================================
 # CHƯƠNG 3
@@ -1148,35 +1164,48 @@ para("Ba ảnh thật này chỉ minh họa cho các tình huống khó (chữ i
 
 h2("4.6. Bộ biến thể ảnh thật và hiệu năng xử lý ảnh A4")
 para("Để đánh giá khả năng tổng quát hóa ngoài 3 ảnh gốc, `tests/gen_real_variants.py` sinh các biến "
-     "thể chụp/scan từ 3 ảnh thật với ba bộ: **bộ chính** 36 ảnh (12 biến thể/ảnh, hạt giống 20261216: "
+     "thể chụp/scan từ 3 ảnh thật với năm bộ: **bộ chính** 36 ảnh (12 biến thể/ảnh, hạt giống 20261216: "
      "xoay ±4,5° (trang A4 ±3,2°), nhòe Gauss σ tới 0,8, nhiễu tới 6 mức xám, đổi sáng/tương phản, "
      "gradient ±14%, co giãn 0,8–1,3, nén JPEG 55–85, trang A4 thêm lề trắng bốn phía tới 160 px); "
      "**bộ giữ lại** 60 ảnh (20 biến thể/ảnh, hạt giống 20261217, cùng dải tham số nhưng không dùng "
-     "khi tinh chỉnh); **bộ khó** 60 ảnh (20 biến thể/ảnh, hạt giống 20261218, dải khắt khe hơn: co "
-     "giãn 0,72–1,35, xoay ±6° (trang A4 ±4,5°), nhòe tới 1,0, nhiễu tới 8, JPEG 45–85, lề tới 200 px).")
-para("Kết quả ở Bảng 4.5: **3/3 ảnh gốc, 36/36 biến thể bộ chính và 60/60 biến thể bộ giữ lại đạt "
-     "toàn bộ tiêu chí**; ở bộ khó đạt **56/60** (57/60 về SBD/trạng thái). Đáng chú ý, trên toàn bộ "
-     "159 ảnh (3 gốc + 36 + 60 + 60) **không ca nào trả ra chuỗi SBD sai**: 4 ca chưa đạt của bộ khó "
-     "đều là từ chối an toàn – 3 ca báo lỗi GridNotFoundError (phiếu không tô bị thu nhỏ còn 146–170 "
-     "px kèm nhòe, không đủ bằng chứng vòng), 1 ca trả `sbd = null`/`undetermined` trong chế độ page "
-     "(nội dung đúng nhưng nhãn chế độ khác kỳ vọng region). Bốn nhóm lỗi của bộ chính ở bản trước "
-     "(31/36) đã được xử lý: lưới lệch pha sang bảng “Mã đề” (do lược đồ đường kẻ chọn pha sai) được "
-     "sửa bằng cách phạt mạnh đường kẻ yếu nhất (hệ số 1,5 thay vì 0,5); 3 ca không định vị được lưới "
-     "trên phiếu trống bị mờ/nhỏ được sửa nhờ tinh chỉnh vị trí tâm và nới bằng chứng vòng; 2 ca khung "
-     "SBD dính bảng “Mã đề” được sửa nhờ tách khung tại rãnh trống.")
-para("**Bài học từ vòng cải tiến.** Ba thay đổi có tác động lớn nhất: (1) khi tìm lưới bằng bộ lọc "
-     "vòng, không chỉ lấy ứng viên có tổng phản hồi lớn nhất mà giữ 12 ứng viên mỗi trục rồi chọn "
-     "theo bằng chứng “mọi cột/hàng đều có vòng và tâm nổi hơn nửa bước”, đồng thời tinh chỉnh vị trí "
-     "từng tâm để lưới không trôi; (2) với phương pháp đường kẻ, cộng phạt mạnh vị trí đường kẻ yếu "
-     "nhất để lược đồ không “vét” vài đường mạnh của bảng khác rồi bỏ trống đường khác; (3) tách khung "
-     "bảng dính nhau tại rãnh trống trước khi thử lưới. Bộ giữ lại (hạt giống mới) đạt 60/60 chứng tỏ "
-     "các sửa đổi không bị “khớp” riêng cho 36 ảnh đã dùng khi tinh chỉnh. Giới hạn còn lại: biến thể "
-     "vẫn chỉ phủ điều kiện chụp/scan trên cùng ba bố cục phiếu; phiếu quá nhỏ (bề rộng < 180 px) và "
-     "mờ là điểm yếu đã biết; muốn kết luận tổng quát cần thu thập thêm ảnh thật từ nhiều trường, "
-     "nhiều mẫu in.")
+     "khi tinh chỉnh); **bộ khó** 60 ảnh (hạt giống 20261218) và **bộ khó 2** 60 ảnh (hạt giống "
+     "20261219) cùng dải khắt khe hơn: co giãn 0,72–1,35, xoay ±6° (trang A4 ±4,5°), nhòe tới 1,0, "
+     "nhiễu tới 8, JPEG 45–85, lề tới 200 px; **bộ cực khó** 60 ảnh (hạt giống 20261220, `--extreme`: "
+     "co giãn 0,62–1,40, xoay ±8° (trang A4 ±6,5°), nhòe tới 1,2, nhiễu tới 9, JPEG 35–85, lề tới "
+     "230 px) nhằm dò giới hạn chịu đựng.")
+para("Kết quả ở Bảng 4.5: **3/3 ảnh gốc, 36/36 bộ chính, 60/60 bộ giữ lại, 60/60 bộ khó và 60/60 bộ "
+     "khó 2 đều đạt toàn bộ tiêu chí**; bộ cực khó đạt **48/60 (80,0%)**, 50/60 về SBD/trạng thái. "
+     "Trên toàn bộ **279 ảnh** (3 gốc + 36 + 60 + 60 + 60 + 60) **không ca nào trả ra chuỗi SBD sai**: "
+     "12 ca chưa đạt của bộ cực khó đều là từ chối an toàn – 10 ca báo lỗi GridNotFoundError (phiếu "
+     "trống thu nhỏ còn ~130–170 px kèm nhòe mạnh/JPEG 35, hoặc trang A4 bị xoay ±6,5° kèm nhòe 1,2 "
+     "làm đường kẻ và vòng bong bóng đều mờ) và 2 ca nhận đúng SBD 002345 nhưng qua chế độ page nên "
+     "nhãn `mode` khác kỳ vọng region.")
+para("**Các lỗi của bộ khó ở bản trước (56/60) đã được xử lý** bằng bốn sửa đổi: (1) cửa sổ top-hat "
+     "1D của bộ lọc vòng giảm từ 0,55·cạnh/số tâm xuống 0,30·cạnh/số tâm – khi ảnh vùng SBD có kèm "
+     "bảng “Mã đề”, bước cột thật nhỏ hơn cửa sổ cũ nên phép mở làm mất chuỗi đỉnh của lưới SBD; đây "
+     "là nguyên nhân chính của 3 ca phiếu trống thu nhỏ/nghiêng không định vị được; (2) rãnh tách "
+     "khung tối thiểu giảm từ 2% xuống 1,2% bề rộng khung – ảnh bị xoay/nhòe làm rãnh giữa bảng thông "
+     "tin và lưới SBD co còn 4–5 px, trước đây không tách được (ca trang bị nhầm sang bảng khác); "
+     "(3) thêm điều kiện tỉ lệ ô dx/dy ∈ [0,50; 1,45] cho lưới đường kẻ – loại lưới nửa chu kỳ trùm "
+     "qua bảng “Mã đề” 3 cột (đọc 268 thành 226688) và lưới gấp đôi chu kỳ; (4) chế độ auto ưu tiên "
+     "phương pháp vùng trước chế độ trang với ảnh nhỏ (diện tích ≤ 200.000 px²), tránh nhận nhầm "
+     "ảnh vùng SBD là ảnh trang.")
+para("**Bài học từ các vòng cải tiến.** Những thay đổi có tác động lớn nhất: giữ nhiều ứng viên lược "
+     "đồ (12 mỗi trục) rồi chọn theo bằng chứng “mọi cột/hàng đều có vòng và tâm nổi hơn nửa bước”, "
+     "kèm tinh chỉnh vị trí từng tâm; phạt mạnh đường kẻ yếu nhất trong lược đồ đường kẻ; tách khung "
+     "bảng dính nhau tại rãnh trống; chọn cửa sổ top-hat nhỏ hơn bước ô; và kiểm tra tỉ lệ ô để loại "
+     "lưới sai chu kỳ. Bộ giữ lại, bộ khó 2 và bộ cực khó đều dùng hạt giống mới, không tham gia tinh "
+     "chỉnh, nên kết quả 60/60 ở hai bộ khó và 48/60 ở bộ cực khó phản ánh trung thực độ tổng quát "
+     "hóa. **Giới hạn hiện tại** (đã biết, chấp nhận): ảnh phiếu trống thu nhỏ dưới ~180 px bề rộng "
+     "kèm nhòe mạnh, hoặc ảnh nghiêng ±6–8° với nhòe σ ≥ 1,1 làm bản đồ phản hồi vòng mất cấu trúc "
+     "– module từ chối (GridNotFoundError) chứ không đoán; vài ảnh vùng SBD quá mờ chỉ được nhận qua "
+     "đường dò trang nên mang nhãn `mode = page`. Các giới hạn này chỉ xuất hiện ngoài dải biến đổi "
+     "tiêu chuẩn; muốn kết luận cho triển khai thực tế vẫn cần ảnh thật từ nhiều mẫu phiếu/trường khác.")
 og, vg = real["by_group"]["origin"], real["by_group"]["variant"]
 hg = real_hold["by_group"]["holdout"]
 kg = real_hard["by_group"]["holdout"]
+k2 = real_hard2["by_group"]["holdout"]
+sg = real_stress["by_group"]["holdout"]
 
 
 def _row(label, o, bold=False):
@@ -1190,19 +1219,21 @@ def _row(label, o, bold=False):
             cell(fnum(o["time_mean_ms"], 1))]
 
 
-tot = {"n": og["n"] + vg["n"] + hg["n"] + kg["n"]}
+_grp = [og, vg, hg, kg, k2, sg]
+tot = {"n": sum(g["n"] for g in _grp)}
 for key in ("pass_rate", "sbd_acc", "digits_acc", "warnings_acc", "strict_acc"):
-    tot[key] = (og[key] * og["n"] + vg[key] * vg["n"] + hg[key] * hg["n"] + kg[key] * kg["n"]) / tot["n"]
-tot["time_mean_ms"] = (og["time_mean_ms"] * og["n"] + vg["time_mean_ms"] * vg["n"]
-                       + hg["time_mean_ms"] * hg["n"] + kg["time_mean_ms"] * kg["n"]) / tot["n"]
-table("Bảng 4.5. Kết quả trên 3 ảnh phiếu thật gốc và 156 biến thể chụp/scan",
+    tot[key] = sum(g[key] * g["n"] for g in _grp) / tot["n"]
+tot["time_mean_ms"] = sum(g["time_mean_ms"] * g["n"] for g in _grp) / tot["n"]
+table("Bảng 4.5. Kết quả trên 3 ảnh phiếu thật gốc và 276 biến thể chụp/scan",
       ["Nhóm", "Số ảnh", "Đạt", "SBD/trạng thái", "Chữ số", "Cảnh báo", "Strict", "TB (ms)"],
       [_row("Ảnh gốc (origin)", og),
-       _row("Biến thể bộ chính (seed 20261216)", vg),
-       _row("Biến thể bộ giữ lại (seed 20261217)", hg),
-       _row("Biến thể bộ khó (seed 20261218)", kg),
+       _row("Bộ chính (seed 20261216)", vg),
+       _row("Bộ giữ lại (seed 20261217)", hg),
+       _row("Bộ khó (seed 20261218)", kg),
+       _row("Bộ khó 2 (seed 20261219)", k2),
+       _row("Bộ cực khó (seed 20261220)", sg),
        _row("Tổng", tot, bold=True)],
-      [4.6, 1.2, 1.3, 2.0, 1.4, 1.6, 1.4, 1.5],
+      [4.4, 1.2, 1.3, 2.0, 1.4, 1.6, 1.4, 1.5],
       align=["l", "c", "c", "c", "c", "c", "c", "c"], size=9)
 bs, br, ba = bench["synthetic_pages"], bench["real_pages"], bench["all"]
 table("Bảng 4.6. Hiệu năng xử lý 35 ảnh toàn trang cùng kích thước 1240 × 1754 (chế độ auto)",
@@ -1253,10 +1284,11 @@ bullet("**Yêu cầu (c)** – tự động cắt vùng số báo danh từ ản
 para("Ngoài bộ 100 ảnh tổng hợp, module được kiểm chứng thêm trên 3 ảnh phiếu thật: nhận đúng SBD "
      "002345 và 012345 (ảnh A4 thật, tự cắt vùng SBD), và phát hiện đúng trường hợp phiếu không tô ô "
      "nào – trả `sbd = null`, `status = undetermined`, tọa độ nhận diện `null` kèm 6 cảnh báo "
-     "empty_column (chế độ strict ném lỗi). Trên 156 biến thể chụp/scan của ba ảnh thật (bộ chính 36, "
-     "bộ giữ lại 60, bộ khó 60), 36/36 và 60/60 ảnh ở hai bộ dải tiêu chuẩn đạt toàn bộ tiêu chí, bộ "
-     "khó đạt 56/60; trên toàn bộ 159 ảnh không ảnh nào trả chuỗi SBD sai. Ảnh trang A4 cỡ 1240 × 1754 "
-     "được xử lý trung bình " + fnum(bench["all"]["mean_ms"], 1) + " ms.")
+     "empty_column (chế độ strict ném lỗi). Trên 276 biến thể chụp/scan của ba ảnh thật (bộ chính 36, "
+     "bộ giữ lại 60, bộ khó 60, bộ khó 2 60 ở dải tiêu chuẩn/khắt khe đều đạt 100%; bộ cực khó 60 "
+     "đạt 48/60), trên toàn bộ 279 ảnh không ảnh nào trả chuỗi SBD sai; các ca chưa đạt của bộ cực "
+     "khó đều là từ chối an toàn (GridNotFoundError hoặc nhãn mode khác kỳ vọng). Ảnh trang A4 cỡ "
+     "1240 × 1754 được xử lý trung bình " + fnum(bench["all"]["mean_ms"], 1) + " ms.")
 para("Kèm theo module là bộ công cụ hoàn chỉnh: giao diện dòng lệnh xử lý đơn ảnh/thư mục, ảnh kết "
      "quả annotated, ảnh debug từng bước, kịch bản sinh 100 ảnh kiểm thử có ground truth và kịch bản "
      "đo accuracy. Trên bộ kiểm thử tổng hợp, kết quả đo thực tế đạt %d/%d chữ số, %d/%d chuỗi, "
@@ -1335,13 +1367,13 @@ para("Mã nguồn đầy đủ nằm trong thư mục dự án kèm theo báo c�
      "báo cáo khoảng 1.000 dòng.")
 table("Bảng B.1. Danh mục tệp mã nguồn của dự án",
       ["Tệp", "Dòng", "Thành phần chính"],
-      [["`sbd_reader/__init__.py`, `__main__.py`, `config.py`, `errors.py`", "103", "API công khai, điểm vào CLI, lớp `Config`, hai ngoại lệ"],
+      [["`sbd_reader/__init__.py`, `__main__.py`, `config.py`, `errors.py`", "107", "API công khai, điểm vào CLI, lớp `Config`, hai ngoại lệ"],
        ["`sbd_reader/preprocess.py`", "102", "`to_gray`, `upscale`, `estimate_background` (lọc trung vị), `normalize_illumination`, `binarize`, `otsu_threshold`"],
-       ["`sbd_reader/grid.py`", "931", "Phần (a): `_comb_fit` (phạt đường yếu nhất), `fit_lattice_lines`, `_ringness_map`, `_comb_centers`, `_refine_ring_lattice`, `_ring_lattice_evidence`, `_prepare_by_ringness`, `prepare_region`, nhánh contour dự phòng"],
+       ["`sbd_reader/grid.py`", "941", "Phần (a): `_comb_fit` (phạt đường yếu nhất), `fit_lattice_lines` (kiểm tra tỉ lệ ô), `_ringness_map`, `_comb_centers`, `_refine_ring_lattice`, `_ring_lattice_evidence`, `_prepare_by_ringness`, `prepare_region`, nhánh contour dự phòng"],
        ["`sbd_reader/digits.py`", "182", "Phần (b): `score_cells`, `classify` (cột trống → digit/row/tọa độ null), `enforce_strict`"],
        ["`sbd_reader/locate.py`", "226", "Phần (c): `_line_map`, `_split_by_gutters`, `_candidate_tables`, chọn khung theo dáng lưới, thử phương pháp và dừng sớm, `locate_sbd_region`"],
-       ["`sbd_reader/pipeline.py`, `visualize.py`, `cli.py`", "573", "`recognize` (auto/region/page), ánh xạ tọa độ, vẽ ảnh annotated/debug, giao diện dòng lệnh"],
-       ["`tests/` (gen_dataset, gen_real_variants, evaluate, evaluate_real, benchmark_pages, run_all) và `demo.py`", "1.248", "Sinh 100 ảnh tổng hợp + 156 biến thể ảnh thật (3 bộ); đo accuracy/cảnh báo/strict; đo hiệu năng 35 ảnh A4; chạy toàn bộ quy trình"]],
+       ["`sbd_reader/pipeline.py`, `visualize.py`, `cli.py`", "597", "`recognize` (auto/region/page, ưu tiên phương pháp vùng cho ảnh nhỏ), ánh xạ tọa độ, vẽ ảnh annotated/debug, giao diện dòng lệnh"],
+       ["`tests/` (gen_dataset, gen_real_variants, evaluate, evaluate_real, benchmark_pages, run_all) và `demo.py`", "1.281", "Sinh 100 ảnh tổng hợp + 276 biến thể ảnh thật (5 bộ, có tùy chọn `--hard`, `--extreme`); đo accuracy/cảnh báo/strict; đo hiệu năng 35 ảnh A4; chạy toàn bộ quy trình"]],
       [5.0, 1.3, 10.1], align=["l", "c", "l"], size=9)
 
 doc.save(str(OUT))

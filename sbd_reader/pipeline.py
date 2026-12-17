@@ -228,44 +228,68 @@ def recognize(image, cfg: Config | None = None, geometry_out: dict | None = None
                 result["mode"] = "region"
             except GridNotFoundError as e:
                 err_lines = e
-            # 2) Thử dò toàn trang; chỉ nhận ngay nếu vùng SBD chiếm phần nhỏ của ảnh VÀ
-            #    đã xác định được SBD. Nếu chế độ trang chỉ ra kết quả "chưa xác định"
-            #    (ảnh vùng SBD cắt sát bảng có thể bị dò nhầm sang chế độ trang), tạm giữ
-            #    lại để thử tiếp các phương pháp vùng trước.
-            if result is None:
-                err_page = None
-                page_cand = None
+
+            # 2) Ảnh nhỏ (diện tích <= auto_small_area) hầu như là ảnh vùng SBD cắt sát bảng:
+            #    ưu tiên các phương pháp vùng còn lại (bộ lọc vòng, contour) TRƯỚC khi thử dò
+            #    toàn trang. Ảnh lớn hơn (có thể là trang A4/trang chụp) thì thử chế độ trang
+            #    trước; kết quả trang "chưa xác định" chỉ được nhận sau cùng.
+            page_cand = None
+            err_page = None
+            err_rest = None
+
+            def _try_page():
+                nonlocal page_cand, err_page
                 try:
                     # Chỉ xét các khung bảng nhỏ hơn 50% diện tích ảnh (ảnh vùng SBD cắt sát
                     # bảng sẽ có khung to gần bằng ảnh -> không tốn thời gian thử chế độ trang)
                     cand = _recognize_page(img, cfg, geometry_out, max_area_ratio=0.5)
                     if _region_area_ratio(cand, img) < 0.5:
                         if cand.get("sbd") is not None:
-                            result = cand
-                        else:
-                            page_cand = cand
+                            return cand
+                        page_cand = cand
                 except GridNotFoundError as e:
                     err_page = e
-                if result is None:
-                    # 3) Các phương pháp vùng còn lại (bộ lọc vòng, contour)
-                    try:
-                        result = _recognize_region(img, cfg, geometry_out,
-                                                   methods=("ringness", "contours"))
+                return None
+
+            def _try_region_rest():
+                nonlocal err_rest
+                try:
+                    return _recognize_region(img, cfg, geometry_out,
+                                             methods=("ringness", "contours"))
+                except GridNotFoundError as e:
+                    err_rest = e
+                    return None
+
+            if result is None:
+                if (w * h) <= cfg.auto_small_area:
+                    result = _try_region_rest()
+                    if result is not None:
                         result["mode"] = "region"
-                    except GridNotFoundError as e_rest:
-                        if page_cand is not None:
-                            # Không phương pháp vùng nào định vị được: dùng kết quả chế độ
-                            # trang (chưa xác định được SBD, kèm cảnh báo cột trống)
-                            result = page_cand
-                        else:
-                            msg = (f"Không nhận diện được lưới SBD: phương pháp đường kẻ thất bại "
-                                   f"({err_lines.message}); các phương pháp vùng khác thất bại "
-                                   f"({e_rest.message})")
-                            details = {"lines_error": err_lines.message, "region_error": e_rest.message}
-                            if err_page is not None:
-                                msg += f"; chế độ toàn trang thất bại ({err_page.message})"
-                                details["page_error"] = err_page.message
-                            raise GridNotFoundError(msg, details=details)
+                    else:
+                        result = _try_page()
+                else:
+                    result = _try_page()
+                    if result is None:
+                        result = _try_region_rest()
+                        if result is not None:
+                            result["mode"] = "region"
+
+            if result is None:
+                if page_cand is not None:
+                    # Không phương pháp vùng nào định vị được: dùng kết quả chế độ trang
+                    # (chưa xác định được SBD, kèm cảnh báo cột trống)
+                    result = page_cand
+                else:
+                    msg = (f"Không nhận diện được lưới SBD: phương pháp đường kẻ thất bại "
+                           f"({err_lines.message})")
+                    details = {"lines_error": err_lines.message}
+                    if err_rest is not None:
+                        msg += f"; các phương pháp vùng khác thất bại ({err_rest.message})"
+                        details["region_error"] = err_rest.message
+                    if err_page is not None:
+                        msg += f"; chế độ toàn trang thất bại ({err_page.message})"
+                        details["page_error"] = err_page.message
+                    raise GridNotFoundError(msg, details=details)
 
     result["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
     return result

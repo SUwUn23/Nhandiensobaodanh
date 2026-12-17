@@ -312,6 +312,12 @@ def fit_lattice_lines(norm: np.ndarray, paper: float, cfg: Config):
     dy = float(np.mean(np.diff(ys)))
     if dx <= 0 or dy <= 0:
         return None
+    # Tỉ lệ ô hợp lệ: lưới SBD 6x10 có ô gần vuông (đo trên 160 ảnh: dx/dy trong 0,66–1,02).
+    # Lưới "nửa chu kỳ" trùm qua bảng Mã đề 3 cột (dx ≈ dy/3) hoặc lưới gấp đôi chu kỳ
+    # (dx ≈ 2·dx thật) đều bị loại ở đây.
+    aspect = dx / dy
+    if not (cfg.lines_aspect_min <= aspect <= cfg.lines_aspect_max):
+        return None
     R = 0.30 * min(dx, dy)
     rs = _ring_scores(norm, paper, xs, ys, R)
     support = int(np.sum(rs > cfg.ring_evidence_min))
@@ -750,8 +756,12 @@ def _prepare_by_ringness(gray: np.ndarray, cfg: Config, check_span: bool = True)
         m = _ringness_map(cs, r)
         upd = m > rmap
         rmap[upd] = m[upd]
-    prof_v = _tophat1d(rmap.sum(axis=0), max(5.0, 0.55 * w / float(cfg.n_cols)))
-    prof_h = _tophat1d(rmap.sum(axis=1), max(5.0, 0.55 * h / float(cfg.n_rows)))
+    # Cửa sổ top-hat phải NHỎ hơn bước cột/hàng thật, nếu không phép mở sẽ "ủi phẳng" cả chuỗi
+    # đỉnh của lưới. Với ảnh vùng SBD có kèm bảng "Mã đề" (lưới chỉ chiếm ~40–50% bề rộng ảnh,
+    # nhất là ảnh thu nhỏ còn ~160–180 px), bước cột thật ≈ 0,35·W/6 nên hệ số 0,55·W/6 sẽ lớn
+    # hơn bước và làm mất lưới SBD; dùng 0,30 để cửa sổ luôn nhỏ hơn bước trong mọi trường hợp.
+    prof_v = _tophat1d(rmap.sum(axis=0), max(5.0, cfg.ring_tophat_factor * w / float(cfg.n_cols)))
+    prof_h = _tophat1d(rmap.sum(axis=1), max(5.0, cfg.ring_tophat_factor * h / float(cfg.n_rows)))
     # Giữ nhiều ứng viên (12 chu kỳ/pha mỗi trục): trên ảnh thật, các cột "Mã đề" có bong
     # bóng tô đậm cho phản hồi vòng rất mạnh nên vài ứng viên đầu thường rơi vào đó; lưới SBD
     # thật (vòng mờ hơn) có thể nằm ở ứng viên thứ 5–10. Việc chọn lọc do bằng chứng vòng

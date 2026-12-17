@@ -91,18 +91,24 @@ def jpeg_roundtrip(img: np.ndarray, quality: int) -> np.ndarray:
     return cv2.imdecode(buf, cv2.IMREAD_COLOR) if ok else img
 
 
-def make_variant(img: np.ndarray, rng, is_page: bool, hard: bool = False):
+def make_variant(img: np.ndarray, rng, is_page: bool, hard: bool = False,
+                 extreme: bool = False):
     """Áp dụng tổ hợp biến đổi chụp/scan ngẫu nhiên. Trả về (ảnh, params).
 
-    hard=False: dải biến đổi tiêu chuẩn (bộ tests/real_variants).
-    hard=True : dải khó hơn (xoay/nhòe/nhiễu/lề/co giãn mạnh hơn, JPEG thấp hơn) để
-                kiểm tra độ bền ngoài vùng tham số đã dùng khi tinh chỉnh.
+    hard=False, extreme=False: dải biến đổi tiêu chuẩn (bộ tests/real_variants).
+    hard=True : dải khó hơn (xoay/nhòe/nhiễu/lề/co giãn mạnh hơn, JPEG thấp hơn).
+    extreme=True: dải cực khó để dò giới hạn chịu đựng (thu nhỏ tới 0,62 lần, xoay
+                tới ±8°, nhòe tới 1,2, nhiễu tới 10, JPEG tới 35).
     """
     p = {}
     border = paper_color(img)
     if is_page:
         # thêm lề trắng ngẫu nhiên như khi scan/chụp lệch trang
-        if hard:
+        if extreme:
+            t, l, r, b = (int(rng.integers(0, 150)), int(rng.integers(0, 120)),
+                          int(rng.integers(0, 120)), int(rng.integers(0, 230)))
+            sc, rot, bl, ns = (0.68, 1.38), 6.5, 1.3, 10.0
+        elif hard:
             t, l, r, b = (int(rng.integers(0, 110)), int(rng.integers(0, 90)),
                           int(rng.integers(0, 90)), int(rng.integers(0, 200)))
             sc, rot, bl, ns = (0.80, 1.25), 4.5, 1.0, 7.0
@@ -114,7 +120,9 @@ def make_variant(img: np.ndarray, rng, is_page: bool, hard: bool = False):
         p["pad"] = [t, b, l, r]
     else:
         base = pad_border(img, 10, border)
-        if hard:
+        if extreme:
+            sc, rot, bl, ns = (0.62, 1.40), 8.0, 1.2, 9.0
+        elif hard:
             sc, rot, bl, ns = (0.72, 1.35), 6.0, 1.0, 8.0
         else:
             sc, rot, bl, ns = (0.8, 1.3), 4.5, 0.8, 6.0
@@ -125,7 +133,12 @@ def make_variant(img: np.ndarray, rng, is_page: bool, hard: bool = False):
     p["gradient"] = round(float(rng.uniform(-0.14, 0.14)), 3)
     p["alpha"] = round(float(rng.uniform(0.88, 1.12)), 3)
     p["beta"] = round(float(rng.uniform(-12, 10)), 2)
-    p["jpeg"] = int(rng.choice([45, 55, 70, 85, 0] if hard else [55, 70, 85, 0]))
+    if extreme:
+        p["jpeg"] = int(rng.choice([35, 45, 55, 70, 0]))
+    elif hard:
+        p["jpeg"] = int(rng.choice([45, 55, 70, 85, 0]))
+    else:
+        p["jpeg"] = int(rng.choice([55, 70, 85, 0]))
 
     out = lighting_gradient(base, p["gradient"])
     out = gain_offset(out, p["alpha"], p["beta"])
@@ -139,7 +152,7 @@ def make_variant(img: np.ndarray, rng, is_page: bool, hard: bool = False):
 
 
 def generate(seed: int = 20261216, out_dir: Path | None = None, per: int = PER_SOURCE,
-             hard: bool = False, verbose: bool = True) -> Path:
+             hard: bool = False, extreme: bool = False, verbose: bool = True) -> Path:
     rng = np.random.default_rng(seed)
     out_dir = Path(out_dir) if out_dir is not None else OUT_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -152,7 +165,7 @@ def generate(seed: int = 20261216, out_dir: Path | None = None, per: int = PER_S
             raise FileNotFoundError(SRC_DIR / src["file"])
         is_page = (src["mode"] == "page")
         for k in range(1, per + 1):
-            out, params = make_variant(img, rng, is_page, hard=hard)
+            out, params = make_variant(img, rng, is_page, hard=hard, extreme=extreme)
             name = f"realv_{si:02d}_{k:02d}.png"
             cv2.imwrite(str(out_dir / name), out)
             labels.append({
@@ -161,7 +174,8 @@ def generate(seed: int = 20261216, out_dir: Path | None = None, per: int = PER_S
                 "warnings": src["warnings"], "params": params,
             })
     with open(out_dir / "labels.json", "w", encoding="utf-8") as f:
-        json.dump({"seed": seed, "hard": bool(hard), "count": len(labels), "items": labels}, f,
+        json.dump({"seed": seed, "hard": bool(hard), "extreme": bool(extreme),
+                   "count": len(labels), "items": labels}, f,
                   ensure_ascii=False, indent=1)
     if verbose:
         print(f"Đã sinh {len(labels)} biến thể ảnh thật vào {out_dir}")
@@ -177,6 +191,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=None)
     ap.add_argument("--per", type=int, default=PER_SOURCE)
     ap.add_argument("--hard", action="store_true")
+    ap.add_argument("--extreme", action="store_true")
     args = ap.parse_args()
     seed = args.seed if args.seed is not None else (args.seed_pos if args.seed_pos is not None else 20261216)
-    generate(seed, out_dir=args.out, per=args.per, hard=args.hard)
+    generate(seed, out_dir=args.out, per=args.per, hard=args.hard, extreme=args.extreme)

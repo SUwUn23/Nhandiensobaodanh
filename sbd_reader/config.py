@@ -27,6 +27,8 @@ class Config:
     # --- Định vị lưới bằng mạng đường kẻ (phương pháp chính) ---
     comb_T_min: float = 6.0             # chu kỳ lưới nhỏ nhất (px) khi quét lược đồ
     line_contrast_min: float = 0.50     # độ tương phản tối thiểu của đường kẻ so với nền
+    lines_aspect_min: float = 0.50      # tỉ lệ dx/dy nhỏ nhất của lưới đường kẻ (loại lưới nửa chu kỳ)
+    lines_aspect_max: float = 1.45      # tỉ lệ dx/dy lớn nhất của lưới đường kẻ (loại lưới gấp đôi chu kỳ)
     ring_evidence_min: float = 0.012    # độ tối tối thiểu trên vành khuyên để coi là có vòng bong bóng
     min_cell_spacing: float = 20.0      # nếu khoảng cách ô nhỏ hơn thì phóng to ảnh để chấm điểm
     # --- Định vị lưới bằng bộ lọc vòng bong bóng (dự phòng khi đường kẻ quá mờ/đứt) ---
@@ -35,6 +37,7 @@ class Config:
     ring_aspect_min: float = 0.50        # tỉ lệ dx/dy nhỏ nhất của lưới bong bóng (ô cao hơn rộng)
     ring_aspect_max: float = 1.40        # tỉ lệ dx/dy lớn nhất của lưới bong bóng
     ring_refine_topk: int = 8            # số cặp ứng viên (cột x hàng) tốt nhất được tinh chỉnh vị trí
+    ring_tophat_factor: float = 0.30     # cửa sổ top-hat 1D = factor * cạnh / số tâm (phải nhỏ hơn bước ô)
     ring_fit_min_span: float = 0.22     # lưới phải chiếm >= tỉ lệ này diện tích ảnh (tránh nhận nhầm cả trang)
 
     # --- Chấm điểm ô được tô ---
@@ -47,6 +50,7 @@ class Config:
     low_margin: float = 0.10            # cảnh báo khi ô thắng cách ô nhì < giá trị này
 
     # --- Chế độ ảnh toàn trang (phần c) ---
+    auto_small_area: int = 200000        # ảnh có diện tích <= ngưỡng này: ưu tiên phương pháp vùng trước chế độ trang
     page_support_min: int = 45          # (dự phòng) số ô tối thiểu khớp bong bóng
     page_link_factor: float = 2.2       # (dự phòng) bán kính nối cụm blob
     page_top_bias_y: float = 0.55       # cụm nằm ở nửa trên (tâm y < 0.55*H) được cộng điểm
